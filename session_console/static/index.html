@@ -506,13 +506,13 @@ body.nosb #side{display:none}
     <header><b>Sessions</b><button id="newBtn" title="Start a new session">+ New</button><button id="refresh" title="Refresh">↻</button><button id="sideClose" class="mobile-only" title="Close">✕</button></header>
     <div id="tools">
       <div class="search"><input id="filter" placeholder="Search sessions…" autocomplete="off"></div>
-      <div id="ftHint" class="fthint" style="display:none"><kbd>↵</kbd>tìm trong nội dung mọi session · <kbd>Esc</kbd>xoá</div>
+      <div id="ftHint" class="fthint" style="display:none"><kbd>↵</kbd>search the content of every session · <kbd>Esc</kbd>clear</div>
       <div class="chips">
         <button class="chip" id="runOnly" title="Hide on-disk transcripts">Running</button>
         <button class="chip" id="foldersBtn" title="Choose which folders (repos) to show">Folders</button>
         <button class="chip" id="showHidden" title="Also show hidden sessions / folders"><span id="showAllLbl">Hidden</span><span class="n" id="hidCnt"></span></button>
-        <button class="chip" id="wikiBtn" title="Thẻ wiki: tóm tắt tự động của mọi session">Wiki</button>
-        <button class="chip" id="libBtn" title="Super Trợ Lý: hỏi bằng lời, nó tra chỉ mục và chỉ đúng session">Super Trợ Lý</button>
+        <button class="chip" id="wikiBtn" title="Wiki cards: automatic summary of every session">Wiki</button>
+        <button class="chip" id="libBtn" title="Super Assistant: ask in plain words, it searches the index and points to the right session">Super Assistant</button>
       </div>
     </div>
     <div class="list" id="list"></div>
@@ -524,9 +524,9 @@ body.nosb #side{display:none}
         <span class="thwrap"><button id="themeBtn" title="Theme">☾ theme</button>
           <div id="themeMenu"></div></span>
         <span class="sep"></span>
-        <button id="wikiCur" title="Thẻ wiki của session này (tóm tắt, file đã đụng)">wiki</button><button id="filesBtn" title="File tree of this session's repo (Ctrl+Shift+E)">files</button><button id="logsBtn" title="Show/hide tool activity blocks between your message and the answer">logs</button><button id="termBtn" style="display:none" title="Show the live tmux screen and key buttons (permission prompts, menus, plan approval…)">terminal</button><button id="loadAll" title="Load the whole transcript (can be large)">load all</button><button id="stopBtn" style="display:none">stop</button>
+        <button id="wikiCur" title="Wiki card of this session (summary, touched files)">wiki</button><button id="filesBtn" title="File tree of this session's repo (Ctrl+Shift+E)">files</button><button id="logsBtn" title="Show/hide tool activity blocks between your message and the answer">logs</button><button id="termBtn" style="display:none" title="Show the live tmux screen and key buttons (permission prompts, menus, plan approval…)">terminal</button><button id="loadAll" title="Load the whole transcript (can be large)">load all</button><button id="stopBtn" style="display:none">stop</button>
       </span></div>
-    <div id="log"><div id="empty"><div class="big">❯</div><b>Chọn một session bên trái</b><br>hoặc bấm <kbd>+ New</kbd> để bắt đầu<br><span style="font-size:12px;opacity:.8"><kbd>Ctrl</kbd>+<kbd>B</kbd> ẩn cột trái · <kbd>/</kbd> lệnh · <kbd>@</kbd> file · <kbd>Esc</kbd> ngắt</span></div></div>
+    <div id="log"><div id="empty"><div class="big">❯</div><b>Pick a session on the left</b><br>or press <kbd>+ New</kbd> to start one<br><span style="font-size:12px;opacity:.8"><kbd>Ctrl</kbd>+<kbd>B</kbd> hide sidebar · <kbd>/</kbd> commands · <kbd>@</kbd> files · <kbd>Esc</kbd> interrupt</span></div></div>
     <div id="viewer">
       <div id="vsplit" title="drag to resize"></div>
       <div class="vh">
@@ -560,7 +560,7 @@ body.nosb #side{display:none}
       <div class="cwrap">
         <div class="card">
           <textarea id="text" placeholder="Message… (Enter to send, Shift+Enter for a new line, / commands, @ files)"></textarea>
-          <div id="ghost" title="Gợi ý câu tiếp theo từ terminal · Tab hoặc → để nhận"></div>
+          <div id="ghost" title="Suggested next message from the terminal · Tab or → to accept"></div>
           <div class="bar">
             <button id="clipBtn" class="icon" title="Attach image / file (or paste, or drag & drop)">📎</button><input type="file" id="fileIn" multiple accept="image/*,.txt,.md,.csv,.json,.pdf" style="display:none">
             <select id="model" class="pill" title="model for the next message: tmux sessions get /model <name> first, headless runs get --model"></select>
@@ -591,7 +591,7 @@ body.nosb #side{display:none}
   </form>
 </dialog>
 <dialog id="wikiDlg">
-  <div class="wh"><b>Wiki</b><input id="wikiQ" placeholder="lọc theo tiêu đề, tóm tắt, từ khoá, file…" autocomplete="off"><span class="cnt" id="wikiCnt"></span><button id="wikiAll" title="xem tất cả session">tất cả</button><button id="wikiClose">✕</button></div>
+  <div class="wh"><b>Wiki</b><input id="wikiQ" placeholder="filter by title, summary, keyword, file…" autocomplete="off"><span class="cnt" id="wikiCnt"></span><button id="wikiAll" title="show every session">all</button><button id="wikiClose">✕</button></div>
   <div class="wb" id="wikiBody"></div>
 </dialog>
 <dialog id="newDlg">
@@ -665,11 +665,11 @@ function renderList(){
   if(odir&&!(UI.runOnly&&!libs.some(s=>s.kind!=='disk'))){
     libs.sort((a,b)=>rank(a)-rank(b)||((b.startedAt||0)/1000+(b.mtime||0))-((a.startedAt||0)/1000+(a.mtime||0)));
     const gd=document.createElement('div');gd.className='grp libgrp';
-    gd.innerHTML=`<div class="gh" style="cursor:default"><span class="car" style="visibility:hidden">▾</span><b>🦸 Super Trợ Lý</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
+    gd.innerHTML=`<div class="gh" style="cursor:default"><span class="car" style="visibility:hidden">▾</span><b>🦸 Super Assistant</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
     const body=document.createElement('div');body.className='body';
     const show=libs.filter(s=>!f||[s.name,s.title,s.first_prompt].join(' ').toLowerCase().includes(f)).slice(0,2);
     for(const s of show){body.appendChild(sessRow(s,hid,new Set(),true));libShown++;}
-    if(!libs.length){const m=document.createElement('div');m.className='more';m.textContent='▶ khởi động Super Trợ Lý';m.title='session hỏi-đáp về mọi session khác';m.onclick=openLibrarian;body.appendChild(m);libShown++;}
+    if(!libs.length){const m=document.createElement('div');m.className='more';m.textContent='▶ start Super Assistant';m.title='a Q&A session about every other session';m.onclick=openLibrarian;body.appendChild(m);libShown++;}
     gd.appendChild(body);L.appendChild(gd);
   }
   // bucket by repo
@@ -754,13 +754,13 @@ async function onModelChange(){
   if(!v)return;
   if(s.control==='tmux'){
     try{await api('/api/send',{method:'POST',body:JSON.stringify({sid:state.cur,text:'/model '+v})});
-      toast('đã gửi /model '+v+' vào terminal · mở bảng terminal nếu muốn xem CLI xác nhận');s.model=v;delete state.modelChoice[state.cur];syncModelSel();updateTop();setTimeout(pollPane,1200);}
+      toast('sent /model '+v+' to the terminal · open the terminal panel to see the CLI confirm');s.model=v;delete state.modelChoice[state.cur];syncModelSel();updateTop();setTimeout(pollPane,1200);}
     catch(e){toast(e.message,true);}
   }else if(s.control==='locked'||s.control==='background'){
-    toast('session này chạy trong terminal ngoài tmux, console không đổi model được · gõ /model '+v+' trong terminal đó, hoặc chạy lại nó trong tmux',true);
+    toast('this session runs in a terminal outside tmux, the console cannot change its model · type /model '+v+' in that terminal, or restart it inside tmux',true);
     delete state.modelChoice[state.cur];syncModelSel();
   }else{
-    toast('model '+v+' sẽ dùng cho lần gửi tới (claude -p --model '+v+')');
+    toast('model '+v+' will be used on the next send (claude -p --model '+v+')');
   }
 }
 const modelAlias=m=>{if(!m)return '';m=m.toLowerCase();let best='';for(const [a] of (state.sessions.models||[]))if(m.includes(a.toLowerCase())&&a.length>best.length)best=a;return best;}; // longest match wins so a pinned id beats its family alias
@@ -771,8 +771,8 @@ function syncModelSel(){ // dropdown shows this session's pending choice, else t
   const keep=sel.options[0];keep.textContent=s&&s.model?'model: '+s.model.replace('claude-','')+' (current)':'model: keep';
   const locked=!!s&&(s.control==='locked'||s.control==='background'||s.control==='job');
   sel.disabled=locked;
-  sel.title=locked?'Không đổi được từ console: session này chạy trong terminal ngoài tmux. Gõ /model trong terminal đó, hoặc chạy lại nó trong tmux.'
-    :(s&&s.control==='tmux'?'Chọn là gửi /model <tên> vào terminal ngay':'Model cho lần gửi tới (claude -p --model)');
+  sel.title=locked?'Cannot change from the console: this session runs in a terminal outside tmux. Type /model in that terminal, or restart it inside tmux.'
+    :(s&&s.control==='tmux'?'Selecting sends /model <name> to the terminal right away':'Model for the next send (claude -p --model)');
 }
 function fillModes(){fillModels();for(const sel of [$('#mode'),$('#newMode')]){if(sel.options.length)continue;for(const m of state.modes){const o=document.createElement('option');o.value=o.textContent=m;sel.appendChild(o);} sel.value=localStorage.getItem('sc_mode')||'acceptEdits';sel.onchange=()=>localStorage.setItem('sc_mode',sel.value);}}
 function updateTop(){
@@ -799,7 +799,7 @@ function updateTop(){
   h.textContent=c==='tmux'?'Send types into the tmux pane that runs this session.':
     c==='background'?`Read-only: background session is running. Use "claude attach ${s.short}" in a terminal.`:
     c==='job'?'A claude -p run for this session is in progress…':
-    'Send mở lại session này trong tmux (session tương tác thật: artifact, hộp xin quyền, /lệnh đều hoạt động) rồi gõ tin vào. Lần đầu mất khoảng 5–10 giây để Claude khởi động.';
+    'Send reopens this session in tmux (a real interactive session: artifacts, permission prompts and /commands all work) and types your message in. The first time takes about 5–10 seconds for Claude to start.';
   $('#send').disabled=!(c==='tmux'||c==='resume');
   $('#stopBtn').style.display=(c==='job'||c==='background')?'':'none';
 }
@@ -850,7 +850,7 @@ function applyLabels(){const L=(state.sessions.prefs&&state.sessions.prefs.label
   document.querySelectorAll('.msg .lbl.a').forEach(e=>e.textContent=LBL.agent);document.querySelectorAll('.msg .lbl.u').forEach(e=>e.textContent=LBL.user);
 }
 $('#log').addEventListener('click',e=>{const l=e.target.closest('.lbl.a,.lbl.u');if(!l)return;const who=l.classList.contains('a')?'agent':'user';
-  const v=prompt(who==='agent'?'Tên hiển thị cho agent:':'Tên hiển thị cho bạn:',LBL[who]);if(v&&v.trim()){setPrefs({labels:{[who]:v.trim()}}).then(applyLabels);}});
+  const v=prompt(who==='agent'?'Display name for the agent:':'Display name for you:',LBL[who]);if(v&&v.trim()){setPrefs({labels:{[who]:v.trim()}}).then(applyLabels);}});
 // light markdown for answers: fenced code, inline code, bold, headings, bullets (text is escaped first)
 function md(t){
   const parts=t.split(/```/);let out='';
@@ -1068,11 +1068,11 @@ async function send(){
   if(ATT.length)text=(text.trim()?text.trimEnd()+'\n':'')+ATT.map(a=>'@'+a.path).join(' ');
   if(!text.trim()||!state.cur)return;
   const btn=$('#send');btn.disabled=true;const echo=echoUser(text);
-  {const s=findSess(state.cur);if(s&&s.control==='resume')toast('đang mở session trong tmux… (5–10 giây)');}
+  {const s=findSess(state.cur);if(s&&s.control==='resume')toast('opening the session in tmux… (5–10 seconds)');}
   const s0=findSess(state.cur);let model=$('#model').value||null;
   if(model&&s0&&modelAlias(s0.model)===model)model=null; // already on that tier
   try{const r=await api('/api/send',{method:'POST',body:JSON.stringify({sid:state.cur,text,mode:$('#mode').value,model})});
-    $('#text').value='';autoGrow();state.histIdx=null;ATT.length=0;renderAtt();R.sentAt=Date.now();if(r.model&&s0){s0.model=r.model;delete state.modelChoice[state.cur];syncModelSel();}R.lastKind='user';renderWorking();toast(r.via==='tmux-start'?'đã mở session trong tmux ('+r.target+') và gửi tin':'sent via '+r.via+(r.target?' → '+r.target:'')+(r.cwd?' in '+r.cwd:'')+(r.model?' · model → '+r.model:''));refresh();}
+    $('#text').value='';autoGrow();state.histIdx=null;ATT.length=0;renderAtt();R.sentAt=Date.now();if(r.model&&s0){s0.model=r.model;delete state.modelChoice[state.cur];syncModelSel();}R.lastKind='user';renderWorking();toast(r.via==='tmux-start'?'opened the session in tmux ('+r.target+') and sent the message':'sent via '+r.via+(r.target?' → '+r.target:'')+(r.cwd?' in '+r.cwd:'')+(r.model?' · model → '+r.model:''));refresh();}
   catch(e){toast(e.message,true);echo.remove();}
   finally{btn.disabled=false;updateTop();}
 }
@@ -1175,7 +1175,7 @@ function renderViewer(){
   $('#pvOpen').style.display=PV.url?'':'none';
   if(r.kind==='image'){body.innerHTML=`<img src="${rawUrl(PV.root,PV.rel)}" alt="">`;return;}
   if(r.kind==='pdf'){body.classList.add('frame');const f=document.createElement('iframe');f.src=rawUrl(PV.root,PV.rel)+'#toolbar=1';f.title=PV.rel;body.appendChild(f);return;}
-  if(r.kind==='binary'){body.innerHTML='<div class="empty">binary file · <a href="'+rawUrl(PV.root,PV.rel)+'" target="_blank" rel="noopener">tải về / mở tab mới ↗</a></div>';return;}
+  if(r.kind==='binary'){body.innerHTML='<div class="empty">binary file · <a href="'+rawUrl(PV.root,PV.rel)+'" target="_blank" rel="noopener">download / open in new tab ↗</a></div>';return;}
   if(lang==='html'&&!PV.raw){body.classList.add('frame');const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-popups allow-forms');f.src=rawUrl(PV.root,PV.rel);f.title=PV.rel;body.appendChild(f);return;}
   if(lang==='md'&&!PV.raw){const d=document.createElement('div');d.className='mdv';d.innerHTML=md(r.text);body.appendChild(d);return;}
   const pre=document.createElement('pre');pre.className='code'+(PV.wrap?' wrap':'');
@@ -1188,7 +1188,7 @@ async function openPreview(rel,opts={}){
   let r;try{r=await api(`/api/file?root=${encodeURIComponent(root)}&rel=${encodeURIComponent(rel)}`);}
   catch(e){
     if(/not a file/i.test(e.message)){ // a directory: show it in the file tree instead
-      closeViewer();TREE.root=root+'/'+rel;TREE.open=new Set();TREE.cwd=null;toggleFiles(true);$('#treeRoot').title=TREE.root;renderTreeTitle();treeLoad('',$('#tree'));toast('mở thư mục trong cây files');return;}
+      closeViewer();TREE.root=root+'/'+rel;TREE.open=new Set();TREE.cwd=null;toggleFiles(true);$('#treeRoot').title=TREE.root;renderTreeTitle();treeLoad('',$('#tree'));toast('opened the folder in the file tree');return;}
     $('#pvInfo').textContent=opts.quiet?'':e.message;return false;}
   if(PV.rel!==rel)return true;PV.data=r;
   $('#pvInfo').textContent=fmtSize(r.size)+(r.lines?` · ${r.lines} lines`:'')+(r.truncated?' · showing first 200 KB':'');
@@ -1213,7 +1213,7 @@ async function openPreviewPath(p,opts={}){
     if(hits.length)return openPreview(hits[0],{root:r.root||groupRoot,...opts});
     if(s&&s.cwd&&s.cwd!==groupRoot&&await openPreview(rel,{root:s.cwd,...opts,quiet:true}))return;
   }catch(e){}
-  $('#pvInfo').textContent='không tìm thấy '+rel+' trong '+groupRoot;
+  $('#pvInfo').textContent=rel+' not found in '+groupRoot;
 }
 $('#pvOpen').onclick=()=>{if(PV.url)window.open(PV.url,'_blank','noopener');};
 $('#pvNew').onclick=()=>{if(PV.rel)window.open(rawUrl(PV.root,PV.rel),'_blank','noopener');};
@@ -1299,7 +1299,7 @@ async function pollPane(){
     $('#term').classList.toggle('waiting',r.waiting);$('#termBtn').classList.toggle('waiting',r.waiting);
     renderAsk(r.prompt);
     SUG.text=r.suggestion||'';renderGhost();
-    if(r.waiting&&!TERM.lastWait){if(!r.prompt)toast('Claude đang chờ bạn trong terminal · bấm nút terminal để xem');notify('Claude needs your input',(r.prompt&&r.prompt.question)||dispName(s));}
+    if(r.waiting&&!TERM.lastWait){if(!r.prompt)toast('Claude is waiting for you in the terminal · press the terminal button to see');notify('Claude needs your input',(r.prompt&&r.prompt.question)||dispName(s));}
     TERM.lastWait=r.waiting;
   }catch(e){}
 }
@@ -1313,10 +1313,10 @@ function renderAsk(p){
   ASK.key=key;
   if(!el){el=document.createElement('div');el.id='ask';}
   const tabs=p.tabs?`<div class="at">${p.tabs.map(t=>`<span class="${t.done?'done':''}${t.current?' cur':''}">${t.done?'☑':'☐'} ${esc(t.label)}</span>`).join('')}</div>`:'';
-  const submit=!p.options.length&&p.confirm?`<div class="ao"><button data-enter="1" class="go"><span class="n">↵</span>${/submit/i.test(p.question||'')||(p.tabs||[]).some(t=>t.current&&/submit/i.test(t.label))?'Submit · gửi câu trả lời':'Enter'}</button><div class="an">Cần gõ chữ thì gõ vào ô chat bên dưới rồi Enter, nó đi thẳng vào hộp này.</div></div>`:'';
+  const submit=!p.options.length&&p.confirm?`<div class="ao"><button data-enter="1" class="go"><span class="n">↵</span>${/submit/i.test(p.question||'')||(p.tabs||[]).some(t=>t.current&&/submit/i.test(t.label))?'Submit · send the answer':'Enter'}</button><div class="an">If it asks for text, type it in the chat box below and press Enter; it goes straight into this prompt.</div></div>`:'';
   el.innerHTML=`${tabs}<div class="aq"><span class="ai">?</span><div>${esc(p.question||'Claude is asking for your choice')}</div></div>
     <div class="ao">${p.options.map(o=>`<button data-n="${o.n}" class="${o.selected?'sel':''}"><span class="n">${o.n}</span><span class="ol">${esc(o.label)}${o.desc?`<small>${esc(o.desc)}</small>`:''}</span></button>`).join('')}</div>${submit}
-    <div class="ah"><span>${esc(p.hint||'')}</span><span style="flex:1"></span>${p.tabs?'<button data-k="Left" title="câu trước">←</button><button data-k="Right" title="câu sau">→</button>':''}<button data-k="Escape" class="esc">Esc · cancel</button><button data-term="1">open terminal</button></div>`;
+    <div class="ah"><span>${esc(p.hint||'')}</span><span style="flex:1"></span>${p.tabs?'<button data-k="Left" title="previous question">←</button><button data-k="Right" title="next question">→</button>':''}<button data-k="Escape" class="esc">Esc · cancel</button><button data-term="1">open terminal</button></div>`;
   el.querySelectorAll('.ao button[data-n]').forEach(b=>b.onclick=()=>p.tabs?answerAskArrows(+b.dataset.n,p):answerAsk(b.dataset.n,p.confirm));
   el.querySelectorAll('[data-k="Left"],[data-k="Right"]').forEach(b=>b.onclick=()=>{sendKeys({keys:[b.dataset.k]});setTimeout(pollPane,300);});
   const go=el.querySelector('[data-enter]');if(go)go.onclick=async()=>{el.classList.add('sent');await sendKeys({keys:['Enter']});setTimeout(pollPane,400);};
@@ -1458,25 +1458,25 @@ $('#filter').onkeydown=e=>{
 };
 // ---- full-text search over every transcript (server-side FTS5 index)
 async function ftSearch(q){
-  $('#ftHint').innerHTML='đang tìm…';
+  $('#ftHint').innerHTML='searching…';
   try{const r=await api('/api/search?q='+encodeURIComponent(q));UI.ft=r;renderList();
-    $('#ftHint').innerHTML=r.error?esc(r.error):`<kbd>↵</kbd>tìm lại · <kbd>Esc</kbd>xoá · chỉ mục ${r.index?r.index.files:'?'} session`;}
-  catch(e){toast('search: '+e.message,true);$('#ftHint').innerHTML='<kbd>↵</kbd>tìm trong nội dung mọi session';}
+    $('#ftHint').innerHTML=r.error?esc(r.error):`<kbd>↵</kbd>search again · <kbd>Esc</kbd>clear · index: ${r.index?r.index.files:'?'} sessions`;}
+  catch(e){toast('search: '+e.message,true);$('#ftHint').innerHTML='<kbd>↵</kbd>search the content of every session';}
 }
-const ROLE_VI={user:'bạn',assistant:'agent',tool_result:'kết quả',tool_use:'tool'};
+const ROLE_VI={user:'you',assistant:'agent',tool_result:'result',tool_use:'tool'};
 function markSnip(t){return esc(t).replace(/\x02/g,'<mark>').replace(/\x03/g,'</mark>');}
 function renderSearch(L){
   const r=UI.ft;const live=new Map([...state.sessions.running,...state.sessions.recent].map(s=>[s.sessionId,s]));
   const h=document.createElement('div');h.className='srh';
-  h.innerHTML=`<b>${r.sessions.length}</b> session · <b>${r.total}</b> đoạn khớp “${esc(r.query)}”<span class="x" title="đóng kết quả">✕</span>`;
+  h.innerHTML=`<b>${r.sessions.length}</b> sessions · <b>${r.total}</b> matches for “${esc(r.query)}”<span class="x" title="close results">✕</span>`;
   h.querySelector('.x').onclick=()=>{UI.ft=null;$('#filter').value='';UI.filter='';$('#ftHint').style.display='none';renderList();};
   L.appendChild(h);
-  if(!r.sessions.length){const e=document.createElement('div');e.className='group';e.textContent='không có kết quả';L.appendChild(e);return;}
+  if(!r.sessions.length){const e=document.createElement('div');e.className='group';e.textContent='no results';L.appendChild(e);return;}
   for(const s of r.sessions){
     const ls=live.get(s.sid)||{};const title=ls.name||s.title||ls.title||s.first_prompt||ls.first_prompt||s.sid.slice(0,8);
     const d=document.createElement('div');d.className='sr'+(s.sid===state.cur?' active':'');
     const when=s.last_ts?ago(Date.parse(s.last_ts)):(s.mtime?ago(s.mtime*1000):'');
-    d.innerHTML=`<div class="t" title="${esc(s.sid)}">${esc(title)}</div><div class="m"><span>${esc(s.group_name||'')}</span><span class="sep">·</span><span>${s.hits} khớp</span>${when?`<span class="sep">·</span><span>${when}</span>`:''}${ls.kind&&ls.kind!=='disk'?'<span class="sep">·</span><span style="color:var(--ok)">running</span>':''}</div>`+
+    d.innerHTML=`<div class="t" title="${esc(s.sid)}">${esc(title)}</div><div class="m"><span>${esc(s.group_name||'')}</span><span class="sep">·</span><span>${s.hits} hits</span>${when?`<span class="sep">·</span><span>${when}</span>`:''}${ls.kind&&ls.kind!=='disk'?'<span class="sep">·</span><span style="color:var(--ok)">running</span>':''}</div>`+
       s.snippets.map(sn=>`<div class="sn" data-ts="${esc(sn.ts||'')}"><span class="r">${esc(ROLE_VI[sn.role]||sn.role)}${sn.name?' '+esc(sn.name):''}</span>${markSnip(sn.text)}</div>`).join('');
     d.onclick=e=>{const sn=e.target.closest('.sn');if(sn&&sn.dataset.ts)jumpTo(s.sid,sn.dataset.ts);else select(s.sid);};
     L.appendChild(d);
@@ -1488,26 +1488,26 @@ function fmtD(ts){if(!ts)return '';const d=new Date(typeof ts==='number'?ts*1000
 function cardHtml(w,full){
   const live=findSess(w.sid)||{};const title=live.name||w.title||w.first_prompt||w.sid.slice(0,8);const c=w.card;const f=w.facts||{};
   const span=w.first_ts||f.first_ts?`${fmtD(w.first_ts||f.first_ts)} → ${fmtD(w.last_ts||f.last_ts)}`:fmtD(w.mtime);
-  let h=`<div class="wc${w.sid===state.cur?' active':''}" data-sid="${w.sid}"><div class="t"><a class="go" title="mở session">${esc(title)}</a>${c&&c.status?`<span class="st ${esc(c.status)}">${esc(c.status)}</span>`:''}${live.kind&&live.kind!=='disk'?'<span class="st ongoing">running</span>':''}</div>`+
-    `<div class="m"><span>${esc(w.group_name||'')}</span><span>${span}</span>${f.user_turns!=null?`<span>${f.user_turns} lượt · ${f.tool_calls} tool</span>`:(w.n?`<span>${w.n} đoạn</span>`:'')}${w.branch?`<span class="mono">${esc(w.branch)}</span>`:''}</div>`;
+  let h=`<div class="wc${w.sid===state.cur?' active':''}" data-sid="${w.sid}"><div class="t"><a class="go" title="open session">${esc(title)}</a>${c&&c.status?`<span class="st ${esc(c.status)}">${esc(c.status)}</span>`:''}${live.kind&&live.kind!=='disk'?'<span class="st ongoing">running</span>':''}</div>`+
+    `<div class="m"><span>${esc(w.group_name||'')}</span><span>${span}</span>${f.user_turns!=null?`<span>${f.user_turns} turns · ${f.tool_calls} tools</span>`:(w.n?`<span>${w.n} msgs</span>`:'')}${w.branch?`<span class="mono">${esc(w.branch)}</span>`:''}</div>`;
   if(c){h+=`<div class="sum">${esc(c.summary||'')}</div>`;
     if(full&&c.bullets&&c.bullets.length)h+='<ul>'+c.bullets.map(b=>'<li>'+linkify(esc(b))+'</li>').join('')+'</ul>';
-    if(c.keywords&&c.keywords.length)h+='<div class="kw">'+c.keywords.map(k=>`<span data-k="${esc(k)}" title="tìm trong mọi session">${esc(k)}</span>`).join('')+'</div>';}
-  else h+=`<div class="pend">${w.card_err?'tóm tắt lỗi: '+esc(w.card_err):'chưa có tóm tắt · sẽ tự sinh ở nền'}</div>`;
+    if(c.keywords&&c.keywords.length)h+='<div class="kw">'+c.keywords.map(k=>`<span data-k="${esc(k)}" title="search every session">${esc(k)}</span>`).join('')+'</div>';}
+  else h+=`<div class="pend">${w.card_err?'summary failed: '+esc(w.card_err):'no summary yet · generated in the background'}</div>`;
   if(full&&f.files&&f.files.length)h+='<div class="files">'+f.files.slice(0,10).map(x=>`<a class="flink" data-path="${esc(x.path)}">${esc(x.path.replace(/^\/home\/[^/]+\//,'~/'))}</a> <span style="opacity:.6">×${x.n}</span>`).join('<br>')+'</div>';
-  if(full)h+=`<div class="act"><button class="go">mở session</button><button class="resum" title="chạy lại tóm tắt bằng claude -p (vài giây)">${c?(w.stale?'tóm tắt lại (đã thay đổi)':'tóm tắt lại'):'tóm tắt ngay'}</button></div>`;
+  if(full)h+=`<div class="act"><button class="go">open session</button><button class="resum" title="rerun the summary with claude -p (a few seconds)">${c?(w.stale?'summarize again (changed)':'summarize again'):'summarize now'}</button></div>`;
   return h+'</div>';
 }
 function renderWiki(){
   const B=$('#wikiBody');const q=WIKI.q.toLowerCase();
-  if(WIKI.mode==='one'){const w=WIKI.one;B.innerHTML=w?cardHtml(w,true):'<div class="pend">đang tải…</div>';$('#wikiCnt').textContent='';return;}
-  const L=WIKI.list;if(!L){B.innerHTML='<div class="pend">đang tải…</div>';return;}
+  if(WIKI.mode==='one'){const w=WIKI.one;B.innerHTML=w?cardHtml(w,true):'<div class="pend">loading…</div>';$('#wikiCnt').textContent='';return;}
+  const L=WIKI.list;if(!L){B.innerHTML='<div class="pend">loading…</div>';return;}
   const rows=L.sessions.filter(w=>{if(!q)return true;const c=w.card||{};const live=findSess(w.sid)||{};
     return [live.name,w.title,w.first_prompt,w.group_name,w.cwd,c.summary,...(c.bullets||[]),...(c.keywords||[])].join(' ').toLowerCase().includes(q);});
-  $('#wikiCnt').textContent=`${rows.length}/${L.sessions.length} session${L.pending?` · ${L.pending} chờ tóm tắt`:''}`;
+  $('#wikiCnt').textContent=`${rows.length}/${L.sessions.length} sessions${L.pending?` · ${L.pending} awaiting summary`:''}`;
   const groups=new Map();for(const w of rows){const k=w.group_name||'?';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w);}
   let h='';for(const [g,ws] of groups){h+=`<div class="wg">${esc(g)} · ${ws.length}</div>`+ws.map(w=>cardHtml(w,false)).join('');}
-  B.innerHTML=h||'<div class="pend">không có gì</div>';
+  B.innerHTML=h||'<div class="pend">nothing here</div>';
 }
 async function openWiki(sid){
   const d=$('#wikiDlg');if(!d.open)d.showModal();
@@ -1517,15 +1517,15 @@ async function openWiki(sid){
 $('#wikiBtn').onclick=()=>openWiki(null);
 // the assistant: one session living in the assistant dir (CLAUDE.md there tells it how to use `session-console wiki`)
 async function openLibrarian(){
-  const dir=state.sessions.overseer_dir;if(!dir){toast('server cũ, chưa có Super Trợ Lý',true);return;}
+  const dir=state.sessions.overseer_dir;if(!dir){toast('old server, no Super Assistant support',true);return;}
   const all=[...state.sessions.running,...state.sessions.recent];
   const run=all.find(s=>s.kind!=='disk'&&s.alive!==false&&(s.cwd||'').replace(/\/$/,'')===dir);
   if(run){select(run.sessionId);return;}
   const old=all.find(s=>(s.cwd||'').replace(/\/$/,'')===dir);
-  if(old){select(old.sessionId);toast('Super Trợ Lý đang nghỉ · gửi một tin là nó chạy lại (claude --resume)');return;}
-  toast('đang khởi động Super Trợ Lý…');
-  try{const r=await api('/api/new',{method:'POST',body:JSON.stringify({cwd:dir,name:'Super Trợ Lý',mode:'acceptEdits',model:$('#newModel').value||null,
-      text:'Chào. Chạy `session-console wiki now --running` và `session-console wiki list --days 3`, rồi tóm tắt trong 5-8 dòng các session gần đây đang làm gì, kèm link session:// cho từng cái.'})});
+  if(old){select(old.sessionId);toast('Super Assistant is idle · send a message and it resumes (claude --resume)');return;}
+  toast('starting Super Assistant…');
+  try{const r=await api('/api/new',{method:'POST',body:JSON.stringify({cwd:dir,name:'Super Assistant',mode:'acceptEdits',model:$('#newModel').value||null,
+      text:'Hi. Run `session-console wiki now --running` and `session-console wiki list --days 3`, then summarize in 5-8 lines what the recent sessions are doing, with a session:// link for each.'})});
     await refresh();select(r.sessionId);}
   catch(e){toast(e.message,true);}
 }
@@ -1539,12 +1539,12 @@ $('#wikiBody').addEventListener('click',async e=>{
   if(e.target.closest('.go')){$('#wikiDlg').close();select(sid);return;}
   if(e.target.closest('.flink')){e.preventDefault();$('#wikiDlg').close();if(state.cur!==sid)select(sid);setTimeout(()=>openPreviewPath(e.target.closest('.flink').dataset.path),300);return;}
   if(e.target.closest('.kw span')){const k=e.target.closest('.kw span').dataset.k;$('#wikiDlg').close();$('#filter').value=k;UI.filter=k;$('#ftHint').style.display='';ftSearch(k);return;}
-  if(e.target.closest('.resum')){e.target.textContent='đang tóm tắt…';e.target.disabled=true;try{WIKI.one=await api('/api/wiki?sid='+sid+'&now=1');WIKI.list=null;}catch(err){toast(err.message,true);}renderWiki();return;}
+  if(e.target.closest('.resum')){e.target.textContent='summarizing…';e.target.disabled=true;try{WIKI.one=await api('/api/wiki?sid='+sid+'&now=1');WIKI.list=null;}catch(err){toast(err.message,true);}renderWiki();return;}
   if(WIKI.mode==='all'&&e.target.closest('.t a, .sum')){openWiki(sid);}
 });
 // session://<sid> and session://<sid>?ts=<iso> links (written by the librarian session) -> jump in the console
 const SLINK_RE=/session:\/\/([0-9a-f-]{8,36})(?:\?ts=([0-9TZ:.\-]+))?/g;
-function linkSessions(seg){return seg.replace(SLINK_RE,(m,sid,ts)=>{const s=[...state.sessions.running,...state.sessions.recent].find(x=>x.sessionId.startsWith(sid));const lbl=s?(s.name||s.title||sid.slice(0,8)):sid.slice(0,8);return `<a href="#" class="slink" data-sid="${sid}"${ts?` data-ts="${ts}"`:''} title="mở session ${sid}">${esc(lbl)}${ts?' @ '+fmtD(ts):''}</a>`;});}
+function linkSessions(seg){return seg.replace(SLINK_RE,(m,sid,ts)=>{const s=[...state.sessions.running,...state.sessions.recent].find(x=>x.sessionId.startsWith(sid));const lbl=s?(s.name||s.title||sid.slice(0,8)):sid.slice(0,8);return `<a href="#" class="slink" data-sid="${sid}"${ts?` data-ts="${ts}"`:''} title="open session ${sid}">${esc(lbl)}${ts?' @ '+fmtD(ts):''}</a>`;});}
 function resolveSid(part){const s=[...state.sessions.running,...state.sessions.recent].find(x=>x.sessionId.startsWith(part));return s?s.sessionId:part;}
 // jump to the message with this timestamp: open the session, wait for the tail, load the whole transcript if needed
 const JUMP={timer:null};
@@ -1558,7 +1558,7 @@ function jumpTo(sid,ts){
       if(target>=first||full){hit=els.find(el=>Date.parse(el.dataset.ts)>=target)||els[els.length-1];}}
     if(hit){clearInterval(JUMP.timer);hit.scrollIntoView({block:'center'});hit.classList.add('hl');setTimeout(()=>hit.classList.add('fade'),1200);setTimeout(()=>hit.classList.remove('hl','fade'),2600);return;}
     if(els.length&&!full){full=true;$('#loadAll').click();return;}  // older than the loaded tail
-    if(++tries>60){clearInterval(JUMP.timer);toast('không tìm thấy đoạn này trong transcript',true);}
+    if(++tries>60){clearInterval(JUMP.timer);toast('this message was not found in the transcript',true);}
   },250);
 }
 $('#runOnly').classList.toggle('on',UI.runOnly);$('#runOnly').onclick=()=>{UI.runOnly=!UI.runOnly;$('#runOnly').classList.toggle('on',UI.runOnly);saveUI();renderList();};
@@ -1588,7 +1588,7 @@ $('#sideClose').onclick=()=>$('#side').classList.remove('open');
 })();
 // rename the current session from the console (stored in prefs; tmux sessions also get /rename so the CLI agrees)
 $('#title').title='click to rename';$('#title').style.cursor='pointer';
-$('#title').onclick=async()=>{const s=findSess(state.cur);if(!s)return;const v=prompt('Tên session:',dispName(s));if(v===null)return;
+$('#title').onclick=async()=>{const s=findSess(state.cur);if(!s)return;const v=prompt('Session name:',dispName(s));if(v===null)return;
   const name=v.trim();await setPrefs({names:{[state.cur]:name}});
   if(name&&s.control==='tmux'){try{await api('/api/send',{method:'POST',body:JSON.stringify({sid:state.cur,text:'/rename '+name})});}catch(e){}}
   setTimeout(refresh,800);};

@@ -37,7 +37,7 @@ PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(PKG_DIR, "static")
 CONFIG_DIR = os.environ.get("SESSION_CONSOLE_CONFIG") or os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "session_console")
 CACHE_DIR = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.join(HOME, ".cache")), "session_console")
-# the assistant ("Super Trợ Lý") session runs in its own folder: CLAUDE.md there teaches it `session-console wiki …`
+# the assistant ("Super Assistant") session runs in its own folder: CLAUDE.md there teaches it `session-console wiki …`
 ASSISTANT_DIR = os.environ.get("SESSION_CONSOLE_ASSISTANT_DIR") or os.path.join(CONFIG_DIR, "assistant")
 ASSISTANT_TEMPLATE = os.path.join(PKG_DIR, "assistant_template")
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
@@ -955,6 +955,18 @@ def list_sessions():
         m = transcript_meta(pth)
         recent.append(group_of({"sessionId": sid, "short": sid[:8], "transcript": pth, "mtime": os.path.getmtime(pth),
                                 "size": os.path.getsize(pth), "kind": "disk", "job": None, "control": "resume", **m}))
+    # the assistant's own sessions are always listed too, so the sidebar block can resume them
+    have |= {r["sessionId"] for r in recent}
+    for pth in sorted(glob.glob(os.path.join(PROJECTS, re.sub(r"[^A-Za-z0-9]", "-", ASSISTANT_DIR), "*.jsonl")),
+                      key=os.path.getmtime, reverse=True)[:2]:
+        sid = os.path.basename(pth)[:-6]
+        if sid in have:
+            continue
+        m = transcript_meta(pth)
+        if not m.get("first_prompt") and not m.get("title"):
+            continue
+        recent.append(group_of({"sessionId": sid, "short": sid[:8], "transcript": pth, "mtime": os.path.getmtime(pth),
+                                "size": os.path.getsize(pth), "kind": "disk", "job": None, "control": "resume", **m}))
     # apply remembered / console-set names to everything that is not currently user-named by the CLI
     names = prefs.get("names") or {}
     for it in list(by_sid.values()) + recent:
@@ -1100,7 +1112,7 @@ def read_transcript(path, offset):
 # ----------------------------------------------------------------------------- full-text index (sqlite FTS5)
 # Every transcript's user/assistant/tool text goes into ~/.cache/session_console/index.db, indexed incrementally by byte
 # offset, so a search over all sessions is one FTS query instead of a 1GB grep. unicode61 strips diacritics, so
-# "minh" also finds "mình". The same table feeds the per-session wiki cards (/api/wiki) and the overseer session.
+# diacritics-insensitive: "minh" also finds "mình". The same table feeds the per-session wiki cards (/api/wiki) and the overseer session.
 INDEX_DB = os.path.join(CACHE_DIR, "index.db")
 INDEX_LOCK = threading.Lock()
 INDEX_STATE = {"ts": 0, "busy": False, "files": 0, "msgs": 0, "err": None}
@@ -1362,19 +1374,19 @@ def card_prompt(sid, meta, facts):
     tail_u = [f"- {t[:300]}" for _, _, t in facts["_users"][-3:]] if len(facts["_users"]) > 8 else []
     tail_a = [f"- {t[:900]}" for _, _, t in facts["_assistants"][-3:]]
     files = ", ".join(f["path"] for f in facts["files"][:10])
-    return f"""Bạn ghi thẻ wiki cho một phiên làm việc với Claude Code. Dựa vào trích đoạn dưới đây, trả về DUY NHẤT một JSON object (không markdown, không giải thích) dạng:
-{{"summary": "1 câu tiếng Việt nói phiên này làm gì", "bullets": ["3-7 gạch đầu dòng tiếng Việt: việc đã làm, kết luận, quyết định, lỗi đã sửa"], "keywords": ["5-10 từ khoá tìm kiếm, giữ nguyên tên file/hàm/ticker/tiếng Anh"], "status": "done|ongoing|abandoned|unknown"}}
-Viết ngắn, cụ thể (tên file, hàm, con số), không bịa điều không có trong trích đoạn.
+    return f"""You write a wiki card for one Claude Code working session. From the excerpt below, return ONLY a JSON object (no markdown, no explanation) of the form:
+{{"summary": "one sentence saying what this session does", "bullets": ["3-7 bullets: work done, conclusions, decisions, bugs fixed"], "keywords": ["5-10 search keywords; keep file/function/ticker names as written"], "status": "done|ongoing|abandoned|unknown"}}
+Write summary and bullets in the same language the user writes in. Be short and concrete (file names, functions, numbers); do not invent anything not in the excerpt.
 
-Thư mục: {meta.get('cwd')} · nhánh: {meta.get('branch')} · tiêu đề tự sinh: {meta.get('title')}
-Số lượt người dùng: {facts['user_turns']} · tool calls: {facts['tool_calls']} · từ {facts['first_ts']} tới {facts['last_ts']}
-File đụng nhiều nhất: {files or '(không)'}
+Directory: {meta.get('cwd')} · branch: {meta.get('branch')} · auto title: {meta.get('title')}
+User turns: {facts['user_turns']} · tool calls: {facts['tool_calls']} · from {facts['first_ts']} to {facts['last_ts']}
+Most-touched files: {files or '(none)'}
 
-Các yêu cầu đầu của người dùng:
-{chr(10).join(head) or '(trống)'}
-{('Yêu cầu gần cuối:' + chr(10) + chr(10).join(tail_u)) if tail_u else ''}
-Trả lời gần cuối của agent:
-{chr(10).join(tail_a) or '(trống)'}
+First user requests:
+{chr(10).join(head) or '(empty)'}
+{('Latest requests:' + chr(10) + chr(10).join(tail_u)) if tail_u else ''}
+Latest agent replies:
+{chr(10).join(tail_a) or '(empty)'}
 """
 
 

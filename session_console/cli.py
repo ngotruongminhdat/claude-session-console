@@ -63,6 +63,9 @@ Environment=CLAUDE_BIN={srv.CLAUDE_BIN}
 ExecStart={exe} run --host {a.host} --port {a.port}
 Restart=on-failure
 RestartSec=3
+# the tmux server (and every claude session the console opened) is spawned by this service;
+# only kill the server itself on stop/restart so those sessions survive
+KillMode=process
 
 [Install]
 WantedBy=default.target

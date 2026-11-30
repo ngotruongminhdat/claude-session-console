@@ -1,80 +1,79 @@
 # claude-session-console
 
-Web console tự host cho các session **Claude Code** trên máy bạn. Một file Python stdlib + một file HTML, không dependency.
+Self-hosted web console for the **Claude Code** sessions on your machine. One stdlib Python file plus one HTML file, no dependencies.
 
-- Xem và chat với mọi session (đang chạy hoặc đã tắt) từ trình duyệt, điện thoại, máy khác qua Tailscale/LAN.
-- Session chạy trong **tmux** nên là session thật: hộp xin quyền, AskUserQuestion, `/lệnh`, artifact, ảnh đều hiện trong web.
-- **Tìm toàn văn** trong mọi transcript (sqlite FTS5), **thẻ wiki** tự tóm tắt từng session, và **Super Trợ Lý**: một session Claude trả lời "việc X nằm ở session nào" kèm link nhảy thẳng tới đúng đoạn.
+- View and chat with every session (running or finished) from a browser, your phone, or another machine over Tailscale/LAN.
+- Sessions run inside **tmux**, so they are real sessions: permission prompts, AskUserQuestion, `/commands`, artifacts and images all show up in the web UI.
+- **Full-text search** across every transcript (sqlite FTS5), **wiki cards** that auto-summarize each session, and a **Super Assistant**: a Claude session that answers "which session has the work on X" with links that jump straight to the right message.
 
-## Cài
+## Install
 
-Cần: Linux hoặc macOS, Python ≥ 3.10, `tmux`, và Claude Code đã `claude login` trên máy chạy server.
+Requires Linux or macOS, Python ≥ 3.10, `tmux`, and Claude Code already logged in (`claude login`) on the machine running the server.
 
 ```bash
-pipx install git+https://github.com/ngotruongminhdat/claude-session-console   # hoặc: pip install --user .
+pipx install git+https://github.com/ngotruongminhdat/claude-session-console   # or: pip install --user .
 session-console                                  # http://127.0.0.1:8765/?token=…
-session-console run --host 0.0.0.0               # mở từ thiết bị khác (Tailscale / LAN)
-session-console install-service --host 0.0.0.0   # chạy nền, tự lên sau reboot (systemd user / launchd)
+session-console run --host 0.0.0.0               # reach it from other devices (Tailscale / LAN)
+session-console install-service --host 0.0.0.0   # run in the background, start on boot (systemd user / launchd)
 ```
 
-Lần đầu chạy, server tự sinh token và in URL kèm token. `session-console token` in lại. Token lưu ở `~/.config/session_console/token`; trình duyệt nhớ token trong localStorage. Chỉ có `--no-token` khi bind loopback.
+On first run the server generates a token and prints the URL with it. `session-console token` prints it again. The token lives in `~/.config/session_console/token`; the browser remembers it in localStorage. `--no-token` is only accepted when binding to loopback.
 
-`session-console where` cho biết mọi đường dẫn và kiểm tra `claude`, `tmux` có trên PATH không.
+`session-console where` prints every path it uses and checks that `claude` and `tmux` are on PATH.
 
-## Dùng
+## Usage
 
-| Việc | Ở đâu |
+| Task | Where |
 |---|---|
-| Chat với session | chọn ở sidebar, gõ như terminal: Enter gửi, `/` lệnh, `@` file, Tab nhận gợi ý ghost |
-| Session đã tắt | gửi tin là console mở lại bằng `claude --resume` trong tmux |
-| Tạo session mới | nút *+ New*: tên, thư mục (gõ để tìm repo), model, permission mode |
-| Hộp xin quyền, menu, plan | thẻ hiện ngay trong chat, bấm để trả lời; hoặc nút *terminal* xem màn hình tmux thật |
-| Tìm toàn văn | gõ ở ô filter rồi **Enter**; không dấu khớp có dấu, `"cụm từ"` nguyên cụm; bấm đoạn trích để nhảy đúng tin |
-| Wiki | chip *Wiki* (mọi session) hoặc nút *wiki* (session hiện tại); nút *tóm tắt lại* ép sinh ngay |
-| Super Trợ Lý | khối trên cùng sidebar; hỏi tiếng Việt, nó dùng `session-console wiki` rồi trả link `session://…` |
-| Xem file / ảnh / PDF | bấm link file trong chat, hoặc nút *files* mở cây thư mục repo |
+| Chat with a session | pick it in the sidebar, type as in the terminal: Enter sends, `/` commands, `@` files, Tab accepts the ghost suggestion |
+| Finished session | send a message and the console reopens it with `claude --resume` inside tmux |
+| New session | *+ New* button: name, directory (type to search repos), model, permission mode |
+| Permission prompts, menus, plans | cards appear inline in the chat, click to answer; or the *terminal* button shows the real tmux screen |
+| Full-text search | type in the filter box and press **Enter**; diacritics optional, `"phrase"` matches whole; click a snippet to jump to that message |
+| Wiki | the *Wiki* chip (every session) or the *wiki* button (current session); *summarize again* forces a rebuild |
+| Super Assistant | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
+| View files / images / PDFs | click a file link in the chat, or the *files* button opens the repo tree |
 
-Thẻ wiki do `claude -p --model haiku` viết, server tự sinh ở nền (vài giây một thẻ, chạy một lần cho mỗi session rồi lưu). Đặt `SESSION_CONSOLE_CARDS=0` để tắt. Tóm tắt là do model viết, có thể lệch, nên thẻ luôn kèm link về nguồn.
+Wiki cards are written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable. Summaries are model-written and can be off, so every card links back to its source.
 
-`session-console wiki search|list|card|show|now` dùng được từ terminal, chỉ đọc chỉ mục.
+`session-console wiki search|list|card|show|now` works from the terminal too and only reads the index.
 
-## Biến môi trường
+## Environment variables
 
-| Biến | Mặc định | Ý nghĩa |
+| Variable | Default | Meaning |
 |---|---|---|
-| `SESSION_CONSOLE_HOST` / `PORT` | `127.0.0.1` / `8765` | mặc định cho `run` |
-| `SESSION_CONSOLE_TOKEN` | file token | token truy cập |
-| `SESSION_CONSOLE_REPOS` | `~/Desktop/repos:~/repos:~/code:…` (thư mục nào tồn tại) | nơi quét repo cho picker New và nhãn scratchpad |
-| `SESSION_CONSOLE_ROOTS` | `~:/data:/tmp` | thư mục được phép duyệt ở cột files |
-| `SESSION_CONSOLE_CONFIG` | `~/.config/session_console` | prefs, token, thư mục assistant |
-| `SESSION_CONSOLE_ASSISTANT_DIR` | `<config>/assistant` | cwd của Super Trợ Lý (CLAUDE.md + settings được tạo lần đầu, không ghi đè nếu bạn đã sửa) |
-| `SESSION_CONSOLE_CARDS` | `1` | `0` tắt tự sinh thẻ wiki |
-| `SESSION_CONSOLE_CARD_MODEL` | `haiku` | model viết thẻ |
-| `SESSION_CONSOLE_RESUME` | `tmux` | `headless` dùng `claude -p` thay tmux |
-| `CLAUDE_BIN` | `claude` | binary Claude Code |
-| `SESSION_CONSOLE_DEBUG` | | in log HTTP |
+| `SESSION_CONSOLE_HOST` / `PORT` | `127.0.0.1` / `8765` | defaults for `run` |
+| `SESSION_CONSOLE_TOKEN` | token file | access token |
+| `SESSION_CONSOLE_REPOS` | `~/Desktop/repos:~/repos:~/code:…` (whichever exist) | where to scan repos for the New picker and scratchpad labels |
+| `SESSION_CONSOLE_ROOTS` | `~:/data:/tmp` | directories the files panel may browse |
+| `SESSION_CONSOLE_CONFIG` | `~/.config/session_console` | prefs, token, assistant directory |
+| `SESSION_CONSOLE_ASSISTANT_DIR` | `<config>/assistant` | cwd of the Super Assistant (CLAUDE.md + settings are created on first run and never overwritten once you edit them) |
+| `SESSION_CONSOLE_CARDS` | `1` | `0` disables automatic wiki cards |
+| `SESSION_CONSOLE_CARD_MODEL` | `haiku` | model that writes the cards |
+| `SESSION_CONSOLE_RESUME` | `tmux` | `headless` uses `claude -p` instead of tmux |
+| `CLAUDE_BIN` | `claude` | Claude Code binary |
+| `SESSION_CONSOLE_DEBUG` | | print HTTP logs |
 
-## Cách nó hoạt động
+## How it works
 
-| Việc | Cách |
+| What | How |
 |---|---|
-| Session đang chạy | `claude agents --json --all` + `~/.claude/sessions/<pid>.json` |
-| Session cũ | `~/.claude/projects/*/<sid>.jsonl`, 100 file mới nhất + session đã pin |
-| Hội thoại live | tail transcript, đẩy qua SSE mỗi giây; mặc định 3MB cuối, *load all* đọc hết |
-| Gửi tin | `tmux send-keys` vào pane của process claude (tìm qua chuỗi ppid) |
-| Prompt / menu | `tmux capture-pane` rồi parse: hộp quyền, AskUserQuestion (tab, mô tả, Submit), plan, gợi ý ghost |
-| Chỉ mục | `~/.cache/session_console/index.db`, FTS5 `unicode61 remove_diacritics 2`, cập nhật theo byte offset mỗi 30 giây |
+| Running sessions | `claude agents --json --all` + `~/.claude/sessions/<pid>.json` |
+| Past sessions | `~/.claude/projects/*/<sid>.jsonl`, newest 100 files plus pinned sessions |
+| Live conversation | tails the transcript and pushes it over SSE every second; last 3MB by default, *load all* reads everything |
+| Sending a message | `tmux send-keys` into the pane of the claude process (found through the ppid chain) |
+| Prompts / menus | `tmux capture-pane` then parse: permission box, AskUserQuestion (tabs, descriptions, Submit), plan approval, ghost suggestion |
+| Index | `~/.cache/session_console/index.db`, FTS5 `unicode61 remove_diacritics 2`, updated by byte offset every 30 seconds |
 
-## Bảo mật
+## Security
 
-Ai có token là **gõ được vào mọi session Claude của bạn** và đọc được file trong `SESSION_CONSOLE_ROOTS`. Chỉ mở qua Tailscale, VPN hoặc LAN tin cậy; không public ra Internet. Server từ chối bind ngoài loopback nếu không có token.
+Anyone with the token can **type into every one of your Claude sessions** and read files under `SESSION_CONSOLE_ROOTS`. Expose it only over Tailscale, a VPN, or a trusted LAN; never on the public Internet. The server refuses to bind outside loopback without a token.
 
-Console đọc màn hình tmux của Claude Code bằng regex, nên khi CLI đổi giao diện (ví dụ bản 2.1.326 đổi dòng nhập trống thành `❯ Try "…"`) có thể cần cập nhật. Đã test với Claude Code 2.1.318 → 2.1.326.
+The console reads Claude Code's tmux screen with regexes, so a CLI UI change (for example 2.1.326 changed the empty input line to `❯ Try "…"`) may need an update. Tested with Claude Code 2.1.318 → 2.1.326.
 
-## Giới hạn (cố ý)
+## Limits (by design)
 
-- Không có tài khoản người dùng, một token cho cả máy.
-- Không chạy trong Docker: nó phải thấy `tmux`, `claude` và `~/.claude` của host.
-- Giao diện tiếng Việt.
+- No user accounts; one token per machine.
+- Does not run in Docker: it must see the host's `tmux`, `claude` and `~/.claude`.
 
-MIT. Phát triển từ `personal-workspace/session_console`.
+MIT.

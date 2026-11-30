@@ -113,14 +113,14 @@ def cmd_list(a):
         title = m["title"] or m["first_prompt"] or "(no title)"
         print(f"session://{sid}")
         print(f"  {title}")
-        print(f"  {g} · {short_ts(first)} → {short_ts(last)} · {cnt} đoạn · {card.get('status', '?')}")
+        print(f"  {g} · {short_ts(first)} → {short_ts(last)} · {cnt} msgs · {card.get('status', '?')}")
         if card.get("summary"):
             print(f"  ↳ {card['summary']}")
         if card.get("keywords"):
             print("  # " + ", ".join(card["keywords"]))
         n += 1
         if not a.all and n >= 60:
-            print("… (dùng --all để xem hết)")
+            print("… (use --all to see everything)")
             break
     print(f"\n{n} session")
 
@@ -150,14 +150,14 @@ def cmd_search(a):
         if (role in ("user", "assistant") or len(s["snips"]) < 2) and len(s["snips"]) < 3:
             s["snips"].append((seq, ts, role, name, snip))
     order = sorted(by.items(), key=lambda kv: (-min(kv[1]["conv"], 3), kv[1]["best"]))[: a.limit]
-    print(f"{len(rows)} đoạn khớp trong {len(by)} session · FTS: {expr}\n")
+    print(f"{len(rows)} matching messages in {len(by)} sessions · FTS: {expr}\n")
     for sid, s in order:
         path = c.execute("SELECT path FROM files WHERE sid=?", (sid,)).fetchone()[0]
         m = meta_of(path)
         card = c.execute("SELECT card FROM cards WHERE sid=?", (sid,)).fetchone()
         card = json.loads(card[0]) if card and card[0] else {}
         print(f"session://{sid}   {m['title'] or m['first_prompt'] or ''}")
-        print(f"  {group_name(m['cwd'])} · {s['hits']} khớp" + (f" · {card['summary']}" if card.get("summary") else ""))
+        print(f"  {group_name(m['cwd'])} · {s['hits']} hits" + (f" · {card['summary']}" if card.get("summary") else ""))
         for seq, ts, role, name, snip in s["snips"]:
             who = role if role != "tool_use" else f"tool {name}"
             print(f"  - [{who} · {short_ts(ts)}] {snip.replace(chr(10), ' ')[:260]}")
@@ -180,20 +180,20 @@ def cmd_card(a):
             if p.startswith("/"):
                 files[p] = files.get(p, 0) + 1
     print(f"session://{sid}")
-    print(f"tiêu đề: {m['title']}\nthư mục: {m['cwd']} · nhánh: {m['branch']}")
-    print(f"thời gian: {short_ts(rows[0][0]) if rows else '?'} → {short_ts(rows[-1][0]) if rows else '?'} · {len(users)} lượt người dùng · {len(rows)} đoạn")
+    print(f"title: {m['title']}\ndirectory: {m['cwd']} · branch: {m['branch']}")
+    print(f"time: {short_ts(rows[0][0]) if rows else '?'} → {short_ts(rows[-1][0]) if rows else '?'} · {len(users)} user turns · {len(rows)} msgs")
     if card:
-        print(f"\ntóm tắt ({card.get('status')}): {card.get('summary')}")
+        print(f"\nsummary ({card.get('status')}): {card.get('summary')}")
         for b in card.get("bullets", []):
             print(f"  • {b}")
-        print("từ khoá: " + ", ".join(card.get("keywords", [])))
+        print("keywords: " + ", ".join(card.get("keywords", [])))
     else:
-        print("\n(chưa có tóm tắt" + (f"; lỗi: {row[3]}" if row and row[3] else "") + ")")
+        print("\n(no summary yet" + (f"; error: {row[3]}" if row and row[3] else "") + ")")
     if files:
-        print("\nfile đụng nhiều nhất:")
+        print("\nmost-touched files:")
         for p, n in sorted(files.items(), key=lambda kv: -kv[1])[:12]:
             print(f"  {p}  ×{n}")
-    print("\nyêu cầu đầu của người dùng:")
+    print("\nfirst user requests:")
     for ts, role, name, text in users[:6]:
         print(f"  [{short_ts(ts)}] {text[:200].replace(chr(10), ' ')}    session://{sid}?ts={ts}")
     if len(users) > 6:
