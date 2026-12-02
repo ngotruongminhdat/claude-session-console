@@ -587,13 +587,37 @@ def parse_tabs(line):
     return tabs
 
 
+def strip_preview_box(lines):
+    """AskUserQuestion with option previews draws a box (┌─┐ │ │ └─┘, plus 'Notes: …') to the RIGHT of the
+    options. Cut everything from the box's left column until the next separator so option labels stay clean."""
+    out, col, k = [], None, 0
+    while k < len(lines):
+        l = lines[k]
+        if col is None:
+            m = re.search(r"┌─{3,}┐\s*$", l)
+            if m and m.start() > 8:
+                col = m.start()
+        elif SEP_RE.match(l):
+            col = None
+        if col is not None:
+            l = l[:col].rstrip()
+        out.append(l)
+        k += 1
+    return out
+
+
 def parse_prompt(txt):
     """Detect an interactive dialog at the bottom of the pane: a question followed by numbered options
     (permission prompts, AskUserQuestion, plan approval, trust prompt). Returns None when nothing is pending."""
     # strip box-drawing frames (permission dialogs are drawn inside │ … │)
-    lines = [re.sub(r"^\s*[│┃]\s?", "", l.rstrip()).rstrip(" │┃") for l in txt.split("\n")]
+    lines = strip_preview_box([l.rstrip() for l in txt.split("\n")])
+    lines = [re.sub(r"^\s*[│┃]\s?", "", l).rstrip(" │┃") for l in lines]
     idxs = [k for k, l in enumerate(lines) if OPT_RE.match(l)]
-    tab_at = next((k for k in range(len(lines) - 1, max(-1, len(lines) - 16), -1) if "☐" in lines[k] or "☒" in lines[k]), None)
+    # the tab strip ('←  ☐ A  ☐ B  ✔ Submit  →') can sit far above the options when a preview box is tall
+    tab_at = next((k for k in range(len(lines) - 1, -1, -1)
+                   if ("☐" in lines[k] or "☒" in lines[k]) and ("←" in lines[k] or "→" in lines[k])), None)
+    if tab_at is None:
+        tab_at = next((k for k in range(len(lines) - 1, max(-1, len(lines) - 16), -1) if "☐" in lines[k] or "☒" in lines[k]), None)
     if not idxs:
         # AskUserQuestion on its Submit tab: no options, just the strip + a summary + "Enter to submit"
         if tab_at is None:
@@ -642,7 +666,11 @@ def parse_prompt(txt):
         q.insert(0, l.strip())
         k -= 1
     tail = "\n".join(lines[block[-1] + 1: block[-1] + 7]).lower()
-    confirm = "enter to confirm" in tail or "enter to" in tail
+    # the key-hint line sits under the (possibly tall) option area; accept it anywhere below the options
+    below = [l for l in lines[block[-1] + 1:] if "enter to" in l.lower()]
+    confirm = bool(below)
+    if "enter to" not in tail and below:
+        tail = below[0]
     # a real dialog has a ❯ cursor on one option or a confirm hint; a numbered list in prose has neither
     if not any(o["selected"] for o in opts) and not confirm:
         return None
