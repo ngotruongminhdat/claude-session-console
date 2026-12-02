@@ -175,25 +175,6 @@ body.split #main.viewing>#viewer #vsplit{display:block}
 .sr .sn .r{font-size:10.5px;color:var(--dim);margin-right:6px;text-transform:uppercase;letter-spacing:.03em}
 .sr .sn mark,.srh mark{background:var(--acc-soft);color:var(--acc-text);border-radius:3px;padding:0 1px}
 .msg a.slink{color:var(--acc-text);text-decoration-style:dotted}.msg a.slink::before{content:'⇢ ';opacity:.7}
-#wikiDlg{width:min(900px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;display:flex;flex-direction:column}
-#wikiDlg[open]{display:flex}
-#wikiDlg .wh{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
-#wikiDlg .wh b{font-size:15px}#wikiDlg .wh input{flex:1;padding:7px 10px;border-radius:8px;background:var(--bg)}
-#wikiDlg .wh .cnt{font-size:12px;color:var(--dim);white-space:nowrap}
-#wikiDlg .wb{overflow:auto;padding:10px 18px 18px;min-height:0}
-.wg{margin:10px 0 4px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:var(--panel);padding:4px 0}
-.wc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;background:var(--bg)}
-.wc.active{border-color:var(--acc-border)}
-.wc .t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.wc .t a{font-weight:600;color:var(--fg);text-decoration:none;cursor:pointer}.wc .t a:hover{color:var(--acc-text)}
-.wc .t .st{font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
-.wc .t .st.ongoing{color:var(--ok);border-color:var(--ok)}.wc .t .st.done{color:var(--acc-text);border-color:var(--acc-border)}
-.wc .m{font-size:11.5px;color:var(--dim);margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
-.wc .sum{margin-top:6px;font-size:13px;line-height:1.45}
-.wc ul{margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.45}.wc ul li{margin:2px 0}
-.wc .kw{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}.wc .kw span{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--acc-soft);color:var(--acc-text);cursor:pointer}
-.wc .files{margin-top:6px;font-size:11.5px;color:var(--dim);font-family:var(--mono);line-height:1.5}.wc .files a{color:var(--dim);text-decoration:none;cursor:pointer}.wc .files a:hover{color:var(--acc-text)}
-.wc .pend{font-size:12px;color:var(--dim);font-style:italic;margin-top:4px}
-.wc .act{margin-top:8px;display:flex;gap:6px}.wc .act button{font-size:12px;padding:4px 10px}
 .msg.hl{outline:2px solid var(--acc);outline-offset:2px;transition:outline-color 1.2s}
 .msg.hl.fade{outline-color:transparent}
 .chip{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;line-height:1.3}
@@ -511,7 +492,6 @@ body.nosb #side{display:none}
         <button class="chip" id="runOnly" title="Hide on-disk transcripts">Running</button>
         <button class="chip" id="foldersBtn" title="Choose which folders (repos) to show">Folders</button>
         <button class="chip" id="showHidden" title="Also show hidden sessions / folders"><span id="showAllLbl">Hidden</span><span class="n" id="hidCnt"></span></button>
-        <button class="chip" id="wikiBtn" title="Wiki cards: automatic summary of every session">Wiki</button>
         <button class="chip" id="libBtn" title="Super Assistant: ask in plain words, it searches the index and points to the right session">Super Assistant</button>
       </div>
     </div>
@@ -524,7 +504,7 @@ body.nosb #side{display:none}
         <span class="thwrap"><button id="themeBtn" title="Theme">☾ theme</button>
           <div id="themeMenu"></div></span>
         <span class="sep"></span>
-        <button id="wikiCur" title="Wiki card of this session (summary, touched files)">wiki</button><button id="filesBtn" title="File tree of this session's repo (Ctrl+Shift+E)">files</button><button id="logsBtn" title="Show/hide tool activity blocks between your message and the answer">logs</button><button id="termBtn" style="display:none" title="Show the live tmux screen and key buttons (permission prompts, menus, plan approval…)">terminal</button><button id="loadAll" title="Load the whole transcript (can be large)">load all</button><button id="stopBtn" style="display:none">stop</button>
+        <button id="filesBtn" title="File tree of this session's repo (Ctrl+Shift+E)">files</button><button id="logsBtn" title="Show/hide tool activity blocks between your message and the answer">logs</button><button id="termBtn" style="display:none" title="Show the live tmux screen and key buttons (permission prompts, menus, plan approval…)">terminal</button><button id="loadAll" title="Load the whole transcript (can be large)">load all</button><button id="stopBtn" style="display:none">stop</button>
       </span></div>
     <div id="log"><div id="empty"><div class="big">❯</div><b>Pick a session on the left</b><br>or press <kbd>+ New</kbd> to start one<br><span style="font-size:12px;opacity:.8"><kbd>Ctrl</kbd>+<kbd>B</kbd> hide sidebar · <kbd>/</kbd> commands · <kbd>@</kbd> files · <kbd>Esc</kbd> interrupt</span></div></div>
     <div id="viewer">
@@ -589,10 +569,6 @@ body.nosb #side{display:none}
       <span><button value="cancel">Cancel</button> <button class="primary" value="ok">Save</button></span>
     </div>
   </form>
-</dialog>
-<dialog id="wikiDlg">
-  <div class="wh"><b>Wiki</b><input id="wikiQ" placeholder="filter by title, summary, keyword, file…" autocomplete="off"><span class="cnt" id="wikiCnt"></span><button id="wikiAll" title="show every session">all</button><button id="wikiClose">✕</button></div>
-  <div class="wb" id="wikiBody"></div>
 </dialog>
 <dialog id="newDlg">
   <form method="dialog">
@@ -1482,39 +1458,8 @@ function renderSearch(L){
     L.appendChild(d);
   }
 }
-// ---- wiki: one card per session (facts from the index + haiku summary written in the background)
-const WIKI={list:null,mode:'all',sid:null,q:''};
+// short date for session:// link labels
 function fmtD(ts){if(!ts)return '';const d=new Date(typeof ts==='number'?ts*1000:ts);return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});}
-function cardHtml(w,full){
-  const live=findSess(w.sid)||{};const title=live.name||w.title||w.first_prompt||w.sid.slice(0,8);const c=w.card;const f=w.facts||{};
-  const span=w.first_ts||f.first_ts?`${fmtD(w.first_ts||f.first_ts)} → ${fmtD(w.last_ts||f.last_ts)}`:fmtD(w.mtime);
-  let h=`<div class="wc${w.sid===state.cur?' active':''}" data-sid="${w.sid}"><div class="t"><a class="go" title="open session">${esc(title)}</a>${c&&c.status?`<span class="st ${esc(c.status)}">${esc(c.status)}</span>`:''}${live.kind&&live.kind!=='disk'?'<span class="st ongoing">running</span>':''}</div>`+
-    `<div class="m"><span>${esc(w.group_name||'')}</span><span>${span}</span>${f.user_turns!=null?`<span>${f.user_turns} turns · ${f.tool_calls} tools</span>`:(w.n?`<span>${w.n} msgs</span>`:'')}${w.branch?`<span class="mono">${esc(w.branch)}</span>`:''}</div>`;
-  if(c){h+=`<div class="sum">${esc(c.summary||'')}</div>`;
-    if(full&&c.bullets&&c.bullets.length)h+='<ul>'+c.bullets.map(b=>'<li>'+linkify(esc(b))+'</li>').join('')+'</ul>';
-    if(c.keywords&&c.keywords.length)h+='<div class="kw">'+c.keywords.map(k=>`<span data-k="${esc(k)}" title="search every session">${esc(k)}</span>`).join('')+'</div>';}
-  else h+=`<div class="pend">${w.card_err?'summary failed: '+esc(w.card_err):'no summary yet · generated in the background'}</div>`;
-  if(full&&f.files&&f.files.length)h+='<div class="files">'+f.files.slice(0,10).map(x=>`<a class="flink" data-path="${esc(x.path)}">${esc(x.path.replace(/^\/home\/[^/]+\//,'~/'))}</a> <span style="opacity:.6">×${x.n}</span>`).join('<br>')+'</div>';
-  if(full)h+=`<div class="act"><button class="go">open session</button><button class="resum" title="rerun the summary with claude -p (a few seconds)">${c?(w.stale?'summarize again (changed)':'summarize again'):'summarize now'}</button></div>`;
-  return h+'</div>';
-}
-function renderWiki(){
-  const B=$('#wikiBody');const q=WIKI.q.toLowerCase();
-  if(WIKI.mode==='one'){const w=WIKI.one;B.innerHTML=w?cardHtml(w,true):'<div class="pend">loading…</div>';$('#wikiCnt').textContent='';return;}
-  const L=WIKI.list;if(!L){B.innerHTML='<div class="pend">loading…</div>';return;}
-  const rows=L.sessions.filter(w=>{if(!q)return true;const c=w.card||{};const live=findSess(w.sid)||{};
-    return [live.name,w.title,w.first_prompt,w.group_name,w.cwd,c.summary,...(c.bullets||[]),...(c.keywords||[])].join(' ').toLowerCase().includes(q);});
-  $('#wikiCnt').textContent=`${rows.length}/${L.sessions.length} sessions${L.pending?` · ${L.pending} awaiting summary`:''}`;
-  const groups=new Map();for(const w of rows){const k=w.group_name||'?';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(w);}
-  let h='';for(const [g,ws] of groups){h+=`<div class="wg">${esc(g)} · ${ws.length}</div>`+ws.map(w=>cardHtml(w,false)).join('');}
-  B.innerHTML=h||'<div class="pend">nothing here</div>';
-}
-async function openWiki(sid){
-  const d=$('#wikiDlg');if(!d.open)d.showModal();
-  if(sid){WIKI.mode='one';WIKI.sid=sid;WIKI.one=null;renderWiki();try{WIKI.one=await api('/api/wiki?sid='+sid);}catch(e){WIKI.one=null;toast(e.message,true);}renderWiki();}
-  else{WIKI.mode='all';renderWiki();try{WIKI.list=await api('/api/wiki');}catch(e){toast(e.message,true);}renderWiki();$('#wikiQ').focus();}
-}
-$('#wikiBtn').onclick=()=>openWiki(null);
 // the assistant: one session living in the assistant dir (CLAUDE.md there tells it how to use `session-console wiki`)
 async function openLibrarian(){
   const dir=state.sessions.overseer_dir;if(!dir){toast('old server, no Super Assistant support',true);return;}
@@ -1530,18 +1475,6 @@ async function openLibrarian(){
   catch(e){toast(e.message,true);}
 }
 $('#libBtn').onclick=openLibrarian;
-$('#wikiCur').onclick=()=>{if(state.cur)openWiki(state.cur);};
-$('#wikiAll').onclick=()=>openWiki(null);
-$('#wikiClose').onclick=()=>$('#wikiDlg').close();
-$('#wikiQ').oninput=e=>{WIKI.q=e.target.value.trim();if(WIKI.mode==='one'){WIKI.mode='all';if(!WIKI.list)openWiki(null);}renderWiki();};
-$('#wikiBody').addEventListener('click',async e=>{
-  const card=e.target.closest('.wc');if(!card)return;const sid=card.dataset.sid;
-  if(e.target.closest('.go')){$('#wikiDlg').close();select(sid);return;}
-  if(e.target.closest('.flink')){e.preventDefault();$('#wikiDlg').close();if(state.cur!==sid)select(sid);setTimeout(()=>openPreviewPath(e.target.closest('.flink').dataset.path),300);return;}
-  if(e.target.closest('.kw span')){const k=e.target.closest('.kw span').dataset.k;$('#wikiDlg').close();$('#filter').value=k;UI.filter=k;$('#ftHint').style.display='';ftSearch(k);return;}
-  if(e.target.closest('.resum')){e.target.textContent='summarizing…';e.target.disabled=true;try{WIKI.one=await api('/api/wiki?sid='+sid+'&now=1');WIKI.list=null;}catch(err){toast(err.message,true);}renderWiki();return;}
-  if(WIKI.mode==='all'&&e.target.closest('.t a, .sum')){openWiki(sid);}
-});
 // session://<sid> and session://<sid>?ts=<iso> links (written by the librarian session) -> jump in the console
 const SLINK_RE=/session:\/\/([0-9a-f-]{8,36})(?:\?ts=([0-9TZ:.\-]+))?/g;
 function linkSessions(seg){return seg.replace(SLINK_RE,(m,sid,ts)=>{const s=[...state.sessions.running,...state.sessions.recent].find(x=>x.sessionId.startsWith(sid));const lbl=s?(s.name||s.title||sid.slice(0,8)):sid.slice(0,8);return `<a href="#" class="slink" data-sid="${sid}"${ts?` data-ts="${ts}"`:''} title="open session ${sid}">${esc(lbl)}${ts?' @ '+fmtD(ts):''}</a>`;});}

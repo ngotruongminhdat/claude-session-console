@@ -4,7 +4,7 @@ Self-hosted web console for the **Claude Code** sessions on your machine. One st
 
 - View and chat with every session (running or finished) from a browser, your phone, or another machine over Tailscale/LAN.
 - Sessions run inside **tmux**, so they are real sessions: permission prompts, AskUserQuestion, `/commands`, artifacts and images all show up in the web UI.
-- **Full-text search** across every transcript (sqlite FTS5), **wiki cards** that auto-summarize each session, and a **Super Assistant**: a Claude session that answers "which session has the work on X" with links that jump straight to the right message.
+- **Full-text search** across every transcript (sqlite FTS5) and a **Super Assistant**: a Claude session that answers "which session has the work on X" with links that jump straight to the right message.
 
 ## Install
 
@@ -30,11 +30,10 @@ On first run the server generates a token and prints the URL with it. `session-c
 | New session | *+ New* button: name, directory (type to search repos), model, permission mode |
 | Permission prompts, menus, plans | cards appear inline in the chat, click to answer; or the *terminal* button shows the real tmux screen |
 | Full-text search | type in the filter box and press **Enter**; diacritics optional, `"phrase"` matches whole; click a snippet to jump to that message |
-| Wiki | the *Wiki* chip (every session) or the *wiki* button (current session); *summarize again* forces a rebuild |
 | Super Assistant | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
 | View files / images / PDFs | click a file link in the chat, or the *files* button opens the repo tree |
 
-Wiki cards are written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable. Summaries are model-written and can be off, so every card links back to its source.
+The Super Assistant reads per-session summary cards written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable.
 
 `session-console wiki search|list|card|show|now` works from the terminal too and only reads the index.
 
