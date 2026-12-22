@@ -44,9 +44,9 @@ CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
 TAIL_BYTES = 3 * 1024 * 1024  # initial view = last 3MB of the transcript
 PERMISSION_MODES = ["default", "acceptEdits", "auto", "plan", "dontAsk", "bypassPermissions"]
 MODELS = [  # alias -> label shown in the picker; aliases resolve to the latest model of that tier
-    ("fable", "Fable 5.2 (claude-fable-5-2)"), ("opus", "Opus 5.5 (claude-opus-5-5)"),
-    ("sonnet", "Sonnet 5.5 (claude-sonnet-5-5)"), ("haiku", "Haiku 5.5 (claude-haiku-5-5)"),
-    ("claude-fable-5-1", "Fable 5.1 (pinned)"),
+    ("fable", "Fable 5.2 (claude-fable-5-2)"), ("opus", "Opus 5.6 (claude-opus-5-6)"),
+    ("sonnet", "Sonnet 5.6 (claude-sonnet-5-6)"), ("haiku", "Haiku 5.5 (claude-haiku-5-5)"),
+    ("claude-opus-5-5", "Opus 5.5 (pinned)"), ("claude-fable-5-1", "Fable 5.1 (pinned)"),
 ]
 MODEL_RE = re.compile(r"^[A-Za-z0-9._\[\]-]{1,64}$")
 
