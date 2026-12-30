@@ -784,6 +784,19 @@ body.nosb #side{display:none}
 #stage{border-radius:20px;border-color:color-mix(in srgb,var(--acc) 26%,var(--line));box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 60px color-mix(in srgb,var(--acc) 8%,transparent),0 10px 40px #0005}
 #stage::before,#stage::after{display:none}
 :root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{border-color:transparent;box-shadow:inset 3px 0 0 -1px var(--line-strong);border-radius:6px}
+/* ---- helper robots: one per running subagent, standing around the main robot ---- */
+#stageSubs{position:absolute;inset:0;pointer-events:none;z-index:2}
+#stageSubs .sub{position:absolute;bottom:24px;width:0;display:flex;flex-direction:column;align-items:center;animation:subIn .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i)*70ms)}
+#stageSubs .sub b{font:600 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--fg);padding:2px 5px;margin-bottom:3px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+#stageSubs .sub:nth-child(4n+3) b,#stageSubs .sub:nth-child(4n) b{margin-bottom:15px}
+#stageSubs .rb{width:22px;height:24px;flex:none;filter:drop-shadow(0 0 6px currentColor)}
+#stageSubs .sub:nth-child(3n+2) .rb{color:var(--ok)}#stageSubs .sub:nth-child(3n) .rb{color:var(--busy)}
+#stageSubs .sub::after{content:'';width:30px;height:7px;margin-top:-2px;border-radius:50%;border:1px solid var(--acc);opacity:.7;animation:subRing 1.8s ease-out infinite;animation-delay:calc(var(--i)*-300ms)}
+#stageSubs em{position:absolute;left:14px;top:9px;font:600 9.5px/1 var(--mono);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-text)}
+@keyframes subIn{from{transform:translateY(-26px) scale(.3);opacity:0}}
+@keyframes subRing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@media (max-width:700px){#stageSubs .sub b{display:none}#stageSubs .sub{bottom:14px}}
+@media (prefers-reduced-motion:reduce){#stageSubs .sub,#stageSubs .sub::after{animation:none}}
 </style>
 </head>
 <body>
@@ -901,7 +914,7 @@ body.nosb #side{display:none}
     <div id="compose">
       <div id="cmdpop"></div>
       <div class="cwrap">
-        <div id="stage" aria-hidden="true"><div class="fx floor"></div><div class="fx beam"></div><div class="fx sparks"><i style="left:45%;--x:15px;--t:3.6s;--dl:-1.5s;--z:4px"></i><i style="left:70%;--x:14px;--t:2.4s;--dl:-0.1s;--z:4px"></i><i style="left:46%;--x:10px;--t:2.8s;--dl:-4.0s;--z:4px"></i><i style="left:64%;--x:47px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:44%;--x:21px;--t:2.6s;--dl:-3.7s;--z:4px"></i><i style="left:30%;--x:25px;--t:4.2s;--dl:-0.6s;--z:2px"></i><i style="left:49%;--x:39px;--t:2.3s;--dl:-3.5s;--z:4px"></i><i style="left:68%;--x:32px;--t:4.6s;--dl:-1.6s;--z:4px"></i><i style="left:55%;--x:33px;--t:4.3s;--dl:-1.8s;--z:2px"></i><i style="left:53%;--x:-48px;--t:2.3s;--dl:-2.0s;--z:3px"></i><i style="left:57%;--x:39px;--t:3.8s;--dl:-1.2s;--z:4px"></i><i style="left:66%;--x:-16px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:51%;--x:27px;--t:4.6s;--dl:-0.1s;--z:3px"></i><i style="left:68%;--x:25px;--t:4.0s;--dl:-2.8s;--z:3px"></i><i style="left:64%;--x:55px;--t:3.7s;--dl:-0.4s;--z:2px"></i><i style="left:70%;--x:46px;--t:4.8s;--dl:-1.1s;--z:2px"></i><i style="left:34%;--x:1px;--t:4.4s;--dl:-4.0s;--z:2px"></i><i style="left:52%;--x:42px;--t:2.4s;--dl:-3.6s;--z:2px"></i></div>
+        <div id="stage" aria-hidden="true"><div class="fx floor"></div><div class="fx beam"></div><div id="stageSubs"></div><div class="fx sparks"><i style="left:45%;--x:15px;--t:3.6s;--dl:-1.5s;--z:4px"></i><i style="left:70%;--x:14px;--t:2.4s;--dl:-0.1s;--z:4px"></i><i style="left:46%;--x:10px;--t:2.8s;--dl:-4.0s;--z:4px"></i><i style="left:64%;--x:47px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:44%;--x:21px;--t:2.6s;--dl:-3.7s;--z:4px"></i><i style="left:30%;--x:25px;--t:4.2s;--dl:-0.6s;--z:2px"></i><i style="left:49%;--x:39px;--t:2.3s;--dl:-3.5s;--z:4px"></i><i style="left:68%;--x:32px;--t:4.6s;--dl:-1.6s;--z:4px"></i><i style="left:55%;--x:33px;--t:4.3s;--dl:-1.8s;--z:2px"></i><i style="left:53%;--x:-48px;--t:2.3s;--dl:-2.0s;--z:3px"></i><i style="left:57%;--x:39px;--t:3.8s;--dl:-1.2s;--z:4px"></i><i style="left:66%;--x:-16px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:51%;--x:27px;--t:4.6s;--dl:-0.1s;--z:3px"></i><i style="left:68%;--x:25px;--t:4.0s;--dl:-2.8s;--z:3px"></i><i style="left:64%;--x:55px;--t:3.7s;--dl:-0.4s;--z:2px"></i><i style="left:70%;--x:46px;--t:4.8s;--dl:-1.1s;--z:2px"></i><i style="left:34%;--x:1px;--t:4.4s;--dl:-4.0s;--z:2px"></i><i style="left:52%;--x:42px;--t:2.4s;--dl:-3.6s;--z:2px"></i></div>
           <svg xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="stageGlow">
@@ -1368,7 +1381,7 @@ function stashView(){
   const a=log.querySelector('#ask');if(a)a.remove();const w=log.querySelector('#working');if(w)w.remove();ASK.key=null;
   if(!log.childNodes.length)return;
   const frag=document.createDocumentFragment();while(log.firstChild)frag.appendChild(log.firstChild);
-  VIEWS.set(state.cur,{frag,offset:state.offset,hist:state.hist,R:{...R,pendingBg:new Map(R.pendingBg)},artifactMap:state.artifactMap,ts:Date.now()});
+  VIEWS.set(state.cur,{frag,offset:state.offset,hist:state.hist,R:{...R,pendingBg:new Map(R.pendingBg),subs:new Map(R.subs)},artifactMap:state.artifactMap,ts:Date.now()});
   if(VIEWS.size>8){let old=null;for(const [k,v] of VIEWS)if(!old||v.ts<VIEWS.get(old).ts)old=k;VIEWS.delete(old);}
 }
 function select(sid,opts={}){
@@ -1376,7 +1389,7 @@ function select(sid,opts={}){
   stashView();
   try{if(location.hash!=='#'+sid)history.replaceState(null,'','#'+sid);localStorage.setItem('sc_last',sid);}catch(e){}
   const v=opts.reload?null:VIEWS.get(sid);if(v)VIEWS.delete(sid);
-  state.cur=sid;state.offset=-1;CP.root=null;state.hist=[];state.histIdx=null;state.draft='';R.act=null;R.lastAssistant=null;R.lastKind=null;R.lastTool=null;R.paneBusy=false;R.bgAgents=0;R.pendingBg=new Map();R.sentAt=0;SUG.text='';renderGhost();syncModelSel();$('#log').innerHTML='';renderList();updateTop();
+  state.cur=sid;state.offset=-1;CP.root=null;state.hist=[];state.histIdx=null;state.draft='';R.act=null;R.lastAssistant=null;R.lastKind=null;R.lastTool=null;R.paneBusy=false;R.bgAgents=0;R.pendingBg=new Map();R.subs=new Map();R.sentAt=0;SUG.text='';renderGhost();syncModelSel();$('#log').innerHTML='';renderList();updateTop();
   if(state.es){state.es.close();state.es=null;}
   if(document.body.classList.contains('files'))treeRender();
   state.artifactMap={};
@@ -1485,7 +1498,7 @@ function toolShort(name,inp){ if(!inp||typeof inp!=='object')return '';
   const v=inp.description||inp.command||inp.file_path||inp.pattern||inp.query||inp.url||inp.skill||inp.prompt||inp.path||inp.to||'';
   return String(v).replace(/\s+/g,' ').slice(0,110);}
 // rendering state: one open "activity" group collects tool calls / results / thinking / interim notes
-const R={act:null,n:0,tools:[],lastAssistant:null,lastKind:null,lastTool:null,lastTs:0,paneBusy:false,sentAt:0,bgAgents:0,pendingBg:new Map()};
+const R={act:null,n:0,tools:[],lastAssistant:null,lastKind:null,lastTool:null,lastTs:0,paneBusy:false,sentAt:0,bgAgents:0,pendingBg:new Map(),subs:new Map()};
 function bgPending(){const cutoff=Date.now()-3*3600*1000;for(const [k,t] of R.pendingBg)if(t<cutoff)R.pendingBg.delete(k);return R.pendingBg.size;}
 function isBusy(){
   const s=findSess(state.cur);if(!s)return false;
@@ -1552,6 +1565,14 @@ function stageActivity(kind,tool){
   if(/^Task/.test(tool)||['TodoWrite','ExitPlanMode','EnterPlanMode','AskUserQuestion'].includes(tool))return 'plan';
   return 'execute';
 }
+function renderSubs(on){
+  const box=$('#stageSubs'),cut=Date.now()-3*3600*1000;
+  for(const [k,v] of R.subs)if(v.ts<cut)R.subs.delete(k);
+  const subs=on?[...R.subs.values()]:[],key=subs.map(x=>x.label+x.ts).join('|');
+  if(box.dataset.k===key)return;box.dataset.k=key;
+  const SLOT=[42,58,35.5,64.5,29,71];
+  box.innerHTML=subs.slice(0,6).map((x,i)=>`<span class="sub" style="left:${SLOT[i]}%;--i:${i}"><b>${esc(x.label.length>10?x.label.slice(0,9)+'…':x.label)}</b><span class="rb">${BOT_SVG}</span></span>`).join('')+(subs.length?`<em>${subs.length} subagent${subs.length>1?'s':''}${subs.length>6?' · showing 6':''}</em>`:'');
+}
 function renderWorking(){
   const log=$('#log');let w=$('#working');
   if(!w){w=document.createElement('div');w.id='working';w.innerHTML='<span class="sp"></span><span class="txt"></span><span class="dots"></span><button title="Interrupt (Esc)">■ Stop</button>';w.querySelector('button').onclick=interruptTurn;}
@@ -1560,7 +1581,7 @@ function renderWorking(){
   const atBottom=on&&log.scrollHeight-log.scrollTop-log.clientHeight<120;
   $('#interrupt').classList.toggle('on',on);
   stage.classList.toggle('on',on);
-  stage.classList.toggle('has-helpers',on&&(R.lastTool==='Agent'||R.lastTool==='Task'));
+  renderSubs(on);
   if(on){const k=R.lastKind;const s=findSess(state.cur);const mainBusy=R.paneBusy||(s&&s.control==='job')||Date.now()-R.sentAt<20000;
     const nbg=bgPending();
     const t=(!mainBusy&&nbg>0)?`Waiting for ${nbg} background task${nbg>1?'s':''}`:k==='tool_use'?'Running '+(R.lastTool||'tool'):k==='thinking'?'Thinking':k==='user'?'Thinking':k==='tool_result'?'Working':'Working';
@@ -1608,7 +1629,7 @@ function appendItems(items,initial){
     if(it.role==='user'&&/^\s*<task-notification>/.test(it.text||'')){ // a background task finished
       const g=(tag)=>{const m=new RegExp('<'+tag+'>([\\s\\S]*?)</'+tag+'>').exec(it.text);return m?m[1].trim():'';};
       const tid=g('tool-use-id'),st=g('status'),sum=g('summary')||g('task-id');
-      if(tid)R.pendingBg.delete(tid);
+      if(tid){R.pendingBg.delete(tid);R.subs.delete(tid);}
       d.className='msg system bgdone';d.innerHTML=`${st==='completed'?'✓':st==='failed'?'✗':'⟲'} background ${esc(st||'update')}: ${esc(sum).slice(0,160)}`;
       actAdd(log,d,null,!initial);renderWorking();continue;
     }
@@ -1621,10 +1642,12 @@ function appendItems(items,initial){
       d.className='msg assistant';if(it.ts)d.dataset.ts=it.ts;d.innerHTML=`<div class="hdr"><span class="who">${avatar('agent')}<span class="lbl a" title="click to rename">${esc(LBL.agent)}</span></span><span class="ts">${fmtT(it.ts)}</span></div>${md(it.text)}`;log.appendChild(d);R.lastAssistant=d;R.act=null;}
     else if(it.role==='tool_use'){d.className='msg tool_use';const inp=safeJson(it.input);const short=toolShort(it.name,inp);if(it.id&&inp){TOOL_IN.set(it.id,{name:it.name,inp});if(TOOL_IN.size>2000)TOOL_IN.delete(TOOL_IN.keys().next().value);}
       if(it.id&&inp&&(inp.run_in_background===true||(it.name==='Agent'&&inp.subagent_type!=='fork')))R.pendingBg.set(it.id,Date.parse(it.ts)||Date.now());
+      if(it.id&&inp&&(it.name==='Agent'||it.name==='Task'))R.subs.set(it.id,{label:String(inp.subagent_type||inp.name||'agent'),desc:String(inp.description||''),ts:Date.parse(it.ts)||Date.now()});
       d.innerHTML=`<details><summary><span class="tn">${esc(it.name)}</span>${short?`<span class="td">${esc(short)}</span>`:''}</summary><pre class="ti">${esc(prettyJson(inp,it.input))}${it.truncated?' …':''}</pre></details>`;actAdd(log,d,it.name,!initial);}
     else if(it.role==='tool_result'){d.className='msg tool_result'+(it.is_error?' err':'');const t=(it.text||'').replace(/^\s+/,'');const first=t.split('\n')[0].slice(0,140);
       // only Claude Code's own background-task acknowledgements count (a tool result that merely mentions "background" does not)
       if(it.tool_use_id&&/(command|agent|task)[^\n]{0,60}(running|started) in (the )?background[^\n]{0,40}\bid\b|background (task|agent|command) id[:\s]/i.test(t.slice(0,400)))R.pendingBg.set(it.tool_use_id,Date.parse(it.ts)||Date.now());
+      else if(it.tool_use_id)R.subs.delete(it.tool_use_id);  // a foreground subagent returned
       d.innerHTML=t.length>first.length?`<details><summary><span class="rl">⎿</span>${esc(first)||'<i>result</i>'}<span class="rc">${t.length>1000?(t.length/1000).toFixed(1)+'k':t.length} chars${it.is_error?' · error':''}</span></summary><pre class="ti">${esc(t)}</pre></details>`:`<span class="rl">⎿</span>${esc(t)||'<i>(empty result)</i>'}`;actAdd(log,d,null,!initial);
       if(it.images&&it.images.length){const ti=TOOL_IN.get(it.tool_use_id);const src=ti&&ti.inp&&(ti.inp.file_path||ti.inp.path||ti.inp.url||'');const d2=document.createElement('div');d2.className='msg image';
         d2.innerHTML=`<div class="cap">📷 ${esc(ti?ti.name:'tool')}${src?' · <a href="#" class="flink" data-path="'+esc(src)+'">'+esc(src)+'</a>':''}</div>${imgsHtml(it.images)}`;log.appendChild(d2);R.act=null;}}
