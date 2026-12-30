@@ -1124,6 +1124,12 @@ def parse_record(d):
     """One jsonl record -> list of display items."""
     t = d.get("type")
     items = []
+    if t == "queue-operation" and d.get("operation") == "enqueue":
+        # a background task/subagent finished while the session was busy: the notice is queued, not a user record
+        c = d.get("content")
+        if isinstance(c, str) and c.lstrip().startswith("<task-notification>"):
+            items.append({"role": "user", "text": c, "ts": d.get("timestamp"), "meta": False})
+        return items
     if t in ("user", "assistant"):
         if d.get("isSidechain"):
             return items

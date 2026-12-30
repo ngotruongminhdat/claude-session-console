@@ -797,6 +797,21 @@ body.nosb #side{display:none}
 @keyframes subRing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
 @media (max-width:700px){#stageSubs .sub b{display:none}#stageSubs .sub{bottom:14px}}
 @media (prefers-reduced-motion:reduce){#stageSubs .sub,#stageSubs .sub::after{animation:none}}
+/* ---- let the backdrop show: translucent chrome and panels over the scene (kept last) ---- */
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene{opacity:.62;-webkit-mask-image:linear-gradient(#0008,#000 55%);mask-image:linear-gradient(#0008,#000 55%)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main:has(#empty) #scene{opacity:1}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(14px);border-bottom-color:#ffffff14}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #hint,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #attach{background:transparent;border-top-color:transparent}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 55%,transparent) 60%)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{background:color-mix(in srgb,var(--panel) 58%,transparent);backdrop-filter:blur(14px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #stage{background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(8px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{background:color-mix(in srgb,var(--panel) 62%,transparent);backdrop-filter:blur(12px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 66%,transparent);backdrop-filter:blur(12px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .hdr{background:transparent}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act{background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(6px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{background:color-mix(in srgb,var(--bg) 40%,transparent);backdrop-filter:blur(6px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -1626,10 +1641,11 @@ function appendItems(items,initial){
       else if(it.role==='user'&&it.meta){/* system-injected, keep previous kind */}
       else{R.lastKind=it.role;if(it.role==='tool_use')R.lastTool=it.name;}}
     const d=document.createElement('div');
-    if(it.role==='user'&&/^\s*<task-notification>/.test(it.text||'')){ // a background task finished
+    if(it.role==='user'&&/^\s*(\[SYSTEM NOTIFICATION[^\n]*\n[\s\S]{0,600}?)?<task-notification>\s*<task-id>/.test(it.text||'')){ // a background task finished (newer CLIs prefix a notice banner)
       const g=(tag)=>{const m=new RegExp('<'+tag+'>([\\s\\S]*?)</'+tag+'>').exec(it.text);return m?m[1].trim():'';};
       const tid=g('tool-use-id'),st=g('status'),sum=g('summary')||g('task-id');
       if(tid){R.pendingBg.delete(tid);R.subs.delete(tid);}
+      {const aid=g('task-id');if(aid)for(const [k,v] of R.subs)if(v.agentId===aid)R.subs.delete(k);}  // later notices carry only the agent id
       d.className='msg system bgdone';d.innerHTML=`${st==='completed'?'✓':st==='failed'?'✗':'⟲'} background ${esc(st||'update')}: ${esc(sum).slice(0,160)}`;
       actAdd(log,d,null,!initial);renderWorking();continue;
     }
@@ -1647,7 +1663,8 @@ function appendItems(items,initial){
     else if(it.role==='tool_result'){d.className='msg tool_result'+(it.is_error?' err':'');const t=(it.text||'').replace(/^\s+/,'');const first=t.split('\n')[0].slice(0,140);
       // only Claude Code's own background-task acknowledgements count (a tool result that merely mentions "background" does not)
       if(it.tool_use_id&&/(command|agent|task)[^\n]{0,60}(running|started) in (the )?background[^\n]{0,40}\bid\b|background (task|agent|command) id[:\s]/i.test(t.slice(0,400)))R.pendingBg.set(it.tool_use_id,Date.parse(it.ts)||Date.now());
-      else if(it.tool_use_id)R.subs.delete(it.tool_use_id);  // a foreground subagent returned
+      else if(it.tool_use_id&&/async agent launched|working in the background/i.test(t.slice(0,600))){const sb=R.subs.get(it.tool_use_id),m=/agentId:\s*([A-Za-z0-9_-]+)/.exec(t);if(sb&&m)sb.agentId=m[1];}
+      else if(it.tool_use_id)R.subs.delete(it.tool_use_id);  // a foreground subagent returned; async ones stay until their completion notice
       d.innerHTML=t.length>first.length?`<details><summary><span class="rl">⎿</span>${esc(first)||'<i>result</i>'}<span class="rc">${t.length>1000?(t.length/1000).toFixed(1)+'k':t.length} chars${it.is_error?' · error':''}</span></summary><pre class="ti">${esc(t)}</pre></details>`:`<span class="rl">⎿</span>${esc(t)||'<i>(empty result)</i>'}`;actAdd(log,d,null,!initial);
       if(it.images&&it.images.length){const ti=TOOL_IN.get(it.tool_use_id);const src=ti&&ti.inp&&(ti.inp.file_path||ti.inp.path||ti.inp.url||'');const d2=document.createElement('div');d2.className='msg image';
         d2.innerHTML=`<div class="cap">📷 ${esc(ti?ti.name:'tool')}${src?' · <a href="#" class="flink" data-path="'+esc(src)+'">'+esc(src)+'</a>':''}</div>${imgsHtml(it.images)}`;log.appendChild(d2);R.act=null;}}
