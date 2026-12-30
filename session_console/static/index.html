@@ -823,21 +823,35 @@ body.nosb #side{display:none}
 :root[data-theme="nexus"] #main:not(:has(#empty)) #sideOrb{right:6px}
 @container (max-width:1120px){:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}}
 body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
-#sideOrb .nl{stroke:#9fe6ff;stroke-opacity:.45;stroke-width:1.3;fill:none}
-#sideOrb .nl.fire{stroke:#eaffff;stroke-opacity:.95;stroke-width:1.8;stroke-dasharray:7 60;animation:orbFire 1.6s linear infinite;animation-delay:var(--dl)}
-#sideOrb .nn{fill:#bff4ff;filter:drop-shadow(0 0 5px #6fe6ff);animation:orbTw 2.4s ease-in-out infinite;animation-delay:var(--dl)}
-#sideOrb .nn.hot{fill:#ff9ad6;filter:drop-shadow(0 0 6px #ff4da6)}
-#sideOrb .mer{transform-box:fill-box;transform-origin:center;animation:orbSpin 10s linear infinite;animation-delay:var(--dl,0s)}
-#sideOrb .brain{transform-box:fill-box;transform-origin:center;animation:orbSway 9s ease-in-out infinite}
-#sideOrb .ring{animation:orbDash 5s linear infinite}#sideOrb .ring.rv{animation-direction:reverse;animation-duration:8s}
-#sideOrb .halo{animation:orbHalo 3.2s ease-in-out infinite}#sideOrb .beam{animation:orbHalo 2.6s ease-in-out infinite}
-#sideOrb>circle,#sideOrb>g:nth-of-type(1),#sideOrb>g:nth-of-type(2),#sideOrb>path:first-of-type{animation:orbFloat 5s ease-in-out infinite}
-@keyframes orbFire{to{stroke-dashoffset:-67}}@keyframes orbTw{50%{opacity:.25;transform:scale(.7)}}
-@keyframes orbSpin{0%{transform:scaleX(1)}50%{transform:scaleX(.02)}100%{transform:scaleX(1)}}
-@keyframes orbSway{50%{transform:rotate(7deg) scale(1.04)}}@keyframes orbDash{to{stroke-dashoffset:-76}}
-@keyframes orbHalo{50%{opacity:.12}}@keyframes orbFloat{50%{transform:translateY(-8px)}}
-#sideOrb .nn{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:reduce){#sideOrb *{animation:none!important}}
+/* Motion stays on the artwork inside each fixed margin. */
+#sideBot .sbot-body{animation:sbotHover 4.8s ease-in-out infinite}
+#sideBot .sbot-eyes{transform-box:fill-box;transform-origin:center;animation:sbotBlink 5.7s ease-in-out infinite}
+#sideBot .sbot-hand{transform-origin:85px 258px;animation:sbotPresent 5.8s ease-in-out infinite}
+#sideBot .sbot-beacon{animation:sbotLight 2.2s ease-in-out infinite}
+#sideBot .sbot-wave{transform-box:fill-box;transform-origin:center;animation:sbotWave 3.8s ease-in-out infinite}
+#sideBot .sbot-wave + .sbot-wave{animation-delay:-1.9s}
+@keyframes sbotHover{50%{transform:translateY(-5px)}}
+@keyframes sbotBlink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.08)}}
+@keyframes sbotPresent{50%{transform:rotate(-5deg)}}
+@keyframes sbotLight{50%{opacity:.42}}
+@keyframes sbotWave{50%{transform:scale(1.07);opacity:.28}}
+/* Keep the caption legible as the illustration scales down in narrow margins. */
+#sideOrb text{font-size:clamp(16px,88px - 5cqw,30px)}
+#sideOrb .sorb-float{animation:sorbFloat 6.2s ease-in-out infinite}
+#sideOrb .sorb-glow{animation:sorbBreathe 4.6s ease-in-out infinite}
+#sideOrb .sorb-node{animation:sorbTwinkle 3.1s ease-in-out var(--delay,0s) infinite}
+#sideOrb .sorb-pulse{stroke:#fff;stroke-width:2.6;stroke-dasharray:4 96;animation:sorbFire 3.6s linear var(--delay,0s) infinite}
+/* Two opposing 50-unit arcs make one complete revolution. */
+#sideOrb .sorb-orbit{stroke-dasharray:10 3 1 11;animation:sorbOrbit 24s linear infinite}
+#sideOrb .sorb-charge{stroke-dasharray:.16 49.84;animation-delay:-4s}
+@keyframes sorbFloat{50%{transform:translateY(-7px)}}
+@keyframes sorbBreathe{50%{opacity:.52}}
+@keyframes sorbTwinkle{50%{opacity:.46}}
+@keyframes sorbFire{to{stroke-dashoffset:-100}}
+@keyframes sorbOrbit{to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){
+  #sideBot *,#sideOrb *{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -910,28 +924,307 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
 <g fill="none" stroke="#bff4ff" stroke-opacity=".75" stroke-width="2"><circle cx="118" cy="-100" r="30"/><path d="M106 -100a12 14 0 0 1 24 0a12 14 0 0 1 -24 0M118 -114v28M108 -104h8M120 -96h8"/><path d="M88 -100H66V-62" stroke-opacity=".4"/><g class="nxpanel" transform="translate(-236 -10) skewY(5)"><rect width="132" height="88" rx="6" fill="#0b1140" fill-opacity=".5"/><path d="M12 16h44M12 26h28" stroke-opacity=".6"/><path d="M14 70l22-14 18 8 24-26 22 10 20-30" stroke="#ffb14d" stroke-width="3" stroke-linejoin="round"/><path d="M110 14l10 4-4 10" stroke="#ffb14d" stroke-width="3"/></g><path class="nxpanel" d="M-104 44H-72" stroke-opacity=".4"/><circle cx="96" cy="20" r="15" stroke="#ffb14d" stroke-width="7" stroke-dasharray="5 4.4" class="spin"/><circle cx="96" cy="20" r="5" stroke="#ffb14d"/></g></g>
 <g class="ann" fill="#dff8ff" fill-opacity=".8" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2"><text x="1110" y="716">AGENT-01 // ONLINE</text><text x="262" y="726" font-size="11">GRID 07 // ORCHESTRATION PLANE</text></g>
 </svg></div>
-    <svg id="sideOrb" class="sc-nexus" viewBox="-175 -200 350 440" aria-hidden="true">
-<defs><radialGradient id="nxOrb" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#bff9ff" stop-opacity=".5"/><stop offset=".45" stop-color="#3f6bff" stop-opacity=".28"/><stop offset="1" stop-color="#a66bff" stop-opacity=".55"/></radialGradient>
-<clipPath id="nxOrbClip"><circle r="119"/></clipPath></defs>
-<circle r="150" fill="#5fe6ff" opacity=".28" filter="url(#nxGlow)" class="halo"/>
-<g fill="none" stroke="#bff4ff"><ellipse rx="168" ry="44" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 10" transform="rotate(-22)" class="ring"/><ellipse rx="158" ry="30" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="26 12" transform="rotate(18)" class="ring rv"/></g>
-<circle r="120" fill="url(#nxOrb)" stroke="#bff4ff" stroke-width="2.5"/>
-<g clip-path="url(#nxOrbClip)"><g fill="none" stroke="#9fe6ff" stroke-opacity=".3" stroke-width="1.2"><ellipse rx="120" ry="34"/><ellipse rx="104" ry="24" cy="-58"/><ellipse rx="104" ry="24" cy="58"/>
-<ellipse rx="120" ry="120" class="mer"/><ellipse rx="120" ry="120" class="mer" style="--dl:-2.5s"/><ellipse rx="120" ry="120" class="mer" style="--dl:-5s"/><ellipse rx="120" ry="120" class="mer" style="--dl:-7.5s"/></g>
-<g class="brain"><path d='M-60 -54L-71 -19' class='nl fire' style='--dl:-1.6s'/><path d='M-60 -54L-26 -22' class='nl' style='--dl:-0.9s'/><path d='M-60 -54L-35 -83' class='nl' style='--dl:-1.0s'/><path d='M27 -84L-6 -86' class='nl fire' style='--dl:-0.5s'/><path d='M27 -84L4 -36' class='nl' style='--dl:-0.2s'/><path d='M27 -84L28 -57' class='nl' style='--dl:-0.4s'/><path d='M-6 -86L4 -36' class='nl fire' style='--dl:-2.1s'/><path d='M-6 -86L-35 -83' class='nl' style='--dl:-3.0s'/><path d='M-6 -86L28 -57' class='nl' style='--dl:-0.5s'/><path d='M66 11L74 -25' class='nl fire' style='--dl:-0.1s'/><path d='M66 11L27 -18' class='nl' style='--dl:-3.0s'/><path d='M66 11L91 1' class='nl' style='--dl:-1.6s'/><path d='M66 11L66 49' class='nl fire' style='--dl:-1.2s'/><path d='M74 -25L27 -18' class='nl' style='--dl:-0.7s'/><path d='M74 -25L91 1' class='nl' style='--dl:-1.8s'/><path d='M74 -25L28 -57' class='nl fire' style='--dl:-2.5s'/><path d='M27 -18L4 -36' class='nl' style='--dl:-1.4s'/><path d='M27 -18L-26 -22' class='nl' style='--dl:-1.3s'/><path d='M27 -18L11 41' class='nl fire' style='--dl:-0.2s'/><path d='M27 -18L28 -57' class='nl' style='--dl:-2.7s'/><path d='M-48 9L-71 -19' class='nl' style='--dl:-0.1s'/><path d='M-48 9L-26 -22' class='nl fire' style='--dl:-1.5s'/><path d='M-48 9L-26 28' class='nl' style='--dl:-2.5s'/><path d='M-48 9L-27 57' class='nl' style='--dl:-0.4s'/><path d='M-71 -19L-26 -22' class='nl fire' style='--dl:-2.2s'/><path d='M-17 85L11 41' class='nl' style='--dl:-2.8s'/><path d='M-17 85L27 84' class='nl' style='--dl:-1.9s'/><path d='M-17 85L-26 28' class='nl fire' style='--dl:-2.4s'/><path d='M-17 85L-27 57' class='nl' style='--dl:-0.3s'/><path d='M-17 85L-50 73' class='nl' style='--dl:-1.3s'/><path d='M4 -36L-26 -22' class='nl fire' style='--dl:-0.4s'/><path d='M4 -36L-35 -83' class='nl' style='--dl:-2.5s'/><path d='M4 -36L28 -57' class='nl' style='--dl:-0.9s'/><path d='M-26 -22L-35 -83' class='nl fire' style='--dl:-1.4s'/><path d='M-26 -22L-26 28' class='nl' style='--dl:-3.0s'/><path d='M91 1L66 49' class='nl' style='--dl:-2.6s'/><path d='M11 41L27 84' class='nl fire' style='--dl:-2.9s'/><path d='M11 41L-26 28' class='nl' style='--dl:-1.4s'/><path d='M11 41L-27 57' class='nl' style='--dl:-1.5s'/><path d='M11 41L66 49' class='nl fire' style='--dl:-2.2s'/><path d='M27 84L-27 57' class='nl' style='--dl:-1.4s'/><path d='M27 84L66 49' class='nl' style='--dl:-0.9s'/><path d='M-26 28L-27 57' class='nl fire' style='--dl:-1.2s'/><path d='M-26 28L-50 73' class='nl' style='--dl:-0.4s'/><path d='M-27 57L-50 73' class='nl' style='--dl:-1.1s'/><circle cx='-60' cy='-54' r='4.5' class='nn hot' style='--dl:-2.3s'/><circle cx='27' cy='-84' r='4.5' class='nn' style='--dl:-2.2s'/><circle cx='-6' cy='-86' r='3.5' class='nn' style='--dl:-0.4s'/><circle cx='66' cy='11' r='3.5' class='nn' style='--dl:-0.7s'/><circle cx='74' cy='-25' r='4.5' class='nn' style='--dl:-2.1s'/><circle cx='27' cy='-18' r='3.5' class='nn hot' style='--dl:-0.2s'/><circle cx='-48' cy='9' r='3.5' class='nn' style='--dl:-1.7s'/><circle cx='-71' cy='-19' r='4.5' class='nn' style='--dl:-0.1s'/><circle cx='-17' cy='85' r='3.5' class='nn' style='--dl:-0.9s'/><circle cx='4' cy='-36' r='4.5' class='nn' style='--dl:-1.6s'/><circle cx='-26' cy='-22' r='3.5' class='nn hot' style='--dl:-0.6s'/><circle cx='91' cy='1' r='4.5' class='nn' style='--dl:-1.7s'/><circle cx='11' cy='41' r='3.5' class='nn' style='--dl:-1.6s'/><circle cx='27' cy='84' r='4.5' class='nn' style='--dl:-2.0s'/><circle cx='-35' cy='-83' r='3.5' class='nn' style='--dl:-1.3s'/><circle cx='-26' cy='28' r='3.5' class='nn hot' style='--dl:-0.8s'/><circle cx='28' cy='-57' r='3.5' class='nn' style='--dl:-1.1s'/><circle cx='-27' cy='57' r='4.5' class='nn' style='--dl:-1.6s'/><circle cx='66' cy='49' r='3.5' class='nn' style='--dl:-0.8s'/><circle cx='-50' cy='73' r='4.5' class='nn' style='--dl:-0.8s'/></g></g>
-<path d="M-70 -86A112 112 0 0 1 20 -116" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
-<g transform="translate(0 196)"><ellipse rx="92" ry="22" fill="none" stroke="#5fe6ff" stroke-width="8" filter="url(#nxGlow)"/><ellipse rx="92" ry="22" fill="none" stroke="#bff4ff" stroke-width="2.5"/><ellipse rx="60" ry="14" fill="none" stroke="#ff7ac8" stroke-width="2"/><ellipse rx="120" ry="30" fill="none" stroke="#bff4ff" stroke-opacity=".45" stroke-dasharray="3 9"/></g>
-<path d="M-60 196L-38 118H38L60 196z" fill="#5fe6ff" opacity=".16" class="beam"/>
-<text y="-150" text-anchor="middle" fill="#dff8ff" fill-opacity=".8" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="3">NEURAL CORE</text>
-</svg>
-    <svg id="sideBot" class="sc-nexus" viewBox="-160 -140 330 372" aria-hidden="true"><g filter="url(#nxGlow)" fill="none" stroke="#5fe6ff" stroke-width="8"><ellipse cy="168" rx="104" ry="36"/></g>
-<g fill="none"><ellipse cy="168" rx="104" ry="36" stroke="#bff4ff" stroke-width="3"/><ellipse cy="168" rx="72" ry="25" stroke="#ff7ac8" stroke-width="2.5"/><ellipse cy="168" rx="136" ry="48" stroke="#bff4ff" stroke-opacity=".5" stroke-dasharray="3 9"/></g>
-<g class="bot"><g filter="url(#nxGlow)" fill="#6fe6ff" opacity=".55"><ellipse cy="-30" rx="60" ry="52"/><ellipse cy="74" rx="48" ry="64"/></g>
-<path d="M-56 -52Q-74 -96 -60 -116M56 -52Q74 -96 60 -116" fill="none" stroke="#bff4ff" stroke-width="5" stroke-linecap="round"/>
-<g fill="url(#nxBot)" fill-opacity=".92"><ellipse cy="74" rx="46" ry="62"/><ellipse cx="-60" cy="74" rx="12" ry="36"/><ellipse cx="60" cy="74" rx="12" ry="36"/><circle cx="-60" cy="-28" r="12"/><circle cx="60" cy="-28" r="12"/><ellipse cy="-30" rx="58" ry="50"/></g>
-<rect x="-42" y="-54" width="84" height="46" rx="21" fill="#0b1140"/><ellipse cx="-17" cy="-34" rx="6" ry="8" fill="#8ff"/><ellipse cx="17" cy="-34" rx="6" ry="8" fill="#8ff"/><path d="M-10 -20Q0 -12 10 -20" fill="none" stroke="#8ff" stroke-width="3" stroke-linecap="round"/>
-<ellipse cy="66" rx="92" ry="24" fill="none" stroke="#bff4ff" stroke-opacity=".7" stroke-width="1.5" transform="rotate(-18 0 66)"/><circle cx="-84" cy="92" r="4" fill="#ff7ac8"/><circle cx="80" cy="38" r="4" fill="#fff"/></g>
-<g fill="none" stroke="#bff4ff" stroke-opacity=".75" stroke-width="2"><circle cx="118" cy="-100" r="30"/><path d="M106 -100a12 14 0 0 1 24 0a12 14 0 0 1 -24 0M118 -114v28M108 -104h8M120 -96h8"/><path d="M88 -100H66V-62" stroke-opacity=".4"/><circle cx="96" cy="20" r="15" stroke="#ffb14d" stroke-width="7" stroke-dasharray="5 4.4" class="spin"/><circle cx="96" cy="20" r="5" stroke="#ffb14d"/></g></svg>
+    <svg id="sideOrb" class="sc-nexus" viewBox="-170 -174 340 440" aria-hidden="true">
+      <defs>
+        <radialGradient id="sorbAura"><stop offset="0" stop-color="#5fe6ff" stop-opacity=".8"/><stop offset=".32" stop-color="#3f7dff" stop-opacity=".52"/><stop offset=".74" stop-color="#442cff" stop-opacity=".28"/><stop offset="1" stop-color="#3f7dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sorbLight"><stop offset="0" stop-color="#fff"/><stop offset="0.16" stop-color="#bff4ff" stop-opacity=".96"/><stop offset=".42" stop-color="#5fe6ff" stop-opacity=".52"/><stop offset="1" stop-color="#168aff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sorbGlass" fx=".38" fy=".38"><stop offset="0" stop-color="#154b9e"/><stop offset=".45" stop-color="#0c2874"/><stop offset=".75" stop-color="#091749"/><stop offset=".9" stop-color="#040c30"/><stop offset=".965" stop-color="#123891"/><stop offset="1" stop-color="#66dfff"/></radialGradient>
+        <linearGradient id="sorbRim" x1=".15" y1=".1" x2=".84" y2=".9"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#64edff"/><stop offset=".36" stop-color="#396dff"/><stop offset=".56" stop-color="#1c43cc"/><stop offset=".78" stop-color="#986bff"/><stop offset="1" stop-color="#bff4ff"/></linearGradient>
+        <radialGradient id="sorbSky" cx=".32" cy=".14" r=".76"><stop offset="0" stop-color="#d8fcff" stop-opacity=".74"/><stop offset=".4" stop-color="#81caff" stop-opacity=".22"/><stop offset=".85" stop-color="#478fff" stop-opacity=".03"/><stop offset="1" stop-color="#367fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sorbLimb"><stop offset="0" stop-color="#407bfb" stop-opacity="0"/><stop offset=".74" stop-color="#2716af" stop-opacity="0"/><stop offset=".88" stop-color="#09123c" stop-opacity=".45"/><stop offset=".972" stop-color="#369dff" stop-opacity=".22"/><stop offset="1" stop-color="#bff4ff" stop-opacity=".68"/></radialGradient>
+        <linearGradient id="sorbFiber" gradientUnits="userSpaceOnUse" x1="12" y1="-76" x2="66" y2="60"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#67f6ff"/><stop offset=".53" stop-color="#47baff"/><stop offset=".8" stop-color="#8078ff"/><stop offset="1" stop-color="#d1baff"/></linearGradient>
+        <linearGradient id="sorbTract" gradientUnits="userSpaceOnUse" x1="80" y1="-40" x2="0" y2="42"><stop offset="0" stop-color="#8aaaff"/><stop offset=".32" stop-color="#7a3cff"/><stop offset=".7" stop-color="#ff76c9"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <linearGradient id="sorbOrbit"><stop offset="0" stop-color="#8d65ff"/><stop offset=".18" stop-color="#df96ff"/><stop offset=".4" stop-color="#7a3cff" stop-opacity=".42"/><stop offset=".68" stop-color="#3f7dff" stop-opacity=".65"/><stop offset=".9" stop-color="#5fe6ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+        <linearGradient id="sorbCone" x2="0" y2="1"><stop offset="0" stop-color="#3f7dff" stop-opacity="0"/><stop offset=".6" stop-color="#3f7dff" stop-opacity=".21"/><stop offset="1" stop-color="#6ffbff" stop-opacity=".84"/></linearGradient>
+        <linearGradient id="sorbMetal"><stop offset="0" stop-color="#3f7dff"/><stop offset=".13" stop-color="#191359"/><stop offset=".44" stop-color="#162384"/><stop offset=".57" stop-color="#3645b8"/><stop offset=".87" stop-color="#10094b"/><stop offset="1" stop-color="#7a3cff"/></linearGradient>
+        <radialGradient id="sorbHot"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="#ffe3ff"/><stop offset=".36" stop-color="#ff4da6" stop-opacity=".82"/><stop offset="1" stop-color="#7a3cff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sorbDepth"><stop offset="0" stop-color="#060e36" stop-opacity=".9"/><stop offset=".45" stop-color="#09194e" stop-opacity=".6"/><stop offset=".9" stop-color="#07133e" stop-opacity=".16"/><stop offset="1" stop-color="#07133e" stop-opacity="0"/></radialGradient>
+        <filter id="sorbBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+        <g id="sorbStar">
+          <circle r="11" fill="url(#sorbLight)"/>
+          <path d="M0-6Q.6-.7 6 0Q.6.7 0 6Q-.6.7-6 0Q-.6-.7 0-6" fill="#fff"/>
+          <circle r="2.5" fill="#fff"/>
+        </g>
+        <!-- One hemisphere. Each main tract has a normalized length for its travelling highlight. -->
+        <path id="sorbCortex" pathLength="100" d="M5-44C-2-77 27-91 43-67C58-73 73-61 72-45C87-45 97-29 89-14C106-4 100 21 83 26C90 44 70 62 55 53C50 71 23 76 12 60Q6 55 7 44C4 24 21 20 9 1C-2-16 12-27 5-44Z"/>
+        <path id="sorbCrown" pathLength="100" d="M1 69C4 41 32 48 29 24S1-8 22-32C39-52 28-60 19-64"/>
+        <path id="sorbArch" pathLength="100" d="M8 11C22-1 47-3 49-24S40-52 57-55"/>
+        <path id="sorbFold" pathLength="100" d="M29 24C46 6 66 23 78 3C88-14 70-29 57-20S62 0 49 5"/>
+        <path id="sorbRise" pathLength="100" d="M5 77C9 53 40 67 47 37C52 17 73 42 83 26"/>
+        <path id="sorbFan" pathLength="100" d="M7-13C10-30 40-23 39-43C38-59 65-39 72-45"/>
+        <g id="sorbFine" stroke="url(#sorbFiber)" stroke-width=".95" opacity=".85" fill="none">
+          <path d="M5-44C0-71 37-82 43-67C38-51 72-70 72-45C69-30 87-36 89-14C98-8 97 10 83 26Q85 57 55 53C39 76 12 68 7 44"/>
+          <path d="M22-32C36-44 26-51 19-52S9-42 15-39C22-34 24-46 19-44M5-44C2-21 21-19 25-8C38 10 9 26 17 39M5-44C4-22 25-25 29-10"/>
+          <path d="M43-67C45-54 23-49 16-39M57-55C47-60 44-48 58-47S89-39 89-14C83-21 67-21 64-12Q60 0 49 5"/>
+          <path d="M47 37C29 44 19 46 15 56S41 68 55 53C39 61 40 29 59 27S97 12 89-14M83 26C87 32 77 48 67 46S59 33 65 35S68 42 63 42"/>
+          <path d="M9 1C34 5 54-2 49-24Q46-40 72-45M29 24Q45-1 58 3C83 10 80-17 69-9M9 1C15 10 14 26 29 24C53 23 69 37 83 26"/>
+          <path d="M7 44C16 64 29 52 32 45Q38 30 47 37M10 52C11 64 42 58 47 37M22-32C48-43 69-19 49-9"/>
+        </g>
+        <g id="sorbLobe" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="url(#sorbFiber)" stroke-width="2.25">
+            <use href="#sorbCortex"/><use href="#sorbArch"/><use href="#sorbFan"/><use href="#sorbFold"/>
+          </g>
+          <g stroke="url(#sorbTract)" stroke-width="2.8">
+            <use href="#sorbCrown"/><use href="#sorbRise"/>
+            <path stroke-width="1.6" d="M29 24C30-5 70 16 69-9S54-32 72-45M39-43Q25-47 22-32M47 37Q36 28 29 24"/>
+          </g>
+          <g stroke="url(#sorbFiber)" stroke-width="1.15" opacity=".82">
+            <path d="M5-44C12-73 26-76 43-67C54-54 25-60 39-43C47-34 74-42 89-14M6-38C16-73 47-66 39-43S48-15 29-9C13-4 15 11 8 18"/>
+            <path d="M5-44Q20-67 22-45T7-13C11-25 39-17 39-43M12-50C30-55 16-37 8-29M43-67C42-55 68-61 72-45C58-49 43-59 49-24"/>
+            <path d="M22-32C10-9 47-15 33 5M22-32C14-17 40-26 39-43M49-24Q54-39 72-45C63-27 90-39 89-14C88 8 79 19 60 20S44 48 29 50"/>
+            <path d="M57-20C82-30 85 4 65 10S33 5 29 24C25 46 13 39 7 44M57-20Q75-20 69-9T49 5C38 8 38 0 29 7M89-14Q97 15 72 18T55 53"/>
+            <path d="M8 11C9-6 40-2 49-24M9 1C35-11 42 20 29 24C18 25 8 13 7-13M7 44C10 64 36 41 38 27S76 32 83 26"/>
+            <path d="M47 37C42 50 69 53 83 26M47 37Q50 55 31 59T7 44M9 1C29 15 6 38 23 30M5 77Q-1 51 23 41T29 24M55 53Q50 39 69 38T83 26"/>
+          </g>
+        </g>
+        <g id="sorbJunctions" fill="#fff">
+          <circle cx="5" cy="-44" r="1.7"/><circle cx="39" cy="-43" r="2"/><circle cx="57" cy="-20" r="1.8"/>
+          <circle cx="7" cy="-13" r="1.7"/><circle cx="49" cy="5" r="1.6"/><circle cx="8" cy="11" r="2"/>
+          <circle cx="83" cy="26" r="2.1"/><circle cx="55" cy="53" r="1.7"/><circle cx="7" cy="44" r="2"/>
+        </g>
+        <g id="sorbBrain">
+          <use href="#sorbLobe" transform="scale(-1 1)"/>
+          <use href="#sorbLobe" transform="translate(0 2) scale(1 .97)"/>
+          <path d="M-29 24Q0-4 29 25M-17 38Q0 18 17 39M-9 1Q0 7 9 3M-7-13Q0-8 7-11" fill="none" stroke="#7d92ff" stroke-width="1.25"/>
+        </g>
+        <path id="sorbTrack" d="M-166 0A166 68 0 0 0 166 0" pathLength="50"/>
+        <g id="sorbBand" fill="none" stroke-linecap="round">
+          <use href="#sorbTrack" stroke="url(#sorbOrbit)" stroke-width="7" opacity=".76" filter="url(#sorbBlur)"/>
+          <use href="#sorbTrack" stroke="url(#sorbOrbit)" stroke-width="2.4"/>
+        </g>
+      </defs>
+      <!-- Stationary emitter and the column of light behind the glass. -->
+      <g transform="translate(0 181)">
+        <ellipse rx="138" ry="41" fill="url(#sorbAura)"/>
+        <path d="M-82-1V8A82 18 0 0 0 82 8V-1Z" fill="url(#sorbMetal)" stroke="#536aff"/>
+        <ellipse rx="82" ry="18" fill="#0a144a" stroke="url(#sorbRim)" stroke-width="2"/>
+        <ellipse rx="68" ry="14" fill="url(#sorbAura)" stroke="#3f7dff" stroke-width="1.6"/>
+        <ellipse rx="57" ry="11" fill="#122584" stroke="#5fe6ff" stroke-width="1.7"/>
+        <ellipse rx="47" ry="10" fill="url(#sorbLight)"/>
+        <path d="M-67-96H67L18 0Q0 6-18 0Z" fill="url(#sorbCone)" class="sorb-glow"/>
+        <path d="M-29-75H29L6 0H-6Z" fill="url(#sorbCone)" filter="url(#sorbBlur)"/>
+        <path d="M-43-78L-10 0H-8L-40-78ZM43-78L10 0H8L40-78ZM-2-80H2V0H-2Z" fill="url(#sorbCone)"/>
+        <ellipse rx="94" ry="5" fill="url(#sorbLight)"/>
+        <ellipse rx="42" ry="17" fill="url(#sorbLight)" class="sorb-glow"/>
+      </g>
+      <g class="sorb-float">
+        <circle r="168" fill="url(#sorbAura)"/>
+        <g transform="rotate(161)" fill="none" stroke-linecap="round">
+          <use href="#sorbBand"/>
+          <use href="#sorbTrack" stroke="#edffff" stroke-width="1.6" class="sorb-orbit"/>
+          <use href="#sorbTrack" stroke="#fff" stroke-width="4.5" class="sorb-orbit sorb-charge"/>
+        </g>
+        <circle r="125" fill="url(#sorbGlass)" stroke="url(#sorbRim)" stroke-width="3"/>
+        <circle r="117" fill="url(#sorbAura)" class="sorb-glow"/>
+        <ellipse cx="-38" cy="29" rx="54" ry="42" fill="#7a3cff" opacity=".17" filter="url(#sorbBlur)"/>
+        <ellipse rx="32" ry="92" fill="url(#sorbDepth)"/>
+        <use href="#sorbBrain" transform="translate(0 -3) scale(.92)" opacity=".24"/>
+        <use href="#sorbBrain" filter="url(#sorbBlur)" opacity=".72"/>
+        <use href="#sorbFine" transform="scale(-1 1)"/>
+        <use href="#sorbFine" transform="translate(0 2) scale(1 .97)"/>
+        <use href="#sorbBrain"/>
+        <g fill="none" stroke-linecap="round">
+          <g transform="translate(0 2) scale(1 .97)">
+            <use href="#sorbCrown" class="sorb-pulse"/>
+            <use href="#sorbArch" class="sorb-pulse" style="--delay:-1.2s"/>
+            <use href="#sorbFold" class="sorb-pulse" style="--delay:-2.6s"/>
+          </g>
+          <g transform="scale(-1 1)">
+            <use href="#sorbFan" class="sorb-pulse" style="--delay:-2.2s"/>
+            <use href="#sorbRise" class="sorb-pulse" style="--delay:-.9s"/>
+            <use href="#sorbCrown" class="sorb-pulse" style="--delay:-1.7s"/>
+          </g>
+        </g>
+        <g transform="scale(-1 1)">
+          <use href="#sorbStar" x="43" y="-67" class="sorb-node" style="--delay:-1.8s"/>
+          <use href="#sorbStar" x="72" y="-45" class="sorb-node" style="--delay:-2.65s"/>
+          <circle cx="22" cy="-32" r="10" fill="url(#sorbHot)" class="sorb-node" style="--delay:-.7s"/>
+          <circle cx="22" cy="-32" r="2.1" fill="#fff"/>
+          <use href="#sorbStar" x="49" y="-24" class="sorb-node" style="--delay:-2.1s"/>
+          <use href="#sorbStar" x="89" y="-14" class="sorb-node" style="--delay:-1.2s"/>
+          <use href="#sorbStar" x="29" y="24" class="sorb-node"/>
+          <circle cx="55" cy="53" r="10" fill="url(#sorbHot)" class="sorb-node" style="--delay:-.9s"/>
+          <circle cx="55" cy="53" r="2.1" fill="#fff"/>
+          <use href="#sorbJunctions"/>
+        </g>
+        <g transform="translate(0 2) scale(1 .97)">
+          <use href="#sorbStar" x="43" y="-67" class="sorb-node" style="--delay:-3.15s"/>
+          <use href="#sorbStar" x="72" y="-45" class="sorb-node" style="--delay:-1.35s"/>
+          <circle cx="22" cy="-32" r="10" fill="url(#sorbHot)" class="sorb-node" style="--delay:-2.05s"/>
+          <circle cx="22" cy="-32" r="2.1" fill="#fff"/>
+          <use href="#sorbStar" x="57" y="-20" class="sorb-node" style="--delay:-3.45s"/>
+          <use href="#sorbStar" x="89" y="-14" class="sorb-node" style="--delay:-2.55s"/>
+          <use href="#sorbStar" x="49" y="5" class="sorb-node" style="--delay:-.55s"/>
+          <circle cx="47" cy="37" r="10" fill="url(#sorbHot)" class="sorb-node" style="--delay:-2.25s"/>
+          <circle cx="47" cy="37" r="2.1" fill="#fff"/>
+          <use href="#sorbJunctions"/>
+        </g>
+        <use href="#sorbStar" transform="translate(0 11) scale(1.15)"/>
+        <path d="M-7 44C-7 61 7 70 0 90M7 45C10 66-3 69 0 90" fill="none" stroke="url(#sorbCone)" stroke-width="1.7"/>
+        <ellipse cy="90" rx="10" ry="7" fill="url(#sorbLight)" class="sorb-node"/>
+        <!-- A second surface catches the reflected sky and the light of the emitter. -->
+        <circle r="124" fill="url(#sorbLimb)"/>
+        <ellipse cx="-11" cy="-51" rx="99" ry="61" transform="rotate(-19 -11 -51)" fill="url(#sorbSky)"/>
+        <ellipse cx="-58" cy="-86" rx="34" ry="9" transform="rotate(-33 -58 -86)" fill="#e2fbff" opacity=".58" filter="url(#sorbBlur)"/>
+        <path d="M-97-55Q-69-110 3-113C-46-118-90-84-97-55" fill="#fff" opacity=".83"/>
+        <ellipse cx="-83" cy="-63" rx="8" ry="3.5" fill="#fff" opacity=".65" transform="rotate(-50 -83 -63)"/>
+        <path d="M-114-34A119 119 0 0 1-39-112M99 65Q117 39 119 11" fill="none" stroke="#c3f9ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M-75 88Q-14 141 69 94Q-13 131-75 88" fill="#71ecff"/>
+        <path d="M-95 65C-67 110 33 121 91 70Q7 165-95 65" fill="#3f7dff" opacity=".44" filter="url(#sorbBlur)"/>
+        <ellipse cy="116" rx="58" ry="12" fill="url(#sorbLight)"/>
+        <g transform="rotate(-19)" fill="none" stroke-linecap="round">
+          <use href="#sorbBand"/>
+          <use href="#sorbTrack" stroke="#edffff" stroke-width="1.6" class="sorb-orbit"/>
+          <use href="#sorbTrack" stroke="#fff" stroke-width="4.5" class="sorb-orbit sorb-charge"/>
+          <use href="#sorbStar" transform="translate(131 42) scale(1.35)" class="sorb-glow"/>
+          <use href="#sorbStar" transform="translate(-152 27) scale(.88)"/>
+        </g>
+      </g>
+      <text y="238" text-anchor="middle" fill="#bff4ff" font-family="JetBrains Mono,monospace" font-size="16" font-weight="600" letter-spacing="3">NEURAL CORE</text>
+    </svg>
+    <svg id="sideBot" class="sc-nexus" viewBox="-170 0 340 440" aria-hidden="true">
+      <defs>
+        <radialGradient id="sbotPearl" cx=".38" cy=".24" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="#f8fdff"/><stop offset=".58" stop-color="#cfe5ff"/><stop offset=".76" stop-color="#8abaff"/><stop offset=".9" stop-color="#4574d6"/><stop offset=".96" stop-color="#54b5fb"/><stop offset="1" stop-color="#cbffff"/></radialGradient>
+        <linearGradient id="sbotShell"><stop offset="0" stop-color="#e5fbff"/><stop offset=".12" stop-color="#83b8f7"/><stop offset=".25" stop-color="#e7f6ff"/><stop offset=".43" stop-color="#fff"/><stop offset=".62" stop-color="#c5e0ff"/><stop offset=".84" stop-color="#547ed4"/><stop offset=".95" stop-color="#356ab6"/><stop offset="1" stop-color="#8dfaff"/></linearGradient>
+        <linearGradient id="sbotShadow" x2="0" y2="1"><stop offset="0" stop-color="#06174f" stop-opacity=".93"/><stop offset=".42" stop-color="#133581" stop-opacity=".38"/><stop offset=".92" stop-color="#396ad8" stop-opacity="0"/></linearGradient>
+        <radialGradient id="sbotInk" cx=".34" cy=".18" r=".89"><stop offset="0" stop-color="#437ccb"/><stop offset=".36" stop-color="#183469"/><stop offset=".71" stop-color="#070e31"/><stop offset=".9" stop-color="#183b87"/><stop offset="1" stop-color="#75caff"/></radialGradient>
+        <radialGradient id="sbotCobalt" cx=".38" cy=".12" r=".93"><stop offset="0" stop-color="#98ffff"/><stop offset=".18" stop-color="#45caff"/><stop offset=".5" stop-color="#2670ff"/><stop offset=".78" stop-color="#153bba"/><stop offset=".9" stop-color="#242091"/><stop offset="1" stop-color="#77edff"/></radialGradient>
+        <radialGradient id="sbotLens" cx=".49" cy=".39" r=".68"><stop offset="0" stop-color="#162d61"/><stop offset=".64" stop-color="#061236"/><stop offset=".86" stop-color="#010824"/><stop offset=".95" stop-color="#12357d"/><stop offset="1" stop-color="#3a8de8"/></radialGradient>
+        <linearGradient id="sbotEdge" x2="0" y2="1"><stop offset="0" stop-color="#214797"/><stop offset=".25" stop-color="#080e38"/><stop offset=".52" stop-color="#2864d6"/><stop offset=".77" stop-color="#a9eaff"/><stop offset="1" stop-color="#f5ffff"/></linearGradient>
+        <linearGradient id="sbotReflection" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".68"/><stop offset=".28" stop-color="#a4ecff" stop-opacity=".36"/><stop offset=".76" stop-color="#5c93ff" stop-opacity=".09"/><stop offset="1" stop-color="#84dfff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="sbotEye" cx=".44" cy=".35" r=".65"><stop offset="0" stop-color="#fff"/><stop offset=".47" stop-color="#e6ffff"/><stop offset=".75" stop-color="#7fffff"/><stop offset="1" stop-color="#29c5ff"/></radialGradient>
+        <radialGradient id="sbotAura"><stop offset="0" stop-color="#5fe6ff" stop-opacity=".73"/><stop offset=".5" stop-color="#346cff" stop-opacity=".46"/><stop offset=".76" stop-color="#3f7dff" stop-opacity=".26"/><stop offset="1" stop-color="#3f7dff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sbotFlare"><stop offset="0" stop-color="#fff"/><stop offset=".2" stop-color="#bff4ff" stop-opacity=".97"/><stop offset=".44" stop-color="#5fe6ff" stop-opacity=".61"/><stop offset="1" stop-color="#3f7dff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sbotBeam" x2="0" y2="1"><stop offset="0" stop-color="#5fe6ff" stop-opacity="0"/><stop offset=".6" stop-color="#3f7dff" stop-opacity=".11"/><stop offset="1" stop-color="#5fe6ff" stop-opacity=".63"/></linearGradient>
+        <radialGradient id="sbotStage"><stop offset="0" stop-color="#fff"/><stop offset=".24" stop-color="#5fe6ff"/><stop offset=".58" stop-color="#1767df"/><stop offset=".75" stop-color="#1631ac"/><stop offset=".89" stop-color="#216ae5"/><stop offset="1" stop-color="#0f267f"/></radialGradient>
+        <linearGradient id="sbotSteel"><stop offset="0" stop-color="#5fe6ff"/><stop offset=".08" stop-color="#212590"/><stop offset=".18" stop-color="#0b0d43"/><stop offset=".32" stop-color="#132680"/><stop offset=".49" stop-color="#3572d4"/><stop offset=".58" stop-color="#1e3a96"/><stop offset=".78" stop-color="#050d3d"/><stop offset=".94" stop-color="#301fa8"/><stop offset="1" stop-color="#868cff"/></linearGradient>
+        <linearGradient id="sbotStrip"><stop offset="0" stop-color="#7a3cff"/><stop offset=".2" stop-color="#638fff"/><stop offset=".5" stop-color="#e5ffff"/><stop offset=".81" stop-color="#5fe6ff"/><stop offset="1" stop-color="#3f7dff"/></linearGradient>
+        <filter id="sbotSoft" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+        <linearGradient id="sbotDigit" x2=".32" y2="1">
+          <stop stop-color="#fff"/><stop offset=".4" stop-color="#f4fbff"/><stop offset=".85" stop-color="#82affc"/><stop offset="1" stop-color="#5b87e4"/>
+        </linearGradient>
+        <g id="sbotEar">
+          <rect x="76" y="111" width="26" height="50" rx="13" fill="url(#sbotInk)" stroke="#78faff" stroke-width="1.8"/>
+          <rect x="89" y="113" width="16" height="45" rx="8" fill="url(#sbotShell)"/>
+          <path d="M99 124V146" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M86 119V151" stroke="#387fff" stroke-width="2"/>
+        </g>
+        <g id="sbotLeg">
+          <path d="M13 280L20 325L47 326L46 284Z" fill="url(#sbotInk)"/>
+          <path d="M15 303Q30 295 49 298L50 320L19 326Z" fill="url(#sbotShell)" stroke="#86c8ff"/>
+          <path d="M17 310Q31 304 49 305" fill="none" stroke="#3772c6" stroke-width="2"/>
+          <path d="M16 332C11 350 17 354 45 354Q76 354 67 335Z" fill="url(#sbotInk)" stroke="#79f5ff" stroke-width="2"/>
+          <path d="M16 339C13 316 21 315 36 315C58 314 69 325 69 339C63 349 22 348 16 339Z" fill="url(#sbotPearl)" stroke="#c0f3ff" stroke-width="1.6"/>
+          <path d="M18 337Q19 322 33 319M32 346Q57 348 65 341" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="sbotEyes">
+          <rect x="-41" y="117" rx="11" width="22" height="29"/>
+          <rect x="19" y="117" rx="11" width="22" height="29"/>
+        </g>
+        <g id="sbotSpark">
+          <circle r="25" fill="url(#sbotFlare)"/>
+          <path d="M0-18Q1-2 15 0Q1 2 0 18Q-1 2-15 0Q-1-2 0-18" fill="#fff"/>
+        </g>
+      </defs>
+      <!-- Three machined tiers with a luminous surface under the feet. -->
+      <ellipse cx="-5" cy="206" rx="159" ry="202" fill="url(#sbotAura)" opacity=".64"/>
+      <ellipse cy="378" rx="168" ry="61" fill="url(#sbotAura)"/>
+      <g transform="translate(0 364)">
+        <path d="M-142 9V20A142 32 0 0 0 142 20V9Z" fill="url(#sbotSteel)" stroke="#3865ff" stroke-width="1.5"/>
+        <ellipse cy="9" rx="142" ry="32" fill="#0c1558" stroke="url(#sbotStrip)" stroke-width="1.8"/>
+        <path d="M-134 0V10A134 28 0 0 0 134 10V0Z" fill="url(#sbotSteel)" stroke="#4876ff"/>
+        <ellipse rx="134" ry="28" fill="url(#sbotStage)" stroke="#86f1ff" stroke-width="2"/>
+        <g fill="none" stroke="url(#sbotStrip)">
+          <ellipse rx="117" ry="24" stroke-width="2.2" class="sbot-wave"/>
+          <ellipse rx="92" ry="18" stroke-width="2" class="sbot-wave"/>
+          <ellipse rx="80" ry="15" stroke-dasharray="2 5"/>
+          <path d="M-137 20A137 29 0 0 0 137 20" stroke-width="1.6"/>
+        </g>
+        <ellipse cy="28" rx="79" ry="5" fill="url(#sbotFlare)"/>
+        <path d="M-140-176H140L93 1Q0 18-93 1Z" fill="url(#sbotBeam)" opacity=".56"/>
+        <path d="M-121-124L-94 1H-90L-117-124ZM91 0H95L131-147H129ZM-74 0H75L80-127H-81Z" fill="url(#sbotBeam)" opacity=".48"/>
+        <path d="M-125-141L-83 2H-65L-94-141ZM68 2H84L122-141H99Z" fill="url(#sbotBeam)" filter="url(#sbotSoft)"/>
+        <ellipse rx="102" ry="18" fill="url(#sbotFlare)"/>
+        <ellipse cy="-3" rx="70" ry="8" fill="#bff4ff" opacity=".7" filter="url(#sbotSoft)"/>
+        <ellipse cx="-39" cy="-7" rx="37" ry="5" fill="url(#sbotFlare)"/>
+        <ellipse cx="39" cy="-7" rx="37" ry="5" fill="url(#sbotFlare)"/>
+      </g>
+      <g fill="#a4f6ff">
+        <circle cx="-113" cy="279" r="2"/><circle cx="-92" cy="311" r="1.3"/><circle cx="-121" cy="327" r="1.6"/>
+        <circle cx="118" cy="296" r="1.8"/><circle cx="87" cy="318" r="2"/><circle cx="103" cy="339" r="1.2"/>
+      </g>
+      <g class="sbot-body">
+        <use href="#sbotLeg"/>
+        <use href="#sbotLeg" transform="scale(-1 1)"/>
+        <!-- Shoulder bearings and relaxed left arm. -->
+        <circle cx="-52" cy="220" r="21" fill="url(#sbotInk)"/>
+        <circle cx="52" cy="220" r="21" fill="url(#sbotInk)"/>
+        <g stroke-linecap="round">
+          <path d="M-58 218Q-86 240-72 280M56 221Q65 254 87 257" fill="none" stroke="#071444" stroke-width="25"/>
+          <path d="M-57 206C-74 208-85 230-86 246Q-76 257-60 250L-44 223Z" fill="url(#sbotPearl)" stroke="#9deaff" stroke-width="1.7"/>
+          <path d="M-81 230Q-74 218-65 216M-84 250Q-74 256-63 254" fill="none" stroke="#bff4ff" stroke-width="2.5"/>
+          <path d="M-89 274Q-91 297-76 300L-62 293L-61 272Z" fill="url(#sbotInk)"/>
+          <path d="M-86 256Q-73 262-61 257L-59 277Q-72 288-89 280Z" fill="url(#sbotShell)" stroke="#91ddff" stroke-width="1.4"/>
+          <g fill="none" stroke="url(#sbotDigit)" stroke-width="7">
+            <path d="M-86 287Q-87 297-80 300"/><path d="M-78 288Q-79 298-72 300"/>
+            <path d="M-70 287Q-71 295-65 297"/><path d="M-60 283L-61 291"/>
+          </g>
+          <path d="M48 211Q63 198 75 220L86 237Q77 253 61 249Q49 241 48 211Z" fill="url(#sbotPearl)" stroke="#bff4ff" stroke-width="1.7"/>
+          <path d="M68 252Q81 249 88 238" fill="none" stroke="#5fe6ff" stroke-width="2"/>
+        </g>
+        <!-- Torso, collar and inset backlit badge. -->
+        <path d="M-39 276Q-41 312 0 312T39 276" fill="url(#sbotInk)" stroke="#54b2ff" stroke-width="2"/>
+        <path d="M-55 223C-56 193-29 191 0 191S58 195 55 222C52 271 37 301 0 302S-50 273-55 223Z" fill="url(#sbotPearl)" stroke="#bff4ff" stroke-width="2"/>
+        <path d="M-53 218Q-51 188 0 192Q56 188 54 222L42 250H-46Z" fill="url(#sbotShadow)"/>
+        <path d="M-46 227C-46 266-23 290 0 290Q33 287 44 240" fill="none" stroke="#c5fbff" stroke-width="2.5"/>
+        <path d="M-39 218Q-33 208-16 210M-41 227Q-40 247-30 263" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".78"/>
+        <path d="M-33 227Q-34 213 0 214T33 227C30 264 24 278 0 279S-30 263-33 227Z" fill="url(#sbotCobalt)" stroke="url(#sbotEdge)" stroke-width="3"/>
+        <path d="M-29 231Q-33 216 0 217T30 230Q-6 225-26 254Z" fill="url(#sbotReflection)"/>
+        <text x="1" y="258" font-family="Arial,sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fff">AI</text>
+        <rect x="-28" y="176" width="56" height="30" rx="13" fill="url(#sbotInk)"/>
+        <path d="M-23 200Q0 206 23 200" fill="none" stroke="#5fe6ff" stroke-width="2"/>
+        <!-- A palm-up gesture, with the forearm pivoting at the elbow. -->
+        <g class="sbot-hand">
+          <circle cx="85" cy="258" r="15" fill="url(#sbotInk)" stroke="#469aff" stroke-width="1.7"/>
+          <path d="M100 262L121 225L103 214L80 245Z" fill="url(#sbotInk)"/>
+          <path d="M80 260Q73 250 98 224Q116 222 124 240C117 261 94 278 80 260Z" fill="url(#sbotPearl)" stroke="#bff4ff" stroke-width="1.6"/>
+          <path d="M102 221Q116 222 125 235" fill="none" stroke="#5fe6ff" stroke-width="3"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M118 214L133 203L139 192M124 219L141 210L150 200M129 224L145 219L155 212" stroke="#152962" stroke-width="11"/>
+            <g stroke="url(#sbotDigit)" stroke-width="8.5">
+              <path d="M118 214L132 203"/><path d="M135 199L139 192"/>
+              <path d="M124 219L141 210"/><path d="M145 206L150 200"/>
+              <path d="M129 224L145 219"/><path d="M149 216L155 212"/>
+            </g>
+          </g>
+          <path d="M105 221Q98 214 107 207L125 208Q128 218 143 219C137 233 117 236 105 221Z" fill="url(#sbotPearl)" stroke="#a2eaff" stroke-width="1.5"/>
+          <path d="M118 221C108 221 104 211 101 207Q96 201 100 198Q105 193 112 203L124 212" fill="url(#sbotPearl)" stroke="#78c8ff" stroke-width="1.6"/>
+          <use href="#sbotSpark" transform="translate(124 174)" class="sbot-beacon"/>
+          <use href="#sbotSpark" transform="translate(145 157) scale(.4)"/>
+        </g>
+        <g transform="rotate(-5 0 134)">
+          <path d="M-3 60L-2 31H2L3 60Z" fill="url(#sbotShell)" stroke="#7bf4ff"/>
+          <ellipse cy="56" rx="14" ry="7" fill="url(#sbotInk)"/>
+          <circle cy="29" r="27" fill="url(#sbotFlare)" class="sbot-beacon"/>
+          <circle cy="29" r="9" fill="url(#sbotCobalt)" stroke="#bff4ff" stroke-width="2"/>
+          <circle cx="-2" cy="26" r="4" fill="#fff"/>
+          <use href="#sbotEar"/><use href="#sbotEar" transform="scale(-1 1)"/>
+          <path d="M-89 128C-89 80-54 54 0 54C55 54 89 81 89 128C89 173 56 194 0 194C-55 194-89 174-89 128Z" fill="url(#sbotPearl)" stroke="#bff4ff" stroke-width="2.2"/>
+          <path d="M-76 97C-60 60-10 53 29 62C-24 62-46 71-76 97Z" fill="#fff"/>
+          <path d="M-79 106C-64 83 62 83 79 106M-68 168Q-4 210 70 168" stroke="#4379be" stroke-opacity=".52" fill="none" stroke-width="1.4"/>
+          <path d="M-84 126Q-87 102-64 83M79 154Q69 181 32 186" fill="none" stroke="#e3ffff" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M-73 131C-73 98-54 90 0 90C55 90 74 98 74 131C74 166 52 176 0 176C-53 176-73 165-73 131Z" fill="url(#sbotLens)" stroke="url(#sbotEdge)" stroke-width="5"/>
+          <path d="M-66 136C-69 105-55 95-3 95Q60 94 67 118C13 100-20 132-66 136Z" fill="url(#sbotReflection)"/>
+          <path d="M-60 110Q-54 99-25 98M52 160Q65 155 66 139" fill="none" stroke="#cbfaff" stroke-width="2.3" stroke-linecap="round" opacity=".74"/>
+          <g class="sbot-eyes">
+            <use href="#sbotEyes" fill="#2ceaff" stroke="#26aaff" stroke-width="5" filter="url(#sbotSoft)"/>
+            <use href="#sbotEyes" fill="url(#sbotEye)"/>
+          </g>
+          <path d="M-10 149Q0 161 10 149" fill="none" stroke="#82faff" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-44 183Q-4 196 40 184" fill="none" stroke="#bff4ff" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
     <div id="top"><button id="menu" title="Hide/show sessions (Ctrl+B)">☰</button><b id="title">—</b><span class="meta" id="meta"></span>
       <span class="tools">
         <span class="thwrap"><button id="themeBtn" title="Theme">☾ theme</button>
