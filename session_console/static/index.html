@@ -815,13 +815,13 @@ body.nosb #side{display:none}
 /* session view: park the hologram robot in the right margin so the chat column does not cover it */
 #scene .sc-nexus .nxbot{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 #sideBot,#sideOrb{display:none}
-:root[data-theme="nexus"] #main{container-type:inline-size}
+:root[data-theme="nexus"] #main{container:main/inline-size}
 :root[data-theme="nexus"] #main:not(:has(#empty)) #scene .sc-nexus .nxbot{display:none}
 :root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:block;position:absolute;z-index:0;pointer-events:none;overflow:visible;top:46%;transform:translateY(-50%);
   width:clamp(0px,calc((100cqw - 960px)/2 - 8px),330px);height:auto;transition:width .4s}
 :root[data-theme="nexus"] #main:not(:has(#empty)) #sideBot{left:6px}
 :root[data-theme="nexus"] #main:not(:has(#empty)) #sideOrb{right:6px}
-@container (max-width:1120px){:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}}
+@container main (max-width:1120px){:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}}
 body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
 /* Motion stays on the artwork inside each fixed margin. */
 #sideBot .sbot-body{animation:sbotHover 4.8s ease-in-out infinite}
@@ -852,12 +852,64 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
 @media (prefers-reduced-motion:reduce){
   #sideBot *,#sideOrb *{animation:none!important}
 }
+/* ---- calm session view: the chat comes first. Backdrop recedes, panels turn solid, one robot, motion only while working (kept last) ---- */
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main:not(:has(#empty)) #scene{opacity:.3;filter:blur(1.5px) saturate(.75) brightness(.8);-webkit-mask-image:none;mask-image:none}
+#main:not(:has(#empty)) #scene .nxloud{display:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{background:color-mix(in srgb,var(--panel) 93%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 94%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #stage{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:none}
+#stage{height:132px}
+#stage .floor,#stage .sparks{display:none}
+#stage .beam{opacity:.22;height:110px}
+/* when the big robot stands in the margin, the stage keeps only the nodes and the hub */
+@container main (min-width:1121px){:root[data-theme="nexus"] #main:not(.viewing) #stage .stage-robot,:root[data-theme="nexus"] #main:not(.viewing) #stage .beam{display:none}}
+/* margin figures rest while the session is idle and come alive while it works */
+body:not(.busy) :is(#sideBot,#sideOrb),body:not(.busy) :is(#sideBot,#sideOrb) *{animation-play-state:paused!important}
+body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
+/* ---- liquid glass side panels: the backdrop runs behind the whole app, sidebars float over it as glass (kept last) ---- */
+.gstk{display:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene{position:fixed;left:0;top:0;bottom:0;right:auto;width:calc(100vw + var(--sbw))}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) body.nosb #scene{width:100vw}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right){z-index:1;margin:10px;border-radius:26px;overflow:hidden;border:1px solid #ffffff2b;
+  background:linear-gradient(155deg,#ffffff24,#ffffff0a 38%,#ffffff05 62%,#ffffff18);
+  -webkit-backdrop-filter:blur(26px) saturate(175%) brightness(1.06);backdrop-filter:blur(26px) saturate(175%) brightness(1.06);
+  box-shadow:inset 0 1.5px 0 #ffffff66,inset 0 -1px 0 #ffffff1f,inset 1px 0 0 #ffffff1a,inset 0 0 26px #ffffff0f,0 20px 60px #0007}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side{margin-right:4px}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right{margin-left:4px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right)::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;mix-blend-mode:soft-light;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),#ffffffcc,transparent 62%)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right):hover::after{opacity:1}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right)::before{content:'';position:absolute;left:8%;right:8%;top:0;height:42%;pointer-events:none;border-radius:26px 26px 60% 60%;background:linear-gradient(#ffffff14,transparent);opacity:.7}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right header{position:relative;z-index:1;border-bottom-color:#ffffff1a}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tools{border-bottom-color:#ffffff1a}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tools input#filter{background:#ffffff12;border-color:#ffffff24;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff2e}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .chip{background:#ffffff10;border-color:#ffffff26;box-shadow:inset 0 1px 0 #ffffff2e}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh{background:transparent;position:static}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess{transition:background .2s,box-shadow .2s,transform .2s}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess:hover{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff3d,0 6px 18px #0003;transform:translateY(-1px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess.active{background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 26%,transparent),#ffffff10);box-shadow:inset 0 1px 0 #ffffff55,inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 8px 22px #0004}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp.libgrp{background:#ffffff0f;border-color:#ffffff30;box-shadow:inset 0 1px 0 #ffffff40}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #sys{border-top-color:#ffffff1a;background:#ffffff08}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tree .node{border-radius:10px;transition:background .2s,box-shadow .2s}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tree .node:hover{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff3d}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tree{padding-bottom:110px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .vres{display:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk{display:block;pointer-events:none;filter:drop-shadow(0 5px 8px #0007)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.bot{width:34px;height:34px;flex:none;transform:rotate(9deg);margin-right:2px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.holo{position:absolute;right:16px;bottom:16px;width:78px;height:78px;border-radius:50%;transform:rotate(-12deg);display:grid;place-content:center;text-align:center;border:3px solid #fff;
+  background:conic-gradient(from 40deg,#7ff7ff,#b79bff,#ff8fd0,#ffe08a,#8effc9,#7ff7ff);animation:gHolo 9s linear infinite}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.holo span{font:700 26px/1 var(--display);color:#0b1030;letter-spacing:-.02em}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.holo i{font:600 6.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#0b1030;margin-top:3px}
+@keyframes gHolo{to{filter:drop-shadow(0 5px 8px #0007) hue-rotate(360deg)}}
+@media (max-width:800px){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right){margin:0;border-radius:0}}
+@media (prefers-reduced-motion:reduce){.gstk.holo{animation:none}}
 </style>
 </head>
 <body>
 <div id="app">
   <aside id="side">
-    <header><b id="homeBtn" title="Home: back to the welcome screen" style="cursor:pointer">Sessions</b><button id="newBtn" title="Start a new session">+ New</button><button id="refresh" title="Refresh">↻</button><button id="sideClose" class="mobile-only" title="Close">✕</button></header>
+    <header><b id="homeBtn" title="Home: back to the welcome screen" style="cursor:pointer">Sessions</b><svg class="gstk bot" viewBox="0 0 60 60" aria-hidden="true"><g stroke="#fff" stroke-width="7" stroke-linejoin="round" fill="#fff"><rect x="10" y="18" width="40" height="32" rx="10"/><path d="M30 18V9"/><circle cx="30" cy="7" r="4"/></g><rect x="10" y="18" width="40" height="32" rx="10" fill="var(--acc)"/><path d="M30 18V9" stroke="var(--acc)" stroke-width="3"/><circle cx="30" cy="7" r="3.4" fill="var(--busy)"/><rect x="15" y="24" width="30" height="15" rx="7" fill="#0b1030"/><circle cx="23" cy="31.5" r="3.4" fill="#8ff"/><circle cx="37" cy="31.5" r="3.4" fill="#8ff"/><path d="M24 44h12" stroke="#0b1030" stroke-width="2.6" stroke-linecap="round"/></svg><button id="newBtn" title="Start a new session">+ New</button><button id="refresh" title="Refresh">↻</button><button id="sideClose" class="mobile-only" title="Close">✕</button></header>
     <div id="tools">
       <div class="search"><input id="filter" placeholder="Search sessions…" autocomplete="off"></div>
       <div id="ftHint" class="fthint" style="display:none"><kbd>↵</kbd>search the content of every session · <kbd>Esc</kbd>clear</div>
@@ -907,12 +959,12 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
 <g fill="none" stroke="#7fdcff" stroke-opacity=".6" stroke-width="2.5" stroke-linejoin="round"><path d='M136 -190L136 -375L-84 -375L-84 -520'/><path d='M-190 -78L-397 -78L-397 2'/><path d='M190 87L372 87L372 -33L520 -33'/><path d='M190 -20L318 -20L318 -97L415 -97'/><path d='M-43 190L-43 380L128 380'/><path d='M-190 22L-339 22L-339 -152'/><path d='M-83 190L-83 358L-260 358L-260 505'/><path d='M190 18L358 18L358 -75L490 -75'/><path d='M47 190L47 299L-81 299'/><path d='M190 65L286 65L286 266'/><path d='M-115 190L-115 318L-27 318'/><path d='M-23 -190L-23 -271L-187 -271'/><path d='M-190 117L-295 117L-295 191L-444 191L-444 113'/><path d='M-190 -128L-293 -128L-293 29L-484 29L-484 118'/><path d='M190 45L409 45L409 -43L508 -43'/><path d='M-190 48L-408 48L-408 -140L-520 -140L-520 -63'/><path d='M-20 -190L-20 -354L-141 -354'/><path d='M70 190L70 314L289 314'/><path d='M61 190L61 393L211 393L211 471'/><path d='M190 -7L350 -7L350 -221L520 -221L520 -407'/><path d='M-190 -29L-272 -29L-272 70'/><path d='M-48 190L-48 325L24 325L24 404'/><path d='M-106 190L-106 359L-292 359L-292 430'/><path d='M190 8L342 8L342 82L421 82L421 264'/><path d='M-136 -190L-136 -276L-214 -276'/><path d='M190 -37L394 -37L394 -250L520 -250'/></g>
 <g class="ic"><g transform='translate(-172 -592)'><rect width='64' height='44' rx='4' class='ib'/><path d='M2 4l30 22 30-22' class='il'/></g><g transform='translate(-487 -74)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h30' class='il'/><path d='M8 19h52' class='il'/><path d='M8 28h31' class='il'/><path d='M8 37h43' class='il'/></g><g transform='translate(544 -5)'><rect width='64' height='44' rx='4' class='ib'/><path d='M2 4l30 22 30-22' class='il'/></g><g transform='translate(437 -73)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h24' class='il'/><path d='M8 19h51' class='il'/><path d='M8 28h45' class='il'/><path d='M8 37h24' class='il'/></g><g transform='translate(-317 -128)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h45' class='il'/><path d='M8 19h41' class='il'/><path d='M8 28h30' class='il'/><path d='M8 37h38' class='il'/></g><g transform='translate(-238 429)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h28' class='il'/><path d='M8 19h30' class='il'/><path d='M8 28h38' class='il'/><path d='M8 37h32' class='il'/></g><g transform='translate(512 -51)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h42' class='il'/><path d='M8 19h39' class='il'/><path d='M8 28h50' class='il'/><path d='M8 37h42' class='il'/></g><g transform='translate(-169 327)'><rect width='64' height='44' rx='4' class='ib'/><path d='M2 4l30 22 30-22' class='il'/></g><g transform='translate(342 316)'><circle r='26' class='ib'/><path d='M0 0V-26A26 26 0 0 1 24 10z' class='if'/></g><g transform='translate(-115 346)'><rect width='64' height='44' rx='4' class='ib'/><path d='M2 4l30 22 30-22' class='il'/></g><g transform='translate(-422 137)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h26' class='il'/><path d='M8 19h26' class='il'/><path d='M8 28h38' class='il'/><path d='M8 37h41' class='il'/></g><g transform='translate(-608 -135)'><rect width='64' height='44' rx='4' class='ib'/><path d='M2 4l30 22 30-22' class='il'/></g><g transform='translate(-119 -330)'><rect width='68' height='52' rx='4' class='ib'/><path d='M8 10h34' class='il'/><path d='M8 19h36' class='il'/><path d='M8 28h45' class='il'/><path d='M8 37h32' class='il'/></g><g transform='translate(203 238)'><rect x='0' y='33' width='9' height='19' class='if'/><rect x='14' y='30' width='9' height='22' class='if'/><rect x='28' y='23' width='9' height='29' class='if'/><rect x='42' y='12' width='9' height='40' class='if'/><rect x='56' y='10' width='9' height='42' class='if'/></g><g transform='translate(48 332)'><rect width='64' height='44' rx='4' class='ib'/><path d='M2 4l30 22 30-22' class='il'/></g><g transform='translate(-266 454)'><rect x='0' y='34' width='9' height='18' class='if'/><rect x='14' y='33' width='9' height='19' class='if'/><rect x='28' y='27' width='9' height='25' class='if'/><rect x='42' y='25' width='9' height='27' class='if'/><rect x='56' y='16' width='9' height='36' class='if'/></g><g transform='translate(-158 -226)'><circle r='26' class='ib'/><path d='M0 0V-26A26 26 0 0 1 24 10z' class='if'/></g><g transform='translate(546 -326)'><rect x='0' y='31' width='9' height='21' class='if'/><rect x='14' y='23' width='9' height='29' class='if'/><rect x='28' y='7' width='9' height='45' class='if'/><rect x='42' y='6' width='9' height='46' class='if'/><rect x='56' y='4' width='9' height='48' class='if'/></g></g>
 <g><circle cx='-84' cy='-375' r='7' class='d1'/><circle cx='-84' cy='-520' r='7' class='d2'/><circle cx='-397' cy='2' r='7' class='d1'/><circle cx='520' cy='-33' r='7' class='d1'/><circle cx='415' cy='-97' r='7' class='d2'/><circle cx='-43' cy='380' r='7' class='d1'/><circle cx='128' cy='380' r='7' class='d1'/><circle cx='128' cy='380' r='7' class='d1'/><circle cx='-339' cy='22' r='7' class='d1'/><circle cx='-339' cy='-152' r='7' class='d1'/><circle cx='-339' cy='-152' r='7' class='d1'/><circle cx='-83' cy='358' r='7' class='d1'/><circle cx='-260' cy='358' r='7' class='d1'/><circle cx='-260' cy='505' r='7' class='d1'/><circle cx='358' cy='18' r='7' class='d1'/><circle cx='490' cy='-75' r='7' class='d1'/><circle cx='47' cy='299' r='7' class='d1'/><circle cx='-81' cy='299' r='7' class='d1'/><circle cx='286' cy='65' r='7' class='d1'/><circle cx='286' cy='266' r='7' class='d1'/><circle cx='286' cy='266' r='7' class='d2'/><circle cx='-115' cy='318' r='7' class='d1'/><circle cx='-27' cy='318' r='7' class='d1'/><circle cx='-27' cy='318' r='7' class='d1'/><circle cx='-23' cy='-271' r='7' class='d1'/><circle cx='-187' cy='-271' r='7' class='d1'/><circle cx='-187' cy='-271' r='7' class='d1'/><circle cx='-444' cy='113' r='7' class='d1'/><circle cx='-293' cy='29' r='7' class='d1'/><circle cx='-484' cy='118' r='7' class='d1'/><circle cx='409' cy='45' r='7' class='d1'/><circle cx='409' cy='-43' r='7' class='d1'/><circle cx='508' cy='-43' r='7' class='d2'/><circle cx='-408' cy='48' r='7' class='d1'/><circle cx='-520' cy='-63' r='7' class='d1'/><circle cx='-20' cy='-354' r='7' class='d1'/><circle cx='-141' cy='-354' r='7' class='d2'/><circle cx='70' cy='314' r='7' class='d1'/><circle cx='289' cy='314' r='7' class='d1'/><circle cx='289' cy='314' r='7' class='d1'/><circle cx='61' cy='393' r='7' class='d1'/><circle cx='211' cy='393' r='7' class='d1'/><circle cx='211' cy='471' r='7' class='d2'/><circle cx='350' cy='-7' r='7' class='d1'/><circle cx='520' cy='-407' r='7' class='d1'/><circle cx='-272' cy='70' r='7' class='d1'/><circle cx='-272' cy='70' r='7' class='d2'/><circle cx='-48' cy='325' r='7' class='d1'/><circle cx='24' cy='404' r='7' class='d1'/><circle cx='-106' cy='359' r='7' class='d1'/><circle cx='-292' cy='430' r='7' class='d2'/><circle cx='342' cy='8' r='7' class='d1'/><circle cx='421' cy='264' r='7' class='d2'/><circle cx='-136' cy='-276' r='7' class='d1'/><circle cx='-214' cy='-276' r='7' class='d1'/><circle cx='520' cy='-250' r='7' class='d2'/></g>
-<circle r="150" fill="url(#nxCore)"/>
-<g fill="none" filter="url(#nxGlow)" stroke="#5fe6ff" stroke-width="10"><circle r="178"/><circle r="128"/></g>
-<g fill="none" stroke="#bff4ff"><circle r="178" stroke-width="5"/><circle r="156" stroke-width="2" stroke-dasharray="4 10"/><circle r="128" stroke-width="4"/><circle r="208" stroke-width="1.5" stroke-dasharray="40 14" class="spin"/></g>
-<g transform="rotate(-45) scale(1 2) rotate(0)"><g transform="scale(1 .5)"><rect x="-80" y="-17" width="160" height="34" rx="8" fill="#0b1140" fill-opacity=".55" stroke="#bff4ff" stroke-width="2"/><rect x='-70' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-56' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-42' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-28' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-14' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='0' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='14' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='28' y='-9' width='10' height='18' rx='2' class='pb'/><rect x='42' y='-9' width='10' height='18' rx='2' class='pb'/><rect x='56' y='-9' width='10' height='18' rx='2' class='pb'/></g></g>
+<circle class="nxloud" r="150" fill="url(#nxCore)"/>
+<g class="nxloud" fill="none" filter="url(#nxGlow)" stroke="#5fe6ff" stroke-width="10"><circle r="178"/><circle r="128"/></g>
+<g class="nxloud" fill="none" stroke="#bff4ff"><circle r="178" stroke-width="5"/><circle r="156" stroke-width="2" stroke-dasharray="4 10"/><circle r="128" stroke-width="4"/><circle r="208" stroke-width="1.5" stroke-dasharray="40 14" class="spin"/></g>
+<g class="nxloud" transform="rotate(-45) scale(1 2) rotate(0)"><g transform="scale(1 .5)"><rect x="-80" y="-17" width="160" height="34" rx="8" fill="#0b1140" fill-opacity=".55" stroke="#bff4ff" stroke-width="2"/><rect x='-70' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-56' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-42' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-28' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='-14' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='0' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='14' y='-9' width='10' height='18' rx='2' class='pb on'/><rect x='28' y='-9' width='10' height='18' rx='2' class='pb'/><rect x='42' y='-9' width='10' height='18' rx='2' class='pb'/><rect x='56' y='-9' width='10' height='18' rx='2' class='pb'/></g></g>
 </g>
-<g fill="none" stroke-linecap="round"><path d="M200 560C420 470 520 700 700 640S1010 520 1200 640" stroke="#5fe6ff" stroke-width="10" stroke-opacity=".25" filter="url(#nxGlow)"/><path d="M200 560C420 470 520 700 700 640S1010 520 1200 640" stroke="#9ff1ff" stroke-width="2.5" class="flow"/>
+<g class="nxloud" fill="none" stroke-linecap="round"><path d="M200 560C420 470 520 700 700 640S1010 520 1200 640" stroke="#5fe6ff" stroke-width="10" stroke-opacity=".25" filter="url(#nxGlow)"/><path d="M200 560C420 470 520 700 700 640S1010 520 1200 640" stroke="#9ff1ff" stroke-width="2.5" class="flow"/>
 <path d="M200 700C460 760 560 560 700 640S1040 740 1380 560" stroke="#ffb14d" stroke-width="10" stroke-opacity=".22" filter="url(#nxGlow)"/><path d="M200 700C460 760 560 560 700 640S1040 740 1380 560" stroke="#ffc878" stroke-width="2.5" class="flow r"/></g>
 <g class="nxbot" transform="translate(1200 480)"><g filter="url(#nxGlow)" fill="none" stroke="#5fe6ff" stroke-width="8"><ellipse cy="168" rx="104" ry="36"/></g>
 <g fill="none"><ellipse cy="168" rx="104" ry="36" stroke="#bff4ff" stroke-width="3"/><ellipse cy="168" rx="72" ry="25" stroke="#ff7ac8" stroke-width="2.5"/><ellipse cy="168" rx="136" ry="48" stroke="#bff4ff" stroke-opacity=".5" stroke-dasharray="3 9"/></g>
@@ -1180,7 +1232,7 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
         <path d="M-39 218Q-33 208-16 210M-41 227Q-40 247-30 263" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".78"/>
         <path d="M-33 227Q-34 213 0 214T33 227C30 264 24 278 0 279S-30 263-33 227Z" fill="url(#sbotCobalt)" stroke="url(#sbotEdge)" stroke-width="3"/>
         <path d="M-29 231Q-33 216 0 217T30 230Q-6 225-26 254Z" fill="url(#sbotReflection)"/>
-        <text x="1" y="258" font-family="Arial,sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fff">AI</text>
+        
         <rect x="-28" y="176" width="56" height="30" rx="13" fill="url(#sbotInk)"/>
         <path d="M-23 200Q0 206 23 200" fill="none" stroke="#5fe6ff" stroke-width="2"/>
         <!-- A palm-up gesture, with the forearm pivoting at the elbow. -->
@@ -1506,6 +1558,7 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
   <aside id="right">
     <header><b id="treeRoot" title="">files</b><button id="treeUp" title="Go to parent folder">↑</button><button id="treeRefresh" title="Refresh">↻</button><button id="treeClose" title="Close (Ctrl+Shift+E)">✕</button></header>
     <div id="tree"></div>
+    <div class="gstk holo" aria-hidden="true"><span>AI</span><i>CORE · ONLINE</i></div>
     <div id="rpResize" class="vres" title="drag to resize"></div>
   </aside>
 </div>
@@ -1936,7 +1989,7 @@ function renderWorking(){
   // Measure before the stage takes space away from the transcript.
   const atBottom=on&&log.scrollHeight-log.scrollTop-log.clientHeight<120;
   $('#interrupt').classList.toggle('on',on);
-  stage.classList.toggle('on',on);
+  stage.classList.toggle('on',on);document.body.classList.toggle('busy',on);
   renderSubs(on);
   if(on){const k=R.lastKind;const s=findSess(state.cur);const mainBusy=R.paneBusy||(s&&s.control==='job')||Date.now()-R.sentAt<20000;
     const nbg=bgPending();
@@ -2660,6 +2713,8 @@ function renderHero(){
   heroClock();
 }
 setInterval(heroClock,1000);
+// liquid glass: a soft light follows the pointer over the side panels
+for(const el of [$('#side'),$('#right')])el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
 // ---- sidebar meters: Claude plan usage (when a local usage cache exists), RAM, CPU
 async function pollSys(){
   try{const r=await api('/api/sys');const rows=[...(r.claude||[]).map(c=>['Claude '+c.label,c.pct,c.resets_at?'resets '+new Date(c.resets_at).toLocaleString():'']),['RAM',r.ram,''],['CPU',r.cpu,'']].filter(x=>x[1]!=null);
