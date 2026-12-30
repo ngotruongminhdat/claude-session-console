@@ -877,9 +877,6 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
   -webkit-backdrop-filter:blur(26px) saturate(175%) brightness(1.06);backdrop-filter:blur(26px) saturate(175%) brightness(1.06);
   box-shadow:inset 0 1.5px 0 #ffffff66,inset 0 -1px 0 #ffffff1f,inset 1px 0 0 #ffffff1a,inset 0 0 26px #ffffff0f,0 20px 60px #0007}
 :root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side{margin-right:4px}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right{margin-left:4px}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right)::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;mix-blend-mode:soft-light;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,30%),#ffffffcc,transparent 62%)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right):hover::after{opacity:1}
 :root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right)::before{content:'';position:absolute;left:8%;right:8%;top:0;height:42%;pointer-events:none;border-radius:26px 26px 60% 60%;background:linear-gradient(#ffffff14,transparent);opacity:.7}
 :root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right header{position:relative;z-index:1;border-bottom-color:#ffffff1a}
 :root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tools{border-bottom-color:#ffffff1a}
@@ -2713,8 +2710,6 @@ function renderHero(){
   heroClock();
 }
 setInterval(heroClock,1000);
-// liquid glass: a soft light follows the pointer over the side panels
-for(const el of [$('#side'),$('#right')])el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
 // ---- sidebar meters: Claude plan usage (when a local usage cache exists), RAM, CPU
 async function pollSys(){
   try{const r=await api('/api/sys');const rows=[...(r.claude||[]).map(c=>['Claude '+c.label,c.pct,c.resets_at?'resets '+new Date(c.resets_at).toLocaleString():'']),['RAM',r.ram,''],['CPU',r.cpu,'']].filter(x=>x[1]!=null);
