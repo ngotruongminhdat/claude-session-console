@@ -898,6 +898,24 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
 @keyframes gHolo{to{filter:drop-shadow(0 5px 8px #0007) hue-rotate(360deg)}}
 @media (max-width:800px){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right){margin:0;border-radius:0}}
 @media (prefers-reduced-motion:reduce){.gstk.holo{animation:none}}
+/* ---- composer extras: quick prompts, effort, context meter, queued notice ---- */
+#quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 8px;align-items:center}
+#quick:empty{display:none}
+#quick .q{position:relative;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 12px;font-size:12px;border-radius:999px;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--muted);cursor:pointer}
+#quick .q:hover{color:var(--fg);border-color:var(--acc)}
+#quick .q.tool{color:var(--dim);border-style:dashed;padding:4px 9px}
+#quick.editing .q:not(.tool){padding-right:26px;border-color:var(--err)}
+#quick.editing .q:not(.tool)::after{content:'×';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--err);font-size:14px}
+#ctx{display:none;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;padding:0 4px}
+#ctx.on{display:inline-flex}
+#ctx i{display:block;width:56px;height:5px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+#ctx i::after{content:'';position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--acc);border-radius:99px;transition:width .5s}
+#ctx.warn i::after{background:var(--busy)}#ctx.crit i::after{background:var(--err)}#ctx.crit b{color:var(--err)}
+#ctx b{font-weight:500;color:var(--muted)}
+.msg.user.pending.queued{opacity:.85;border-style:dashed}
+.msg.user.pending.queued .ts{color:var(--busy)}
+@media (max-width:600px){#ctx i{width:34px}#quick .q{max-width:150px}}
+#compose textarea:focus,#compose textarea:focus-visible{box-shadow:none;outline:0}
 </style>
 </head>
 <body>
@@ -1534,6 +1552,7 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
           </svg>
           <span id="stageLabel"></span>
         </div>
+        <div id="quick"></div>
         <div class="card">
           <textarea id="text" placeholder="Message… (Enter to send, Shift+Enter for a new line, / commands, @ files)"></textarea>
           <div id="ghost" title="Suggested next message from the terminal · Tab or → to accept"></div>
@@ -1541,6 +1560,8 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
             <button id="clipBtn" class="icon" title="Attach image / file (or paste, or drag & drop)">📎</button><input type="file" id="fileIn" multiple accept="image/*,.txt,.md,.csv,.json,.pdf" style="display:none">
             <select id="model" class="pill" title="model for the next message: tmux sessions get /model <name> first, headless runs get --model"></select>
             <select id="mode" class="pill" title="permission mode for claude -p (ignored for tmux sessions)"></select>
+            <select id="effort" class="pill" title="Reasoning effort: sends /effort <level> to the session. Claude Code also saves it as your default for new sessions on that model."><option value="">effort: keep</option><option>low</option><option>medium</option><option>high</option><option>xhigh</option><option>max</option></select>
+            <span id="ctx" title=""><i></i><b></b></span>
             <span style="flex:1"></span>
             <button id="interrupt" title="Interrupt the running turn (Esc or Ctrl+C, like the terminal)">■ Stop</button>
             <button class="primary" id="send">Send ↵</button>
@@ -1708,7 +1729,7 @@ function ago(ms){if(!ms)return'';const s=(Date.now()-ms)/1000;if(s<90)return'jus
 async function setPrefs(body){try{state.sessions.prefs=await api('/api/prefs',{method:'POST',body:JSON.stringify(body)});renderList();}catch(e){toast(e.message,true);}}
 function findSess(sid){return [...state.sessions.running,...state.sessions.recent].find(s=>s.sessionId===sid);}
 async function refresh(){
-  try{state.sessions=await api('/api/sessions');state.modes=state.sessions.modes||[];fillModes();applyLabels();renderList();renderHero();updateTop();renderWorking();}
+  try{state.sessions=await api('/api/sessions');state.modes=state.sessions.modes||[];fillModes();applyLabels();renderList();renderHero();renderQuick();updateTop();renderWorking();}
   catch(e){$('#hint').textContent='list error: '+e.message;$('#hint').className='err';}
 }
 function fillModels(){
@@ -1792,7 +1813,7 @@ function select(sid,opts={}){
   stashView();
   try{if(location.hash!=='#'+sid)history.replaceState(null,'','#'+sid);localStorage.setItem('sc_last',sid);}catch(e){}
   const v=opts.reload?null:VIEWS.get(sid);if(v)VIEWS.delete(sid);
-  state.cur=sid;state.offset=-1;CP.root=null;state.hist=[];state.histIdx=null;state.draft='';R.act=null;R.lastAssistant=null;R.lastKind=null;R.lastTool=null;R.paneBusy=false;R.bgAgents=0;R.pendingBg=new Map();R.subs=new Map();R.sentAt=0;SUG.text='';renderGhost();syncModelSel();$('#log').innerHTML='';renderList();updateTop();
+  state.cur=sid;state.offset=-1;CP.root=null;state.hist=[];state.histIdx=null;state.draft='';R.act=null;R.lastAssistant=null;R.lastKind=null;R.lastTool=null;R.paneBusy=false;R.bgAgents=0;R.pendingBg=new Map();R.subs=new Map();R.sentAt=0;setTimeout(pollCtx,400);SUG.text='';renderGhost();syncModelSel();$('#log').innerHTML='';renderList();updateTop();
   if(state.es){state.es.close();state.es=null;}
   if(document.body.classList.contains('files'))treeRender();
   state.artifactMap={};
@@ -2078,12 +2099,13 @@ async function send(){
   let text=$('#text').value;
   if(ATT.length)text=(text.trim()?text.trimEnd()+'\n':'')+ATT.map(a=>'@'+a.path).join(' ');
   if(!text.trim()||!state.cur)return;
-  const btn=$('#send');btn.disabled=true;const echo=echoUser(text);
+  const wasBusy=isBusy();const btn=$('#send');btn.disabled=true;const echo=echoUser(text);
   {const s=findSess(state.cur);if(s&&s.control==='resume')toast('opening the session in tmux… (5–10 seconds)');}
   const sid=state.cur,s0=findSess(sid);let model=$('#model').value||null;
   if(model&&s0&&modelAlias(s0.model)===model)model=null; // already on that tier
   try{const r=await api('/api/send',{method:'POST',body:JSON.stringify({sid,text,mode:$('#mode').value,model})});
     if(state.cur!==sid){refresh();return;}
+    if(wasBusy&&r.via!=='tmux-start'){echo.classList.add('queued');echo.querySelector('.ts').textContent='queued · read when this turn ends';}
     $('#text').value='';autoGrow();state.histIdx=null;ATT.length=0;renderAtt();R.sentAt=Date.now();if(r.model&&s0){s0.model=r.model;delete state.modelChoice[state.cur];syncModelSel();}R.lastKind='user';renderWorking();toast(r.via==='tmux-start'?'opened the session in tmux ('+r.target+') and sent the message':'sent via '+r.via+(r.target?' → '+r.target:'')+(r.cwd?' in '+r.cwd:'')+(r.model?' · model → '+r.model:''));refresh();}
   catch(e){toast(e.message,true);echo.remove();}
   finally{btn.disabled=false;updateTop();}
@@ -2684,6 +2706,41 @@ async function restoreSelection(){
   else{try{const r=await api(`/api/transcript?sid=${want}&offset=-1`);if(r&&r.path)select(want);}catch(e){}}
 }
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==state.cur)select(h);});
+// ---- composer extras
+// context meter: prompt tokens of the last turn against the model window (server estimates the window)
+async function pollCtx(){
+  const el=$('#ctx'),sid=state.cur;if(!sid){el.classList.remove('on');return;}
+  try{const r=await api('/api/ctx?sid='+sid);if(sid!==state.cur)return;
+    if(!r.tokens){el.classList.remove('on');return;}
+    const k=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0)+'M':Math.round(n/1e3)+'k';
+    el.className='on'+(r.pct>=90?' crit':r.pct>=75?' warn':'');el.style.setProperty('--p',r.pct+'%');
+    el.querySelector('b').textContent='ctx '+r.pct+'%';
+    el.title=`Context: ${k(r.tokens)} of ${k(r.window)} tokens (${r.pct}%). The window size is an estimate for ${r.model||'this model'}; Claude Code compacts the conversation when it fills up.`;}
+  catch(e){}
+}
+setInterval(pollCtx,20000);
+// effort: a slash command typed into the tmux session, like /model
+$('#effort').onchange=async e=>{
+  const v=e.target.value,s=findSess(state.cur);if(!v||!s)return;
+  if(s.control!=='tmux'){toast('effort can only be changed for a session running in tmux · send a message first to open it there',true);e.target.value='';return;}
+  try{await api('/api/send',{method:'POST',body:JSON.stringify({sid:state.cur,text:'/effort '+v})});toast('sent /effort '+v+' · Claude Code also keeps it as the default for new sessions on this model');setTimeout(pollPane,1200);}
+  catch(err){toast(err.message,true);}
+  e.target.value='';
+};
+// quick prompts: chips that drop a saved line into the box; the list lives in the shared prefs
+function renderQuick(){
+  const box=$('#quick'),list=((state.sessions||{}).prefs||{}).quick||[];
+  const key=list.join('\u0001')+(box.classList.contains('editing')?'*':'');if(box.dataset.k===key)return;box.dataset.k=key;
+  box.innerHTML=list.map((t,i)=>`<span class="q" data-i="${i}" title="${esc(t)}">${esc(t)}</span>`).join('')+'<span class="q tool" data-a="add" title="Save the text in the box as a quick prompt (or type a new one)">+</span>'+(list.length?'<span class="q tool" data-a="edit" title="Remove quick prompts">✎</span>':'');
+}
+$('#quick').addEventListener('click',e=>{
+  const q=e.target.closest('.q');if(!q)return;const box=$('#quick'),list=[...(((state.sessions||{}).prefs||{}).quick||[])];
+  if(q.dataset.a==='edit'){box.classList.toggle('editing');renderQuick();return;}
+  if(q.dataset.a==='add'){const cur=$('#text').value.trim();const t=cur||prompt('New quick prompt:','');if(t&&t.trim()&&!list.includes(t.trim())){list.push(t.trim());setPrefs({set_quick:list}).then(renderQuick);}return;}
+  const i=+q.dataset.i;
+  if(box.classList.contains('editing')){list.splice(i,1);setPrefs({set_quick:list}).then(()=>{if(!list.length)box.classList.remove('editing');renderQuick();});return;}
+  const ta=$('#text');ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+' ':'')+list[i];autoGrow();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+});
 // ---- welcome screen (shown until a session is opened)
 const pad2=n=>String(n).padStart(2,'0');
 const BOT_SVG=`<svg viewBox="0 0 28 30" aria-hidden="true">

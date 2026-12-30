@@ -31,6 +31,7 @@ On first run the server generates a token and prints the URL with it. `session-c
 | Permission prompts, menus, plans | cards appear inline in the chat, click to answer; or the *terminal* button shows the real tmux screen |
 | Full-text search | type in the filter box and press **Enter**; diacritics optional, `"phrase"` matches whole; click a snippet to jump to that message |
 | Super Assistant | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
+| Composer extras | quick-prompt chips above the box (shared across devices, `+` saves the current text, `✎` removes), an effort picker that sends `/effort`, a context meter, and a *queued* mark on messages sent while the session is busy |
 | Theme | moon button in the top bar; *Nexus* (an isometric circuit plane with a hologram robot) is the default; *Horizon*, *Aurora* and *Flux* share the same HUD look, seven others are included |
 | View files / images / PDFs | click a file link in the chat, or the *files* button opens the repo tree |
 
@@ -49,6 +50,7 @@ The Super Assistant reads per-session summary cards written by `claude -p --mode
 | `SESSION_CONSOLE_CONFIG` | `~/.config/session_console` | prefs, token, assistant directory |
 | `SESSION_CONSOLE_ASSISTANT_DIR` | `<config>/assistant` | cwd of the Super Assistant (CLAUDE.md + settings are created on first run and never overwritten once you edit them) |
 | `SESSION_CONSOLE_USAGE_CACHE` | `$TMPDIR/ck-usage-limits-cache.json` | usage-limits cache file read for the sidebar Claude meter (hidden when missing or stale) |
+| `SESSION_CONSOLE_CONTEXT_WINDOW` | 1M for Claude 5 models, else 200k | context window in tokens used by the context meter (the transcript does not record it) |
 | `SESSION_CONSOLE_CARDS` | `1` | `0` disables automatic wiki cards |
 | `SESSION_CONSOLE_CARD_MODEL` | `haiku` | model that writes the cards |
 | `SESSION_CONSOLE_RESUME` | `tmux` | `headless` uses `claude -p` instead of tmux |

@@ -138,6 +138,14 @@ def read_json(path, default=None):
 
 
 # ----------------------------------------------------------------------------- prefs (shared across devices)
+DEFAULT_QUICK = ["continue", "commit and push", "summarize what you did"]
+
+
+def _clean_quick(v):
+    """Quick prompts shown as chips above the composer: at most 12 short strings."""
+    return [str(x).strip()[:300] for x in v if isinstance(x, str) and x.strip()][:12]
+
+
 def load_prefs():
     d = read_json(PREFS_PATH, {}) or {}
     return {"hidden": list(d.get("hidden", [])), "hidden_groups": list(d.get("hidden_groups", [])),
@@ -145,7 +153,8 @@ def load_prefs():
             "recent_cwds": list(d.get("recent_cwds", [])),
             "names": {k: str(v)[:80] for k, v in (d.get("names") or {}).items() if isinstance(v, str) and v.strip()},
             "labels": {"agent": str(d.get("labels", {}).get("agent") or "assistant")[:24],
-                       "user": str(d.get("labels", {}).get("user") or "you")[:24]}}
+                       "user": str(d.get("labels", {}).get("user") or "you")[:24]},
+            "quick": _clean_quick(d["quick"]) if isinstance(d.get("quick"), list) else list(DEFAULT_QUICK)}
 
 
 def save_prefs(p):
@@ -184,7 +193,8 @@ def update_prefs(body):
             else:
                 names.pop(sid, None)
         p = {"hidden": sorted(hidden), "hidden_groups": sorted(groups), "pinned_groups": sorted(pinned), "pinned": sorted(pins),
-             "recent_cwds": p["recent_cwds"], "labels": labels, "names": names}
+             "recent_cwds": p["recent_cwds"], "labels": labels, "names": names,
+             "quick": _clean_quick(body["set_quick"]) if isinstance(body.get("set_quick"), list) else p["quick"]}
         save_prefs(p)
         return p
 
@@ -724,6 +734,38 @@ def parse_prompt(txt):
     hint = next((l.strip() for l in tail.split("\n") if l.strip() and not re.match(r"^([─━╰╯╭╮]+|❯)\s*$", l.strip())), "")
     tabs = parse_tabs(lines[tab_at]) if tab_at is not None and tab_at < block[0] else None
     return {"question": " ".join(q)[:600], "options": opts, "confirm": confirm, "hint": hint[:120], "tabs": tabs}
+
+
+def context_usage(sid):
+    """How full the session's context is: prompt tokens of the last main-thread assistant turn (input + cache read +
+    cache write) against the model's window. The window is not recorded in the transcript, so it is
+    SESSION_CONSOLE_CONTEXT_WINDOW if set, else 1M for Claude 5 models (or anything already past 200k), else 200k."""
+    path = transcript_path(sid)
+    if not path:
+        return {"tokens": None}
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        f.seek(max(0, size - 800_000))
+        tail = f.read().decode("utf-8", "ignore")
+    for line in reversed(tail.split("\n")):
+        if '"usage"' not in line or '"assistant"' not in line:
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        msg = d.get("message") or {}
+        u = msg.get("usage")
+        if d.get("type") != "assistant" or d.get("isSidechain") or not isinstance(u, dict):
+            continue
+        tokens = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+        if not tokens:
+            continue
+        model = str(msg.get("model") or "")
+        env = os.environ.get("SESSION_CONSOLE_CONTEXT_WINDOW", "")
+        window = int(env) if env.isdigit() else (1_000_000 if tokens > 200_000 or re.search(r"claude-[a-z]+-5", model) else 200_000)
+        return {"tokens": tokens, "window": window, "pct": min(100, round(100 * tokens / window)), "model": model}
+    return {"tokens": None}
 
 
 USAGE_CACHE = os.environ.get("SESSION_CONSOLE_USAGE_CACHE") or os.path.join(tempfile.gettempdir(), "ck-usage-limits-cache.json")
@@ -1925,6 +1967,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, wiki_list())
         if u.path == "/api/index":
             return self._send(200, refresh_index(force=q.get("force", [""])[0] == "1"))
+        if u.path == "/api/ctx":
+            return self._send(200, context_usage(q.get("sid", [""])[0]))
         if u.path == "/api/sys":
             return self._send(200, sys_meters())
         if u.path == "/api/pane":
