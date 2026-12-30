@@ -618,7 +618,7 @@ body.nosb #side{display:none}
 <body>
 <div id="app">
   <aside id="side">
-    <header><b>Sessions</b><button id="newBtn" title="Start a new session">+ New</button><button id="refresh" title="Refresh">↻</button><button id="sideClose" class="mobile-only" title="Close">✕</button></header>
+    <header><b id="homeBtn" title="Home: back to the welcome screen" style="cursor:pointer">Sessions</b><button id="newBtn" title="Start a new session">+ New</button><button id="refresh" title="Refresh">↻</button><button id="sideClose" class="mobile-only" title="Close">✕</button></header>
     <div id="tools">
       <div class="search"><input id="filter" placeholder="Search sessions…" autocomplete="off"></div>
       <div id="ftHint" class="fthint" style="display:none"><kbd>↵</kbd>search the content of every session · <kbd>Esc</kbd>clear</div>
@@ -1859,6 +1859,8 @@ async function pollSys(){
   catch(e){}
 }
 pollSys();setInterval(pollSys,5000);
+// home: forget the open session and reload onto the welcome screen
+$('#homeBtn').onclick=()=>{try{localStorage.removeItem('sc_last');history.replaceState(null,'',location.pathname+location.search);}catch(e){}location.reload();};
 $('#heroNew').onclick=()=>$('#newBtn').click();
 $('#heroAsk').onclick=()=>openLibrarian();
 refresh().then(restoreSelection);setInterval(refresh,6000);
