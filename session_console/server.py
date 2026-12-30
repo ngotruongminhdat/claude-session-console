@@ -23,6 +23,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import uuid
@@ -723,6 +724,39 @@ def parse_prompt(txt):
     hint = next((l.strip() for l in tail.split("\n") if l.strip() and not re.match(r"^([─━╰╯╭╮]+|❯)\s*$", l.strip())), "")
     tabs = parse_tabs(lines[tab_at]) if tab_at is not None and tab_at < block[0] else None
     return {"question": " ".join(q)[:600], "options": opts, "confirm": confirm, "hint": hint[:120], "tabs": tabs}
+
+
+USAGE_CACHE = os.environ.get("SESSION_CONSOLE_USAGE_CACHE") or os.path.join(tempfile.gettempdir(), "ck-usage-limits-cache.json")
+_CPU = {"t": None, "pct": None}
+
+
+def sys_meters():
+    """Sidebar meters: CPU and RAM from /proc (Linux; None elsewhere) and the Claude plan usage windows from the
+    cache file a statusline/hook keeps (None when that file is missing or older than 30 minutes). Never calls out."""
+    out = {"cpu": None, "ram": None, "claude": []}
+    try:
+        with open("/proc/stat") as f:
+            v = [int(x) for x in f.readline().split()[1:9]]
+        idle, total = v[3] + v[4], sum(v)
+        if _CPU["t"] and total > _CPU["t"][1]:
+            _CPU["pct"] = round(100 * (1 - (idle - _CPU["t"][0]) / (total - _CPU["t"][1])))
+        _CPU["t"] = (idle, total)
+        out["cpu"] = _CPU["pct"]
+        mem = dict(l.split(":", 1) for l in open("/proc/meminfo"))
+        tot, avail = int(mem["MemTotal"].split()[0]), int(mem["MemAvailable"].split()[0])
+        out["ram"] = round(100 * (tot - avail) / tot)
+    except Exception:
+        pass
+    try:
+        if time.time() - os.path.getmtime(USAGE_CACHE) < 1800:
+            d = read_json(USAGE_CACHE) or {}
+            for key, label in (("five_hour", "5h"), ("seven_day", "week")):
+                w = (d.get("data") or {}).get(key) or {}
+                if isinstance(w.get("utilization"), (int, float)):
+                    out["claude"].append({"label": label, "pct": round(w["utilization"]), "resets_at": w.get("resets_at")})
+    except Exception:
+        pass
+    return out
 
 
 def pane_capture(target, lines=45):
@@ -1885,6 +1919,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, wiki_list())
         if u.path == "/api/index":
             return self._send(200, refresh_index(force=q.get("force", [""])[0] == "1"))
+        if u.path == "/api/sys":
+            return self._send(200, sys_meters())
         if u.path == "/api/pane":
             sid = q.get("sid", [""])[0]
             item = self._running_item(sid)

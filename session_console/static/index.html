@@ -416,6 +416,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #hint{box-sizing:border-box}
 #hint.err{color:var(--err)}
 #hint code{font-family:var(--mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;color:var(--fg)}
+#sys{flex:none;border-top:1px solid var(--line);padding:9px 14px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#sys:empty{display:none}
+#sys .bar{height:4px;background:var(--line);overflow:hidden;border-radius:var(--r-sm)}
+#sys .bar i{display:block;height:100%;background:var(--acc);transition:width .6s}
+#sys .v{color:var(--fg);font-variant-numeric:tabular-nums;text-align:right;min-width:3.2em}
+#sys .warn .bar i,#sys .bar.warn i{background:var(--busy)}#sys .bar.crit i{background:var(--err)}
 #empty{color:var(--dim);max-width:760px;margin:11vh auto 0;padding:0 8px;font-size:14px;line-height:1.6}
 #empty .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);display:flex;gap:10px;align-items:center}
 #empty .eyebrow i{width:6px;height:6px;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:blink 2s steps(2,jump-none) infinite}
@@ -555,6 +561,7 @@ body.nosb #side{display:none}
       </div>
     </div>
     <div class="list" id="list"></div>
+    <div id="sys"></div>
     <div id="sbResize" class="vres" title="drag to resize"></div>
   </aside>
   <section id="main">
@@ -1720,6 +1727,13 @@ function renderHero(){
   heroClock();
 }
 setInterval(heroClock,1000);
+// ---- sidebar meters: Claude plan usage (when a local usage cache exists), RAM, CPU
+async function pollSys(){
+  try{const r=await api('/api/sys');const rows=[...(r.claude||[]).map(c=>['Claude '+c.label,c.pct,c.resets_at?'resets '+new Date(c.resets_at).toLocaleString():'']),['RAM',r.ram,''],['CPU',r.cpu,'']].filter(x=>x[1]!=null);
+    $('#sys').innerHTML=rows.map(([l,p,t])=>`<span title="${esc(t)}">${esc(l)}</span><span class="bar ${p>=90?'crit':p>=75?'warn':''}"><i style="width:${Math.min(100,p)}%"></i></span><span class="v">${p}%</span>`).join('');}
+  catch(e){}
+}
+pollSys();setInterval(pollSys,5000);
 $('#heroNew').onclick=()=>$('#newBtn').click();
 $('#heroAsk').onclick=()=>openLibrarian();
 refresh().then(restoreSelection);setInterval(refresh,6000);

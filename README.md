@@ -48,6 +48,7 @@ The Super Assistant reads per-session summary cards written by `claude -p --mode
 | `SESSION_CONSOLE_ROOTS` | `~:/data:/tmp` | directories the files panel may browse |
 | `SESSION_CONSOLE_CONFIG` | `~/.config/session_console` | prefs, token, assistant directory |
 | `SESSION_CONSOLE_ASSISTANT_DIR` | `<config>/assistant` | cwd of the Super Assistant (CLAUDE.md + settings are created on first run and never overwritten once you edit them) |
+| `SESSION_CONSOLE_USAGE_CACHE` | `$TMPDIR/ck-usage-limits-cache.json` | usage-limits cache file read for the sidebar Claude meter (hidden when missing or stale) |
 | `SESSION_CONSOLE_CARDS` | `1` | `0` disables automatic wiki cards |
 | `SESSION_CONSOLE_CARD_MODEL` | `haiku` | model that writes the cards |
 | `SESSION_CONSOLE_RESUME` | `tmux` | `headless` uses `claude -p` instead of tmux |
