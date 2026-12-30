@@ -862,9 +862,7 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
 :root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #stage{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:none}
 #stage{height:132px}
 #stage .floor,#stage .sparks{display:none}
-#stage .beam{opacity:.22;height:110px}
-/* when the big robot stands in the margin, the stage keeps only the nodes and the hub */
-@container main (min-width:1121px){:root[data-theme="nexus"] #main:not(.viewing) #stage .stage-robot,:root[data-theme="nexus"] #main:not(.viewing) #stage .beam{display:none}}
+#stage .beam{opacity:.3;height:112px}
 /* margin figures rest while the session is idle and come alive while it works */
 body:not(.busy) :is(#sideBot,#sideOrb),body:not(.busy) :is(#sideBot,#sideOrb) *{animation-play-state:paused!important}
 body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
