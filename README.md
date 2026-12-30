@@ -31,7 +31,7 @@ On first run the server generates a token and prints the URL with it. `session-c
 | Permission prompts, menus, plans | cards appear inline in the chat, click to answer; or the *terminal* button shows the real tmux screen |
 | Full-text search | type in the filter box and press **Enter**; diacritics optional, `"phrase"` matches whole; click a snippet to jump to that message |
 | Super Assistant | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
-| Theme | moon button in the top bar; *Flux* (a control-room HUD look) is the default, seven others are included |
+| Theme | moon button in the top bar; *Horizon* (a drawn orbital city at dusk with HUD annotations) is the default; *Aurora* and *Flux* share the same HUD look, seven others are included |
 | View files / images / PDFs | click a file link in the chat, or the *files* button opens the repo tree |
 
 The Super Assistant reads per-session summary cards written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable.
