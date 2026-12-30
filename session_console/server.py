@@ -49,6 +49,52 @@ MODELS = [  # alias -> label shown in the picker; aliases resolve to the latest 
     ("claude-opus-5-5", "Opus 5.5 (pinned)"), ("claude-fable-5-1", "Fable 5.1 (pinned)"),
 ]
 MODEL_RE = re.compile(r"^[A-Za-z0-9._\[\]-]{1,64}$")
+MODEL_FAMILIES = ["fable", "opus", "sonnet", "haiku"]
+MODEL_ID_RE = re.compile(rb"claude-(fable|opus|sonnet|haiku)-(\d{1,2})-(\d{1,2})(?![\d-])")
+_MODELS = {"key": None, "list": MODELS}
+
+
+def claude_models():
+    """Picker entries read from the installed CLI binary, which embeds every model id it knows. Per family the
+    newest id is offered through its alias (what `--model opus` resolves to) and the previous one as a pinned id.
+    Cached per binary path+mtime, so a CLI auto-update is picked up on the next refresh; falls back to MODELS."""
+    exe = shutil.which(CLAUDE_BIN)
+    if not exe:
+        return _MODELS["list"]
+    try:
+        path = os.path.realpath(exe)
+        key = (path, os.path.getmtime(path))
+    except OSError:
+        return _MODELS["list"]
+    if _MODELS["key"] == key:
+        return _MODELS["list"]
+    found = {}
+    try:
+        with open(path, "rb") as f:
+            tail = b""
+            while True:
+                chunk = f.read(8 << 20)
+                if not chunk:
+                    break
+                buf = tail + chunk
+                for m in MODEL_ID_RE.finditer(buf):
+                    found.setdefault(m.group(1).decode(), set()).add((int(m.group(2)), int(m.group(3))))
+                tail = buf[-40:]
+    except OSError:
+        return _MODELS["list"]
+    if not ({"opus", "sonnet"} <= set(found)):
+        _MODELS.update(key=key, list=MODELS)  # not the claude binary we expect (a wrapper script?): keep the static list
+        return MODELS
+    latest, pinned = [], []
+    for fam in MODEL_FAMILIES:
+        vs = sorted(found.get(fam, ()), reverse=True)
+        if not vs:
+            continue
+        (M, m), older = vs[0], [v for v in vs[1:] if v[0] == vs[0][0]][:1]
+        latest.append((fam, f"{fam.capitalize()} {M}.{m} (claude-{fam}-{M}-{m})"))
+        pinned += [(f"claude-{fam}-{a}-{b}", f"{fam.capitalize()} {a}.{b} (pinned)") for a, b in older]
+    _MODELS.update(key=key, list=latest + pinned)
+    return _MODELS["list"]
 
 TOKEN = None
 PREFS_PATH = os.path.join(CONFIG_DIR, "prefs.json")
@@ -1004,7 +1050,7 @@ def list_sessions():
             it["name_source"] = "user"
     return {"running": sorted(by_sid.values(), key=lambda x: x.get("startedAt") or 0, reverse=True),
             "recent": recent, "prefs": prefs, "error": err, "ts": time.time(), "modes": PERMISSION_MODES,
-            "models": MODELS, "overseer_dir": ASSISTANT_DIR, "index": dict(INDEX_STATE)}
+            "models": _MODELS["list"], "overseer_dir": ASSISTANT_DIR, "index": dict(INDEX_STATE)}
 
 
 def control_mode(item):
@@ -1292,6 +1338,7 @@ def index_loop():
     time.sleep(2)
     while True:
         try:
+            claude_models()  # cheap unless the CLI binary changed (auto-update)
             refresh_index(force=True)
             n = summarize_pending(limit=4) if os.environ.get("SESSION_CONSOLE_CARDS", "1") != "0" else 0
         except Exception as e:

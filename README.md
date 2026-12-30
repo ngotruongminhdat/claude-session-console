@@ -62,6 +62,7 @@ The Super Assistant reads per-session summary cards written by `claude -p --mode
 | Live conversation | tails the transcript and pushes it over SSE every second; last 3MB by default, *load all* reads everything |
 | Sending a message | `tmux send-keys` into the pane of the claude process (found through the ppid chain) |
 | Prompts / menus | `tmux capture-pane` then parse: permission box, AskUserQuestion (tabs, descriptions, Submit), plan approval, ghost suggestion |
+| Model picker | read from the installed `claude` binary: newest id per family as the alias, the previous one as pinned; re-read when the CLI auto-updates |
 | Index | `~/.cache/session_console/index.db`, FTS5 `unicode61 remove_diacritics 2`, updated by byte offset every 30 seconds |
 
 ## Security
