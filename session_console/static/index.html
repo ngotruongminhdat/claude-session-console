@@ -777,6 +777,27 @@ body.nosb #side{display:none}
 #attach .chip b{cursor:pointer;color:var(--err);font-weight:400;padding:0 2px}
 #compose.drag{outline:2px dashed var(--acc);outline-offset:-4px}
 
+/* ---- soft frames: rounded glass panels instead of square bracketed boxes (kept last so it wins) ---- */
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]){--r-sm:9px;--r:13px;--r-lg:18px;--brk:linear-gradient(transparent,transparent)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .chip,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .tag,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top .meta .pill{border-radius:999px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess{border-radius:11px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess.active::before{top:9px;bottom:9px;width:3px;border-radius:3px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess .dot{border-radius:50%;width:7px;height:7px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp.libgrp{border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--acc) 7%,transparent);padding:2px 4px 6px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg{border-radius:16px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .hdr{border-radius:16px 16px 0 0}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .av{border-radius:50%}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));border-left:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));box-shadow:inset 3px 0 0 -1px color-mix(in srgb,var(--ok) 70%,transparent),0 8px 30px #0004}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{border-radius:16px 16px 5px 16px;border-color:color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 8px 30px #0004}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act{border-radius:12px;border-style:solid;border-color:color-mix(in srgb,var(--line-strong) 60%,transparent)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant pre,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) table.md{border-radius:10px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{border-radius:18px;border-color:color-mix(in srgb,var(--acc) 22%,var(--line));background:color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 10px 40px #0005,inset 0 1px 0 #ffffff10}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar select{border-radius:11px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar button.primary{border-radius:12px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .tile{border-radius:16px;border-color:#ffffff1f;box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #0004}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .acts button{border-radius:12px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #heroCrew .cw{border-radius:999px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) input,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) select{border-radius:10px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #sys .bar{border-radius:99px;height:5px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #sys .bar i{border-radius:99px}
+#stage{border-radius:20px;border-color:color-mix(in srgb,var(--acc) 26%,var(--line));box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 60px color-mix(in srgb,var(--acc) 8%,transparent),0 10px 40px #0005}
+#stage::before,#stage::after{display:none}
+#stage .edge{border-radius:20px;opacity:.7}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{border-color:transparent;box-shadow:inset 3px 0 0 -1px var(--line-strong);border-radius:6px}
 </style>
 </head>
 <body>
