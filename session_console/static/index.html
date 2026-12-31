@@ -276,7 +276,13 @@ body.split #main.viewing>#viewer #vsplit{display:block}
 #tools .fthint{font-size:11px;color:var(--dim);margin-top:-4px;padding-left:2px}
 #tools .fthint kbd{font:inherit;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:4px}
 .grp.libgrp{border:1px solid var(--acc-border);border-radius:10px;padding:0 2px 4px;margin:2px 0 8px;background:var(--acc-soft)}
-.grp.libgrp>.gh{background:transparent}.grp.libgrp>.gh b{color:var(--acc-text)}
+/* Scroll the sticker with Atlas so it never sticks over a session row. */
+#side .libgrp>.gh{position:static;background:transparent;padding-block:3px;cursor:default}
+.grp.libgrp>.gh b{color:var(--acc-text)}
+.atlas-sticker{flex:none;width:42px;height:42px;pointer-events:none;filter:drop-shadow(0 2px 3px #0004)}
+@media (prefers-reduced-motion:no-preference){
+  .atlas-sticker .eyes{transform-box:fill-box;transform-origin:center;animation:sbotBlink 5.7s ease-in-out infinite}
+}
 .srh{display:flex;align-items:center;gap:6px;padding:8px 6px 6px;font-size:12px;color:var(--dim)}
 .srh b{color:var(--fg);font-weight:600}.srh .x{margin-left:auto;cursor:pointer;padding:0 6px;border-radius:6px}.srh .x:hover{background:var(--hover);color:var(--fg)}
 .sr{padding:8px 8px 6px 10px;border-radius:8px;cursor:pointer;margin:2px 0;border:1px solid transparent}
@@ -1893,6 +1899,26 @@ function sessRow(s,hid,pins,inPinned){
     if(e.target.classList.contains('pb')){setPrefs(pinned?{unpin:[sid]}:{pin:[sid]});return;}select(sid);};
   return d;
 }
+const ATLAS_STICKER=`<svg class="atlas-sticker" viewBox="-1 -1 68 68" aria-hidden="true">
+  <g transform="rotate(-7 32 32)">
+    <g fill="#fff" stroke="#fff" stroke-width="6">
+      <path d="M24 17V8" stroke-width="10"/><circle cx="24" cy="8" r="4"/>
+      <rect x="4" y="25" width="49" height="14" rx="4"/><rect x="8" y="15" width="41" height="35" rx="11"/>
+      <circle cx="46" cy="46" r="15"/>
+    </g>
+    <path d="M24 17V8" stroke="#137dad" stroke-width="4"/><circle cx="24" cy="8" r="4" fill="#ffb52e"/>
+    <rect x="4" y="25" width="49" height="14" rx="4" fill="#137dad"/>
+    <rect x="8" y="15" width="41" height="35" rx="11" fill="#16b2df"/>
+    <rect x="8" y="15" width="41" height="32" rx="11" fill="#55e5ff"/>
+    <rect x="12" y="21" width="33" height="20" rx="9" fill="#0b1030"/>
+    <g class="eyes" fill="#8ff"><ellipse cx="20" cy="30" rx="3" ry="4"/><ellipse cx="36" cy="30" rx="3" ry="4"/></g>
+    <path d="M25 34q3 4 6 0" fill="none" stroke="#8ff" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="46" cy="46" r="14" fill="#ffc34d" stroke="#0b1030" stroke-width="2"/>
+    <circle cx="46" cy="46" r="10.5" fill="#0b1030"/>
+    <path d="M39 53l4-10 6 6Z" fill="#fff"/><path d="M53 39l-4 10-6-6Z" fill="#ffae24"/>
+    <circle cx="46" cy="46" r="1.5" fill="#0b1030"/>
+  </g>
+</svg>`;
 const RECENT_PER_GROUP=5;
 function rank(s){return needsInput(s)?-1:workingSession(s)?0:s.kind==='interactive'?1:s.kind==='background'?2:3;}
 function renderList(){
@@ -1913,7 +1939,7 @@ function renderList(){
   if(odir&&!(UI.runOnly&&!libs.some(s=>s.kind!=='disk'))){
     libs.sort((a,b)=>rank(a)-rank(b)||((b.startedAt||0)/1000+(b.mtime||0))-((a.startedAt||0)/1000+(a.mtime||0)));
     const gd=document.createElement('div');gd.className='grp libgrp';
-    gd.innerHTML=`<div class="gh" style="cursor:default"><span class="car" style="visibility:hidden">▾</span><b>🧭 Atlas</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
+    gd.innerHTML=`<div class="gh">${ATLAS_STICKER}<b>Atlas</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
     const body=document.createElement('div');body.className='body';
     const show=libs.filter(s=>!f||[s.name,s.title,s.first_prompt].join(' ').toLowerCase().includes(f)).slice(0,2);
     for(const s of show){body.appendChild(sessRow(s,hid,pins,true));libShown++;}
