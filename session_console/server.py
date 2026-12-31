@@ -38,7 +38,7 @@ PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(PKG_DIR, "static")
 CONFIG_DIR = os.environ.get("SESSION_CONSOLE_CONFIG") or os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "session_console")
 CACHE_DIR = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.join(HOME, ".cache")), "session_console")
-# the assistant ("Chief of Staff") session runs in its own folder: CLAUDE.md there teaches it `session-console wiki …`
+# the assistant ("Atlas") session runs in its own folder: CLAUDE.md there teaches it `session-console wiki …`
 ASSISTANT_DIR = os.environ.get("SESSION_CONSOLE_ASSISTANT_DIR") or os.path.join(CONFIG_DIR, "assistant")
 ASSISTANT_TEMPLATE = os.path.join(PKG_DIR, "assistant_template")
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")

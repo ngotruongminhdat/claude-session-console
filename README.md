@@ -4,7 +4,7 @@ Self-hosted web console for the **Claude Code** sessions on your machine. One st
 
 - View and chat with every session (running or finished) from a browser, your phone, or another machine over Tailscale/LAN.
 - Sessions run inside **tmux**, so they are real sessions: permission prompts, AskUserQuestion, `/commands`, artifacts and images all show up in the web UI.
-- **Full-text search** across every transcript (sqlite FTS5) and a **Chief of Staff**: a Claude session that answers "which session has the work on X" with links that jump straight to the right message.
+- **Full-text search** across every transcript (sqlite FTS5) and **Atlas**: a Claude session that answers "which session has the work on X" with links that jump straight to the right message.
 
 ## Install
 
@@ -30,12 +30,12 @@ On first run the server generates a token and prints the URL with it. `session-c
 | New session | *+ New* button: name, directory (type to search repos), model, permission mode |
 | Permission prompts, menus, plans | cards appear inline in the chat, click to answer; or the *terminal* button shows the real tmux screen |
 | Full-text search | type in the filter box and press **Enter**; diacritics optional, `"phrase"` matches whole; click a snippet to jump to that message |
-| Chief of Staff | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
+| Atlas | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
 | Composer extras | quick-prompt chips above the box (shared across devices, `+` saves the current text, `✎` removes), an effort picker that sends `/effort`, a context meter, and a *queued* mark on messages sent while the session is busy |
 | Theme | moon button in the top bar; *Nexus* (an isometric circuit plane with a hologram robot) is the default; *Horizon*, *Aurora* and *Flux* share the same HUD look, seven others are included |
 | View files / images / PDFs | click a file link in the chat, or the *files* button opens the repo tree |
 
-The Chief of Staff reads per-session summary cards written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable.
+Atlas reads per-session summary cards written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable.
 
 `session-console wiki search|list|card|show|now` works from the terminal too and only reads the index.
 
@@ -48,7 +48,7 @@ The Chief of Staff reads per-session summary cards written by `claude -p --model
 | `SESSION_CONSOLE_REPOS` | `~/Desktop/repos:~/repos:~/code:…` (whichever exist) | where to scan repos for the New picker and scratchpad labels |
 | `SESSION_CONSOLE_ROOTS` | `~:/data:/tmp` | directories the files panel may browse |
 | `SESSION_CONSOLE_CONFIG` | `~/.config/session_console` | prefs, token, assistant directory |
-| `SESSION_CONSOLE_ASSISTANT_DIR` | `<config>/assistant` | cwd of the Chief of Staff (CLAUDE.md + settings are created on first run and never overwritten once you edit them) |
+| `SESSION_CONSOLE_ASSISTANT_DIR` | `<config>/assistant` | cwd of Atlas (CLAUDE.md + settings are created on first run and never overwritten once you edit them) |
 | `SESSION_CONSOLE_USAGE_CACHE` | `$TMPDIR/ck-usage-limits-cache.json` | usage-limits cache file read for the sidebar Claude meter (hidden when missing or stale) |
 | `SESSION_CONSOLE_CONTEXT_WINDOW` | 1M for Claude 5 models, else 200k | context window in tokens used by the context meter (the transcript does not record it) |
 | `SESSION_CONSOLE_CARDS` | `1` | `0` disables automatic wiki cards |

@@ -1137,7 +1137,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <button class="chip" id="runOnly" title="Hide on-disk transcripts">Running</button>
         <button class="chip" id="foldersBtn" title="Choose which folders (repos) to show">Folders</button>
         <button class="chip" id="showHidden" title="Also show hidden sessions / folders"><span id="showAllLbl">Hidden</span><span class="n" id="hidCnt"></span></button>
-        <button class="chip" id="libBtn" title="Chief of Staff: ask in plain words, it searches the index and points to the right session">Chief of Staff</button>
+        <button class="chip" id="libBtn" title="Atlas: ask in plain words, it searches the index and points to the right session">Atlas</button>
       </div>
     </div>
     <div class="list" id="list"></div>
@@ -1512,7 +1512,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <div id="heroWaitList"></div>
       </section>
       <div class="tiles"><div class="tile"><b id="heroRun">0</b><span>sessions online</span></div><div class="tile w"><b id="heroBusy">0</b><span>working</span></div><div class="tile n" id="heroWaitT"><b id="heroWait">0</b><span>awaiting input</span></div></div>
-      <div class="acts"><button class="primary" id="heroNew">+ New session</button><button id="heroAsk">Ask Chief of Staff</button><span class="stk tape" id="heroTape">ALL SYSTEMS NOMINAL</span></div>
+      <div class="acts"><button class="primary" id="heroNew">+ New session</button><button id="heroAsk">Ask Atlas</button><span class="stk tape" id="heroTape">ALL SYSTEMS NOMINAL</span></div>
       <div id="heroCrew"></div>
       <div class="keys"><kbd>Ctrl</kbd>+<kbd>B</kbd> hide sidebar · <kbd>/</kbd> commands · <kbd>@</kbd> files · <kbd>Esc</kbd> interrupt</div></div></div>
     <div id="viewer">
@@ -1913,11 +1913,11 @@ function renderList(){
   if(odir&&!(UI.runOnly&&!libs.some(s=>s.kind!=='disk'))){
     libs.sort((a,b)=>rank(a)-rank(b)||((b.startedAt||0)/1000+(b.mtime||0))-((a.startedAt||0)/1000+(a.mtime||0)));
     const gd=document.createElement('div');gd.className='grp libgrp';
-    gd.innerHTML=`<div class="gh" style="cursor:default"><span class="car" style="visibility:hidden">▾</span><b>🧭 Chief of Staff</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
+    gd.innerHTML=`<div class="gh" style="cursor:default"><span class="car" style="visibility:hidden">▾</span><b>🧭 Atlas</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
     const body=document.createElement('div');body.className='body';
     const show=libs.filter(s=>!f||[s.name,s.title,s.first_prompt].join(' ').toLowerCase().includes(f)).slice(0,2);
     for(const s of show){body.appendChild(sessRow(s,hid,pins,true));libShown++;}
-    if(!libs.length){const m=document.createElement('div');m.className='more';m.textContent='▶ start Chief of Staff';m.title='a Q&A session about every other session';m.onclick=openLibrarian;body.appendChild(m);libShown++;}
+    if(!libs.length){const m=document.createElement('div');m.className='more';m.textContent='▶ start Atlas';m.title='a Q&A session about every other session';m.onclick=openLibrarian;body.appendChild(m);libShown++;}
     gd.appendChild(body);L.appendChild(gd);
   }
   // bucket by repo
@@ -2891,14 +2891,14 @@ function renderSearch(L){
 function fmtD(ts){if(!ts)return '';const d=new Date(typeof ts==='number'?ts*1000:ts);return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});}
 // the assistant: one session living in the assistant dir (CLAUDE.md there tells it how to use `session-console wiki`)
 async function openLibrarian(){
-  const dir=state.sessions.overseer_dir;if(!dir){toast('old server, no Chief of Staff support',true);return;}
+  const dir=state.sessions.overseer_dir;if(!dir){toast('old server, no Atlas support',true);return;}
   const all=[...state.sessions.running,...state.sessions.recent];
   const run=all.find(s=>s.kind!=='disk'&&s.alive!==false&&(s.cwd||'').replace(/\/$/,'')===dir);
   if(run){select(run.sessionId);return;}
   const old=all.find(s=>(s.cwd||'').replace(/\/$/,'')===dir);
-  if(old){select(old.sessionId);toast('Chief of Staff is idle · send a message and it resumes (claude --resume)');return;}
-  toast('starting Chief of Staff…');
-  try{const r=await api('/api/new',{method:'POST',body:JSON.stringify({cwd:dir,name:'Chief of Staff',mode:'acceptEdits',model:$('#newModel').value||null,
+  if(old){select(old.sessionId);toast('Atlas is idle · send a message and it resumes (claude --resume)');return;}
+  toast('starting Atlas…');
+  try{const r=await api('/api/new',{method:'POST',body:JSON.stringify({cwd:dir,name:'Atlas',mode:'acceptEdits',model:$('#newModel').value||null,
       text:'Hi. Run `session-console wiki now --running` and `session-console wiki list --days 3`, then summarize in 5-8 lines what the recent sessions are doing, with a session:// link for each.'})});
     await refresh();select(r.sessionId);}
   catch(e){toast(e.message,true);}
