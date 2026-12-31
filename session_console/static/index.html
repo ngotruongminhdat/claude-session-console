@@ -317,22 +317,12 @@ body.split #main.viewing>#viewer #vsplit{display:block}
 .sess .t{font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg)}
 .sess .m{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11.5px;color:var(--dim);overflow:hidden;white-space:nowrap}
 .sess .m .sub{color:var(--acc);opacity:.85;overflow:hidden;text-overflow:ellipsis}
-.sess .m .sep{opacity:.5}
 .tag{font-size:10px;padding:0 6px;border-radius:999px;border:1px solid var(--line);color:var(--dim);line-height:16px;flex:none}
-.tag.tmux{color:var(--ok);border-color:var(--ok-border);background:var(--ok-soft)}
-.tag.locked{color:var(--busy);border-color:var(--busy-border);background:var(--busy-soft)}
-.tag.job{color:var(--acc);border-color:var(--acc-border);background:var(--acc-soft)}
-.tag.bg{color:var(--dim)}
 .tag.dup{color:var(--err);border-color:var(--err)}
-.rowact{position:absolute;right:6px;top:6px;display:flex;gap:4px}
 .xb,.pb{display:none;width:22px;height:22px;border-radius:6px;background:var(--btn);border:1px solid var(--line);color:var(--dim);font-size:12px;line-height:20px;text-align:center;cursor:pointer}
-.sess:hover .xb,.sess:hover .pb{display:block}
 .pb.on{display:block;color:var(--busy);background:transparent;border-color:transparent}
-.sess:hover .pb.on{background:var(--btn);border-color:var(--line)}
 .grp.pinnedgrp>.gh b{color:var(--busy)}
 .grp.pinnedgrp{border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:4px}
-.sess.hiddenrow{opacity:.5}
-.sess.hiddenrow .xb{display:block;width:auto;padding:0 6px}
 .grp.hiddengrp>.gh{opacity:.55}
 .more{padding:4px 10px 6px 28px;color:var(--acc);font-size:12px;cursor:pointer}
 .more:hover{text-decoration:underline}
@@ -421,9 +411,6 @@ table.md tr:nth-child(even) td{background:var(--stripe)}
 .msg summary{cursor:pointer;color:var(--acc)}
 .msg .ts{float:right;color:var(--dim);font-size:11px;font-family:var(--mono);margin-left:8px}
 body.hidelogs .act{display:none}
-#working{display:none;max-width:960px;margin:0 auto 4px;padding:8px 12px;color:var(--busy);font-size:13px;align-items:center;gap:10px}
-#working.on{display:flex}
-#working button{margin-left:auto;padding:3px 10px;font-size:12px;border-color:var(--err);color:var(--err)}
 #live{display:none;max-width:960px;margin:0 auto 10px;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);font-size:13px;white-space:pre-wrap;word-break:break-word;background:var(--popup);max-height:40vh;overflow:auto}
 #live.on{display:block}
 #live .cur::after{content:'▍';color:var(--busy);animation:dots 1s steps(2,end) infinite}
@@ -448,13 +435,8 @@ body.hidelogs .act{display:none}
 #ask .ao button .ol small{font-size:12px;color:var(--dim);line-height:1.4}
 #ask .ao button.go{border-color:var(--busy);font-weight:600}
 #ask .an{font-size:12px;color:var(--dim);padding:2px 4px}
-#working .sp{width:14px;height:14px;border:2px solid var(--busy);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;flex:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-#working .dots::after{content:'…';animation:dots 1.2s steps(4,end) infinite}
 @keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 
-.sess .dot.busy{box-shadow:0 0 0 0 var(--busy);animation:ping 1.4s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 5px transparent}}
 #logsBtn.off{opacity:.55;text-decoration:line-through}
 #compose{position:relative;padding:26px 16px 18px;display:flex;justify-content:center;background:var(--panel)}
 #compose .cwrap{width:100%;max-width:960px;container-type:inline-size}
@@ -474,8 +456,6 @@ body.hidelogs .act{display:none}
 #compose .bar select.pill:disabled{opacity:.45;cursor:not-allowed}
 #compose .bar select.pill{appearance:none;-webkit-appearance:none;padding-right:26px;background:var(--btn) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238b93a7' stroke-width='1.5'/></svg>") no-repeat right 10px center;max-width:220px;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
 #compose .bar button.primary{padding:0 18px;font-weight:600}
-#interrupt{display:none;border-color:var(--err);color:var(--err)}
-#interrupt.on{display:inline-block}
 @media (max-width:600px){#compose .bar select.pill{max-width:120px}#compose .bar{flex-wrap:wrap}}
 button,select,input{background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:var(--r-sm);padding:7px 12px;font:inherit;cursor:pointer}
 input,textarea{cursor:text}
@@ -496,11 +476,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
     linear-gradient(var(--acc),var(--acc)) right top/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) right top/1px 12px no-repeat}
 #stage::after{transform:scaleY(-1)}
 #stage svg{overflow:visible}
-#stage>svg{display:block;width:100%;height:100%;max-width:740px;margin:auto}
-#stageLabel{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-  font:600 11px/14px var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--fg);text-shadow:0 0 10px var(--acc)}
-#stageLabel::before,#stageLabel::after{content:'';display:inline-block;vertical-align:middle;width:26px;height:1px;margin:0 10px;background:linear-gradient(90deg,transparent,var(--acc))}
-#stageLabel::after{transform:scaleX(-1)}
+#stageArt>svg{display:block;width:100%;height:100%;max-width:740px;margin:auto}
 #stage .stage-node{color:color-mix(in srgb,var(--dim) 74%,var(--fg))}
 #stage .stage-node text{font:600 10.5px var(--mono);letter-spacing:.12em;fill:currentColor;text-anchor:middle}
 #stage .stage-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -562,14 +538,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 /* The chat column can be narrow even on a desktop in split view. */
 @container (max-width:474px){
   #compose .bar{flex-wrap:wrap}
-  #compose .bar:has(#interrupt.on) select.pill{width:calc(50% - 26px);max-width:none}
-  #interrupt.on{margin-left:auto}
-  #stageLabel::before,#stageLabel::after{display:none}
 }
 @media (max-width:699px),(max-height:480px){
   #stage{height:96px;margin-bottom:6px}
-  #stage>svg{max-width:430px}
-  #stage .stage-node text,#stageLabel{display:none}
+  #stageArt>svg{max-width:430px}
+  #stage .stage-node text{display:none}
 }
 @media (max-height:420px){
   #main:has(#stage.on) #log{padding-block:4px}
@@ -593,8 +566,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .rb .bd{animation:bob .26s ease-in-out infinite alternate}
 @keyframes step{50%{transform:translateY(-2.5px)}}@keyframes bob{to{transform:translateY(-1px)}}
 /* ---- extra motion: stage atmosphere, busy cues around the app, living backdrop ---- */
-#stage.on{animation:stageIn .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes stageIn{from{clip-path:inset(0 50% 0 50%);opacity:0;filter:brightness(2.2)}to{clip-path:inset(0);opacity:1;filter:none}}
 #stage .fx{position:absolute;pointer-events:none}
 #stage .floor{left:-20%;right:-20%;bottom:0;height:46%;opacity:.5;transform:perspective(220px) rotateX(62deg);transform-origin:50% 100%;
   background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--acc) 38%,transparent) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--acc) 38%,transparent) 0 1px,transparent 1px 22px);
@@ -612,10 +583,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #stage .stage-node:not(.active) .stage-badge{animation:fxBreathe 3.6s ease-in-out infinite}
 #stage .stage-node:nth-of-type(2n):not(.active) .stage-badge{animation-delay:-1.8s}
 @keyframes fxBreathe{50%{stroke-opacity:.2}}
-#stageLabel{animation:fxFlick 5s steps(1) infinite}
-@keyframes fxFlick{0%,100%{opacity:1}47%{opacity:.35}48%{opacity:1}49%{opacity:.5}50%{opacity:1}}
-#stageLabel.tick{animation:fxType .45s steps(12)}
-@keyframes fxType{from{clip-path:inset(0 100% 0 0);letter-spacing:.5em}to{clip-path:inset(0);letter-spacing:.16em}}
 #stage.on~.card{animation:fxCard 2.4s ease-in-out infinite}
 @keyframes fxCard{50%{box-shadow:0 0 26px color-mix(in srgb,var(--acc) 22%,transparent)}}
 #scene .sc-nexus .d1,#scene .sc-nexus .d2{animation:fxTw 3.2s ease-in-out infinite}
@@ -715,7 +682,7 @@ dialog input,dialog textarea,dialog select{width:100%}
   dialog{min-width:0;width:calc(100vw - 24px);padding:14px}
 }
 /* touch devices: no hover, so row actions are always visible */
-@media (hover:none){.xb,.pb{display:block}.grp>.gh .act{display:flex}.sess .rowact{top:50%;transform:translateY(-50%)}}
+@media (hover:none){.xb,.pb{display:block}.grp>.gh .act{display:flex}}
 #menu{display:inline-block;width:32px;height:32px;padding:0;font-size:15px;background:transparent;border-color:transparent;color:var(--dim)}
 #menu:hover{background:var(--btn);color:var(--fg)}
 body.nosb #app{grid-template-columns:1fr}
@@ -792,7 +759,6 @@ body.nosb #side{display:none}
 #stageSubs .rb{width:22px;height:24px;flex:none;filter:drop-shadow(0 0 6px currentColor)}
 #stageSubs .sub:nth-child(3n+2) .rb{color:var(--ok)}#stageSubs .sub:nth-child(3n) .rb{color:var(--busy)}
 #stageSubs .sub::after{content:'';width:30px;height:7px;margin-top:-2px;border-radius:50%;border:1px solid var(--acc);opacity:.7;animation:subRing 1.8s ease-out infinite;animation-delay:calc(var(--i)*-300ms)}
-#stageSubs em{position:absolute;left:14px;top:9px;font:600 9.5px/1 var(--mono);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-text)}
 @keyframes subIn{from{transform:translateY(-26px) scale(.3);opacity:0}}
 @keyframes subRing{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
 @media (max-width:700px){#stageSubs .sub b{display:none}#stageSubs .sub{bottom:14px}}
@@ -916,6 +882,248 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
 .msg.user.pending.queued .ts{color:var(--busy)}
 @media (max-width:600px){#ctx i{width:34px}#quick .q{max-width:150px}}
 #compose textarea:focus,#compose textarea:focus-visible{box-shadow:none;outline:0}
+
+/* Session state. A dark tint keeps text readable over bright parts of the scene. */
+:root{--attention:#ffd172;--on-attention:#322000}
+:root:is([data-theme="light"],[data-theme="github-light"]){--attention:#824600;--on-attention:#fff}
+:root[data-theme="nexus"] #side{background-color:color-mix(in srgb,var(--bg) 60%,transparent)}
+:root:is([data-theme="horizon"],[data-theme="aurora"]) #side{
+  background-color:color-mix(in srgb,var(--bg) 80%,transparent)}
+:root:is([data-theme="nexus"],[data-theme="horizon"],[data-theme="aurora"]) #side .sess.active:not(.waiting){
+  background-color:color-mix(in srgb,var(--bg) 68%,transparent)}
+#side .sess.hiddenrow .t{font-style:italic}
+#side .sess .m,#side .sess .m .sub,#side .sr .m{
+  color:color-mix(in srgb,var(--muted) 65%,var(--fg));opacity:1}
+#side .sess .m{font-size:11px;gap:5px;line-height:17px}
+#side .sess .dot{justify-self:center;width:6px;height:6px;background:var(--subtle);margin-top:6px}
+#side .sess .dot.idle{background:transparent;border:1px solid var(--dim)}
+#side .sess .dot.busy{width:8px;height:8px;margin-top:5px;background:var(--acc)}
+#side .sess .state{flex:none;font-weight:600;color:color-mix(in srgb,var(--acc-text) 80%,var(--fg))}
+#side .grp>.gh .cnt .busy{color:var(--acc-text)}
+#side .grp>.gh .cnt .wait{color:var(--attention);font-weight:700}
+#side .sess.waiting{background:color-mix(in srgb,var(--attention) 10%,var(--panel))}
+#side .sess.waiting:is(:hover,:focus-within){background:color-mix(in srgb,var(--attention) 15%,var(--panel))}
+#side .sess.waiting.active{box-shadow:inset 0 0 0 1px var(--acc)}
+#side .sess.waiting .dot{display:grid;place-items:center;width:13px;height:13px;margin-top:2px;
+  background:var(--attention);color:var(--on-attention);font:700 11px/1 var(--sans)}
+#side .sess.waiting .state{color:var(--attention);font-family:var(--sans)}
+
+/* Reserve the entire action rail even when its buttons are at rest. */
+#side{min-width:0;container:sidebar / inline-size}
+#side .sess{grid-template-columns:14px minmax(0,1fr) 50px;column-gap:6px;align-items:start;padding:8px 5px 8px 8px}
+#side .rowbody,#side .rowbody:hover{display:block;min-width:0;text-align:left;padding:0;border:0;background:none;border-radius:4px}
+#side .rowbody .t{display:block}
+#side .rowbody .m{min-width:0}
+#side .rowbody :is(.sub,.detail){min-width:0;overflow:hidden;text-overflow:ellipsis}
+#side .rowbody .sub{flex:1 0 2ch}
+#side .rowbody .detail{flex:0 1 auto}
+#side .rowbody .state{padding-right:2px}
+#side .rowbody .dup{padding:0 3px;color:var(--fg);background:var(--panel)}
+#side .sess .rowact{align-self:center;display:grid;grid-template-columns:repeat(2,24px);gap:2px}
+#side .sess .rowact button{display:block;width:24px;height:26px;padding:0;font:15px/1 var(--sans);color:var(--muted);background:none;border:0;border-radius:6px}
+#side .sess .rowact .pb.on{color:var(--acc-text);font-size:13px}
+#side .sess .rowact button:hover{background:var(--btn-hover);color:var(--fg)}
+#side .sess .rowact .xb:hover{color:var(--err)}
+@media (hover:hover){
+  #side .sess:not(:hover,:focus-within,.hiddenrow) .rowact button:not(.on){opacity:0}
+}
+@container sidebar (max-width:265px){
+  #side .rowbody .ago{display:none}
+  #side .sess{grid-template-columns:14px minmax(0,1fr) 24px;align-items:center;column-gap:4px;padding:3px 3px 3px 6px}
+  #side .sess .dot{align-self:start;margin-top:11px}
+  #side .sess.waiting .dot{margin-top:7px}
+  #side .sess .rowact{grid-template-columns:24px;gap:0}
+  #side .sess .rowact button{height:24px}
+  #side header{padding-inline:8px;gap:4px}
+  #side header #homeBtn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.04em}
+  #side header .gstk.bot{display:none}
+}
+#side .sess button:focus-visible{outline:2px solid var(--acc-text);outline-offset:1px;box-shadow:none}
+@media (max-width:800px){
+  /* The glass themes otherwise place the drawer behind the transcript and controls. */
+  :root body #side.open,:root body.files #right{z-index:8;background-color:color-mix(in srgb,var(--panel) 92%,transparent)}
+  #side:not(.open){visibility:hidden}
+  body.nosb.files #app{grid-template-columns:1fr}
+  #side .sess{grid-template-columns:14px minmax(0,1fr) 88px;align-items:center;padding-block:5px}
+  #side .sess .dot{align-self:start;margin-top:9px}
+  #side .sess.waiting .dot{margin-top:5px}
+  #side .sess .rowact{grid-template-columns:repeat(2,44px);gap:0}
+  #side .sess .rowact button{width:44px;height:44px}
+}
+
+/* Keep one set of composer controls across breakpoints. */
+#settingsToggle,#composerSettings label,#composerHelp{display:none}
+#composerSettings{display:contents}
+#compose .cwrap{min-width:0}
+#compose :is(button,select):focus-visible,#heroWaiting button:focus-visible{
+  outline:2px solid var(--acc-text);outline-offset:1px;box-shadow:none}
+#quick .q{line-height:1.5}
+@media (max-width:600px){
+  #compose,#compose:has(#stage.on){padding:4px 10px max(6px,env(safe-area-inset-bottom))}
+  #hint{padding:0 10px;line-height:16px;overflow-wrap:anywhere}
+  #hint:empty{border:0}
+  #quick{flex-wrap:nowrap;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    scrollbar-width:none;margin:0 0 4px;padding-inline:1px}
+  #quick::-webkit-scrollbar{display:none}
+  #quick .q{flex:none;min-width:44px;height:44px;max-width:min(72vw,240px);padding-inline:12px}
+  #quick .q:focus-visible{outline-offset:-3px}
+  #compose .card{display:grid;grid-template-columns:44px auto minmax(0,1fr) auto;gap:4px 6px;align-items:center;padding:5px 6px}
+  #compose .bar{display:contents}
+  #compose textarea{grid-area:1/1/2/4;min-width:0;min-height:44px;max-height:min(28dvh,132px);
+    padding:10px 6px;font-size:16px;line-height:24px}
+  #compose #ghost{grid-area:1/1/2/4;inset:10px 6px auto;line-height:24px}
+  #compose .bar button{height:44px;min-width:44px}
+  #compose .bar #send{grid-area:1/4;align-self:end;padding-inline:15px}
+  #send span,#compose .bar-space{display:none}
+  #compose .bar #clipBtn{grid-area:2/1;width:44px}
+  #settingsToggle{grid-area:2/2;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--muted)}
+  #settingsToggle[aria-expanded="true"]{color:var(--acc-text);background:var(--acc-soft);border-color:var(--acc-border)}
+  #ctx{grid-area:2/3/3/5;justify-self:end}
+  #composerSettings{display:none;position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:4;
+    grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding:12px;max-height:55dvh;overflow-y:auto;
+    background:var(--popup);border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+  #settingsToggle[aria-expanded="true"]+#composerSettings{display:grid}
+  #composerSettings label{display:block;font-size:13px;color:var(--muted)}
+  #compose .bar #composerSettings select.pill{width:100%;max-width:none;height:44px;font-size:16px;color:var(--fg)}
+  #composerHelp:not(:empty){display:block;grid-column:1/-1;color:var(--muted);font-size:12px;overflow-wrap:anywhere;
+    border-top:1px solid var(--line-strong);padding-top:8px}
+  #composerHelp code{color:var(--fg);font-family:var(--mono)}
+  #compose textarea:focus-visible{outline:2px solid var(--acc-text);outline-offset:-2px;border-radius:var(--r-sm)}
+}
+
+/* Both stage sizes share one status line and one interrupt action. */
+#stage.on{height:auto;pointer-events:auto;border-radius:var(--r-lg)}
+#stageArt{position:relative;height:132px;overflow:hidden;pointer-events:none}
+#stage.compact #stageArt,body.busy #stopBtn,body.busy #log>.act:last-child>summary .tools{display:none}
+#working{display:flex;align-items:center;gap:10px;min-height:38px;padding:3px 6px;
+  background:color-mix(in srgb,var(--panel) 84%,transparent);font-size:13px}
+#stage:not(.compact) #working{border-top:1px solid var(--line-strong)}
+#working button{flex:none;height:32px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
+#working #stageToggle{width:32px;padding:0;color:var(--acc-text);background:transparent;border-color:transparent}
+#working #stageToggle:hover{background:var(--sel);border-color:var(--acc-border)}
+#stage.compact #stageToggle svg{transform:rotate(180deg)}
+#stageLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--acc-text)}
+#stageElapsed{font:500 12px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+#stageCount:not([hidden]){display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:12px}
+#stageCount b{font-weight:600}
+#working #interrupt{margin-left:auto;padding:0;border:0;background:none;font-size:12px;font-weight:600;
+  color:color-mix(in srgb,var(--err) 72%,var(--fg))}
+#interrupt span{padding:5px 10px;border-radius:var(--r-sm);border:1px solid color-mix(in srgb,var(--err) 56%,transparent);
+  background:color-mix(in srgb,var(--err) 6%,var(--panel))}
+#interrupt:hover span{border-color:var(--err);background:color-mix(in srgb,var(--err) 14%,var(--panel))}
+@container (max-width:480px){
+  #working{gap:7px;padding-inline:4px}
+  #stageCount span{display:none}
+  #stageArt{height:108px}
+  #stageArt .stage-node text,#stageSubs .sub b{display:none}
+}
+@media (max-width:600px){
+  #stage.on{margin-bottom:4px;border-radius:var(--r)}
+  #working{padding-block:0;gap:7px}
+  #working button,#working #stageToggle{height:44px;min-width:44px}
+  #working button:focus-visible{outline-offset:-3px}
+}
+@media (prefers-reduced-motion:reduce){
+  #side .sess,#side .sess button,#heroWaitList button,#compose :is(button,select){transition:none}
+}
+
+/* Prose is narrower than the space reserved for code, tables and the composer. */
+#main{container:main / inline-size;--column:960px;--reading:688px}
+/* Saved panel widths can come from a much wider screen. Keep the chat usable. */
+@media (min-width:801px){
+  #app{--chat-min:440px;grid-template-columns:min(var(--sbw),100% - var(--chat-min)) minmax(0,1fr)}
+  body.files #app,body.nosb.files #app{grid-template-columns:minmax(0,1fr) min(var(--rpw),100% - var(--chat-min))}
+}
+@media (min-width:1101px){
+  body.files:not(.nosb) #app{--side-size:min(var(--sbw),100% - var(--chat-min) - 240px);
+    grid-template-columns:var(--side-size) minmax(0,1fr) min(var(--rpw),100% - var(--chat-min) - var(--side-size))}
+}
+/* Match the divider's 380px chat and 280px preview limits, even after a resize. */
+body.split #main.viewing{grid-template-columns:minmax(0,1fr) clamp(280px,var(--vw,46%),100% - 380px)}
+@container main (max-width:659px){
+  body.split #main.viewing>:is(#log,#term,#hint,#attach,#compose){grid-column:1/-1}
+  body.split #main.viewing>#viewer{position:absolute;inset:0;grid-area:auto;border-left:0}
+  body.split #main.viewing>#viewer #vsplit{display:none}
+}
+@container main (max-width:700px){
+  #top{flex-wrap:wrap;gap:4px 6px;padding:6px 8px}
+  #top b{flex:1;min-width:0}
+  #top .meta{order:3;flex-basis:100%;flex-wrap:nowrap}
+  #top .meta:empty,#themeBtn .tn{display:none}
+  #top .tools button{padding-inline:6px}
+}
+@media (min-width:601px){
+  @container (max-width:620px){
+    #compose .bar{display:grid;grid-template-columns:34px minmax(0,1.35fr) repeat(2,minmax(0,1fr))}
+    #compose .bar select.pill{width:100%;max-width:none}
+    #compose .bar-space{display:none}
+    #ctx{grid-area:2/1/3/3}
+    #send{grid-area:2/3/3/5;justify-self:end}
+  }
+}
+#log>.msg:is(.assistant,.user){font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+#log>.msg.assistant,#log>.act:not([open]),#ask,#live{max-width:var(--reading)}
+#log>.msg.assistant:has(pre,.tblwrap),#log>.act[open],#compose .cwrap{max-width:var(--column)}
+#log .prose{max-width:41em}
+#log .prose .h{margin:12px 0 4px;line-height:1.35}
+#log .prose>.h.start{margin-top:0}
+#log .msg.assistant pre,#log .msg.assistant .tblwrap{margin-block:10px;max-width:100%}
+#log .msg.assistant pre:last-child,#log .msg.assistant .tblwrap:last-child{margin-bottom:0}
+#log .msg.assistant code{font-size:13px}
+#log .msg.assistant pre code{font-size:inherit}
+#log .msg.user{max-width:min(88%,640px);margin-right:max(0px,calc((100% - var(--column))/2))}
+#log .msg .hdr .who{min-width:0}
+#log .msg .hdr .ts{flex:none;max-width:60%;text-align:right;white-space:normal}
+#log .msg pre{overflow:auto;white-space:pre;overflow-wrap:normal}
+#log .msg.tool_use .tn{margin-right:.6em}
+#log .msg.tool_result .rc{margin-left:.6em}
+@media (max-width:800px){
+  #log .msg.user{max-width:92%}
+}
+/* Use the widest possible message, not just its prose, when budgeting both margins.
+   No width transition: resizing the sidebar must move the figures immediately. */
+:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){
+  width:clamp(0px,calc((100cqw - var(--column))/2 - 24px),330px);max-height:80dvh;overflow:hidden;transition:none}
+body.files #main :is(#sideBot,#sideOrb){display:none!important}
+@container main (max-width:1179px){
+  :root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}
+}
+
+/* Welcome queue. Long lists scroll within the space of three rows. */
+#empty:has(#heroWaiting:not([hidden])){margin-top:clamp(10px,4vh,48px)}
+#heroWaiting{margin-bottom:14px;border:1px solid color-mix(in srgb,var(--attention) 46%,var(--line));
+  background:color-mix(in srgb,var(--panel) 94%,transparent);border-radius:var(--r-lg);overflow:hidden;text-shadow:none}
+#heroWaiting h2{display:flex;align-items:center;gap:8px;margin:0;padding:8px 16px;color:var(--attention);
+  font:600 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+#heroWaiting h2::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#heroWaiting small{margin-left:auto;padding-right:26px;color:var(--muted);font:12px/16px var(--sans);letter-spacing:0;text-transform:none}
+#heroWaitList{max-height:132px;overflow-y:auto}
+#heroWaitList button{width:100%;height:44px;display:grid;align-items:center;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto 14px;
+  gap:12px;padding:0 16px;text-align:left;background:none;border:0;border-top:1px solid var(--line-strong);border-radius:0}
+#heroWaitList button:is(:hover,:focus-visible){background:var(--hover);outline-offset:-3px}
+#heroWaitList button::after{content:'→';color:var(--acc-text)}
+#heroWaitList :is(b,span){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#heroWaitList b{font-size:14px;font-weight:600}
+#heroWaitList span{font-size:12px;color:var(--muted)}
+#heroWaitList time{min-width:7ch;text-align:right;font:500 12px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--attention)}
+@media (max-height:820px){
+  #empty:has(#heroWaiting:not([hidden])){margin-top:8px}
+  #empty:has(#heroWaiting:not([hidden])) h1{margin-block:10px 16px}
+  #empty:has(#heroWaiting:not([hidden])) .tiles{margin-bottom:14px}
+  #heroWaiting{margin-bottom:10px}
+}
+@container main (max-width:480px){
+  #empty .eyebrow{letter-spacing:.1em}
+  #main #empty .stk.bot{width:clamp(56px,17cqw,72px);top:24px}
+}
+@media (max-width:600px){
+  #heroWaiting h2{padding-inline:12px}
+  #heroWaitList{max-height:168px}
+  #heroWaitList button{height:56px;padding:6px 12px;grid-template-columns:minmax(0,1fr) auto 14px;row-gap:0;line-height:1.35}
+  #heroWaitList span{grid-area:2/1}
+  #heroWaitList time{grid-area:1/2/3}
+  #heroWaitList button::after{grid-area:1/3/3}
+}
 </style>
 </head>
 <body>
@@ -1299,6 +1507,10 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
     <div id="log"><div id="empty"><svg class="stk bot" viewBox="0 0 120 120" aria-hidden="true"><defs><g id="stkBot"><path d="M57 36V18h6v18z"/><circle cx="60" cy="13" r="7"/><rect x="20" y="34" width="80" height="62" rx="16"/><rect x="9" y="54" width="13" height="22" rx="4"/><rect x="98" y="54" width="13" height="22" rx="4"/></g></defs>
 <use href="#stkBot" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><use href="#stkBot" style="fill:var(--acc)"/><circle cx="60" cy="13" r="4" style="fill:var(--ok)"/>
 <rect x="30" y="47" width="60" height="27" rx="11" fill="#10121f"/><circle cx="46" cy="60.5" r="6" style="fill:var(--ok)"/><circle cx="74" cy="60.5" r="6" style="fill:var(--ok)"/><path d="M46 84h6M57 84h6M68 84h6" stroke="#10121f" stroke-width="3" stroke-linecap="round"/></svg><div class="eyebrow"><i></i><span id="heroDate"></span></div><h1 id="heroClock">--:--</h1>
+      <section id="heroWaiting" aria-label="Sessions waiting for input" hidden>
+        <h2>Needs input <small>Time observed</small></h2>
+        <div id="heroWaitList"></div>
+      </section>
       <div class="tiles"><div class="tile"><b id="heroRun">0</b><span>sessions online</span></div><div class="tile w"><b id="heroBusy">0</b><span>working</span></div><div class="tile n" id="heroWaitT"><b id="heroWait">0</b><span>awaiting input</span></div></div>
       <div class="acts"><button class="primary" id="heroNew">+ New session</button><button id="heroAsk">Ask Super Assistant</button><span class="stk tape" id="heroTape">ALL SYSTEMS NOMINAL</span></div>
       <div id="heroCrew"></div>
@@ -1334,7 +1546,8 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
     <div id="compose">
       <div id="cmdpop"></div>
       <div class="cwrap">
-        <div id="stage" aria-hidden="true"><div class="fx floor"></div><div class="fx beam"></div><div id="stageSubs"></div><div class="fx sparks"><i style="left:45%;--x:15px;--t:3.6s;--dl:-1.5s;--z:4px"></i><i style="left:70%;--x:14px;--t:2.4s;--dl:-0.1s;--z:4px"></i><i style="left:46%;--x:10px;--t:2.8s;--dl:-4.0s;--z:4px"></i><i style="left:64%;--x:47px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:44%;--x:21px;--t:2.6s;--dl:-3.7s;--z:4px"></i><i style="left:30%;--x:25px;--t:4.2s;--dl:-0.6s;--z:2px"></i><i style="left:49%;--x:39px;--t:2.3s;--dl:-3.5s;--z:4px"></i><i style="left:68%;--x:32px;--t:4.6s;--dl:-1.6s;--z:4px"></i><i style="left:55%;--x:33px;--t:4.3s;--dl:-1.8s;--z:2px"></i><i style="left:53%;--x:-48px;--t:2.3s;--dl:-2.0s;--z:3px"></i><i style="left:57%;--x:39px;--t:3.8s;--dl:-1.2s;--z:4px"></i><i style="left:66%;--x:-16px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:51%;--x:27px;--t:4.6s;--dl:-0.1s;--z:3px"></i><i style="left:68%;--x:25px;--t:4.0s;--dl:-2.8s;--z:3px"></i><i style="left:64%;--x:55px;--t:3.7s;--dl:-0.4s;--z:2px"></i><i style="left:70%;--x:46px;--t:4.8s;--dl:-1.1s;--z:2px"></i><i style="left:34%;--x:1px;--t:4.4s;--dl:-4.0s;--z:2px"></i><i style="left:52%;--x:42px;--t:2.4s;--dl:-3.6s;--z:2px"></i></div>
+        <div id="stage" role="group" aria-label="Agent activity">
+          <div id="stageArt" aria-hidden="true"><div class="fx floor"></div><div class="fx beam"></div><div id="stageSubs"></div><div class="fx sparks"><i style="left:45%;--x:15px;--t:3.6s;--dl:-1.5s;--z:4px"></i><i style="left:70%;--x:14px;--t:2.4s;--dl:-0.1s;--z:4px"></i><i style="left:46%;--x:10px;--t:2.8s;--dl:-4.0s;--z:4px"></i><i style="left:64%;--x:47px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:44%;--x:21px;--t:2.6s;--dl:-3.7s;--z:4px"></i><i style="left:30%;--x:25px;--t:4.2s;--dl:-0.6s;--z:2px"></i><i style="left:49%;--x:39px;--t:2.3s;--dl:-3.5s;--z:4px"></i><i style="left:68%;--x:32px;--t:4.6s;--dl:-1.6s;--z:4px"></i><i style="left:55%;--x:33px;--t:4.3s;--dl:-1.8s;--z:2px"></i><i style="left:53%;--x:-48px;--t:2.3s;--dl:-2.0s;--z:3px"></i><i style="left:57%;--x:39px;--t:3.8s;--dl:-1.2s;--z:4px"></i><i style="left:66%;--x:-16px;--t:3.6s;--dl:-1.6s;--z:2px"></i><i style="left:51%;--x:27px;--t:4.6s;--dl:-0.1s;--z:3px"></i><i style="left:68%;--x:25px;--t:4.0s;--dl:-2.8s;--z:3px"></i><i style="left:64%;--x:55px;--t:3.7s;--dl:-0.4s;--z:2px"></i><i style="left:70%;--x:46px;--t:4.8s;--dl:-1.1s;--z:2px"></i><i style="left:34%;--x:1px;--t:4.4s;--dl:-4.0s;--z:2px"></i><i style="left:52%;--x:42px;--t:2.4s;--dl:-3.6s;--z:2px"></i></div>
           <svg xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="stageGlow">
@@ -1550,21 +1763,41 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
               </g>
             </svg>
           </svg>
-          <span id="stageLabel"></span>
+          </div>
+          <div id="working">
+            <button id="stageToggle" aria-label="Collapse agent stage" aria-controls="stageArt" aria-expanded="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            </button>
+            <span id="stageLabel" role="status"></span>
+            <span id="stageElapsed" role="timer" aria-label="Turn elapsed time">00:00</span>
+            <span id="stageCount" role="img" hidden>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="6" r="3"/><path d="M1.5 17v-1.5a5.5 4 0 0 1 11 0V17M13 3a3 3 0 0 1 0 6m1 3q4.5.5 4.5 5"/></svg>
+              <b></b><span></span>
+            </span>
+            <button id="interrupt" aria-label="Stop current turn" title="Interrupt the running turn (Esc or Ctrl+C, like the terminal)"><span>■ Stop</span></button>
+          </div>
         </div>
         <div id="quick"></div>
         <div class="card">
-          <textarea id="text" placeholder="Message… (Enter to send, Shift+Enter for a new line, / commands, @ files)"></textarea>
+          <textarea id="text" rows="1" aria-label="Message" placeholder="Message…"></textarea>
           <div id="ghost" title="Suggested next message from the terminal · Tab or → to accept"></div>
           <div class="bar">
-            <button id="clipBtn" class="icon" title="Attach image / file (or paste, or drag & drop)">📎</button><input type="file" id="fileIn" multiple accept="image/*,.txt,.md,.csv,.json,.pdf" style="display:none">
-            <select id="model" class="pill" title="model for the next message: tmux sessions get /model <name> first, headless runs get --model"></select>
-            <select id="mode" class="pill" title="permission mode for claude -p (ignored for tmux sessions)"></select>
-            <select id="effort" class="pill" title="Reasoning effort: sends /effort <level> to the session. Claude Code also saves it as your default for new sessions on that model."><option value="">effort: keep</option><option>low</option><option>medium</option><option>high</option><option>xhigh</option><option>max</option></select>
+            <button id="clipBtn" class="icon" aria-label="Attach file" title="Attach image / file (or paste, or drag & drop)">📎</button><input type="file" id="fileIn" multiple accept="image/*,.txt,.md,.csv,.json,.pdf" style="display:none">
+            <button id="settingsToggle" aria-label="Message settings" aria-controls="composerSettings" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6h3m5 0h8M2 14h8m5 0h3"/><circle cx="7.5" cy="6" r="2.5"/><circle cx="12.5" cy="14" r="2.5"/></svg>Settings
+            </button>
+            <div id="composerSettings" role="group" aria-label="Message settings">
+              <label for="model">Model</label>
+              <select id="model" class="pill" aria-label="Model" title="model for the next message: tmux sessions get /model <name> first, headless runs get --model"></select>
+              <label for="mode">Permissions</label>
+              <select id="mode" class="pill" aria-label="Permission mode" title="permission mode for claude -p (ignored for tmux sessions)"></select>
+              <label for="effort">Effort</label>
+              <select id="effort" class="pill" aria-label="Reasoning effort" title="Reasoning effort: sends /effort <level> to the session. Claude Code also saves it as your default for new sessions on that model."><option value="">effort: keep</option><option>low</option><option>medium</option><option>high</option><option>xhigh</option><option>max</option></select>
+              <div id="composerHelp"></div>
+            </div>
             <span id="ctx" title=""><i></i><b></b></span>
-            <span style="flex:1"></span>
-            <button id="interrupt" title="Interrupt the running turn (Esc or Ctrl+C, like the terminal)">■ Stop</button>
-            <button class="primary" id="send">Send ↵</button>
+            <span class="bar-space" style="flex:1"></span>
+            <button class="primary" id="send" aria-label="Send message">Send<span aria-hidden="true"> ↵</span></button>
           </div>
         </div>
       </div>
@@ -1603,6 +1836,7 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
+const phone=matchMedia('(max-width:600px)');
 let TOKEN=localStorage.getItem('sc_token')||new URLSearchParams(location.search).get('token')||'';
 if(TOKEN)localStorage.setItem('sc_token',TOKEN);
 const H=()=>TOKEN?{'Authorization':'Bearer '+TOKEN}:{};
@@ -1624,29 +1858,49 @@ const subName=s=>{const d=dispName(s);return [s.name&&s.name!==d?s.name:null,s.s
 const fmtT=ts=>ts?new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
 const esc=s=>(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
+const needsInput=s=>s.kind!=='disk'&&(s.status==='waiting'||s.status==='blocked'||
+  (s.sessionId===state.cur&&s.control==='tmux'&&TERM.lastWait));
+const workingSession=s=>!needsInput(s)&&(s.status==='busy'||s.control==='job');
 function sessRow(s,hid,pins,inPinned){
-  const h=hid.has(s.sessionId),pinned=pins.has(s.sessionId);
-  const d=document.createElement('div');d.className='sess'+(state.cur===s.sessionId?' active':'')+(h?' hiddenrow':'')+(pinned?' pinned':'');
-  const nm=dispName(s);const st=s.status||'';
+  const sid=s.sessionId,nm=dispName(s),h=hid.has(sid),pinned=pins.has(sid);
+  const waiting=needsInput(s),busy=workingSession(s);
+  const st=waiting?'waiting':busy?'busy':s.status==='idle'?'idle':'';
   const when=s.kind==='disk'?ago(s.mtime*1000):ago(s.startedAt);
-  const tags=(s.kind==='background'?'<span class="tag bg">bg</span>':'')+
-    (s.control==='tmux'?'<span class="tag tmux">tmux</span>':s.control==='locked'?'<span class="tag locked">terminal</span>':s.control==='job'?'<span class="tag job">running</span>':'')+
-    (s.dupes&&s.dupes.length?`<span class="tag dup" title="also running as pid ${s.dupes.map(d=>d.pid+' ('+(d.name||'?')+')').join(', ')} — two processes on one transcript, /exit one of them">⚠ x${s.dupes.length+1}</span>`:'');
-  const where=inPinned?`<span class="sub" title="${esc(s.group||'')}">${esc(s.group_name||'')}</span>`:(s.subdir?`<span class="sub">./${esc(s.subdir)}</span>`:'');
-  const meta=[where,esc(when),s.cost_usd?'$'+s.cost_usd.toFixed(2):'',st&&s.kind!=='disk'?esc(st):''].filter(Boolean).join('<span class="sep">·</span>');
-  d.innerHTML=`<span class="dot ${st}"></span><div><div class="t" title="${esc(nm)}${s.name&&s.name!==nm?' · '+esc(s.name):''} · ${esc(s.sessionId)}">${esc(nm)}</div><div class="m">${meta}${tags?' '+tags:''}</div></div>`+
-    `<span class="rowact"><span class="pb ${pinned?'on':''}" title="${pinned?'unpin':'pin to top'}">★</span><span class="xb" title="${h?'unhide':'hide'}">${h?'unhide':'×'}</span></span>`;
-  d.onclick=e=>{if(e.target.classList.contains('xb')){setPrefs(h?{unhide:[s.sessionId]}:{hide:[s.sessionId]});return;}
-    if(e.target.classList.contains('pb')){setPrefs(pinned?{unpin:[s.sessionId]}:{pin:[s.sessionId]});return;}select(s.sessionId);};
+  const where=inPinned?s.group_name:(s.subdir?'./'+s.subdir:'');
+  const kind=s.control==='locked'?'terminal':s.kind==='background'?'bg':s.control==='job'?'job':'';
+  const detail=[when,s.cost_usd?'$'+s.cost_usd.toFixed(2):'',kind,!waiting&&!busy&&s.kind!=='disk'?s.status:''].filter(Boolean).join(' · ');
+  const status=waiting?'Needs input':busy?'Busy':'';
+  const pin=pinned?'Unpin':'Pin',hide=h?'Unhide':'Hide';
+  const d=document.createElement('div');
+  d.dataset.sid=sid;
+  d.className='sess'+(state.cur===sid?' active':'')+(h?' hiddenrow':'')+(pinned?' pinned':'')+(waiting?' waiting':'');
+  d.innerHTML=`<span class="dot ${st}" aria-hidden="true">${waiting?'!':''}</span>`+
+    `<button class="rowbody"><span class="t">${esc(nm)}</span><span class="m">`+
+    (status?`<span class="state">${status}</span>`:'')+
+    (s.dupes?.length?`<span class="tag dup">⚠ ×${s.dupes.length+1}</span>`:'')+
+    (where?`<span class="sub">${esc(where)}</span>`:'')+
+    (detail?`<span class="detail">${esc(detail).replace(' ago','<span class="ago"> ago</span>')}</span>`:'')+
+    `</span></button><span class="rowact"><button class="pb${pinned?' on':''}" title="${pin}">${pinned?'★':'☆'}</button>`+
+    `<button class="xb" title="${hide}">${h?'↺':'×'}</button></span>`;
+  const entry=d.querySelector('.rowbody');
+  entry.title=[nm,s.name!==nm?s.name:'',s.cwd||s.group||where,status,detail,sid].filter(Boolean).join(' · ');
+  entry.setAttribute('aria-label',['Open '+nm,status,where,detail].filter(Boolean).join(', '));
+  if(state.cur===sid)entry.setAttribute('aria-current','true');
+  if(s.dupes?.length)d.querySelector('.dup').title='Also running as pid '+s.dupes.map(x=>x.pid+' ('+(x.name||'?')+')').join(', ')+' — two processes on one transcript, /exit one of them';
+  d.querySelector('.pb').setAttribute('aria-label',pin+' '+nm);
+  d.querySelector('.xb').setAttribute('aria-label',hide+' '+nm);
+  d.onclick=e=>{if(e.target.classList.contains('xb')){setPrefs(h?{unhide:[sid]}:{hide:[sid]});return;}
+    if(e.target.classList.contains('pb')){setPrefs(pinned?{unpin:[sid]}:{pin:[sid]});return;}select(sid);};
   return d;
 }
 const RECENT_PER_GROUP=5;
-function rank(s){return s.status==='busy'?0:s.control==='job'?0:s.kind==='interactive'?1:s.kind==='background'?2:3;}
+function rank(s){return needsInput(s)?-1:workingSession(s)?0:s.kind==='interactive'?1:s.kind==='background'?2:3;}
 function renderList(){
-  const L=$('#list');L.innerHTML='';
+  const L=$('#list'),focus=document.activeElement,row=focus.closest('.sess');
+  L.innerHTML='';
   if(UI.ft){renderSearch(L);return;}
   const P=state.sessions.prefs||{hidden:[],hidden_groups:[]};
-  const hid=new Set(P.hidden),hidG=new Set(P.hidden_groups),pinned=new Set(P.pinned_groups||[]);
+  const hid=new Set(P.hidden),hidG=new Set(P.hidden_groups),pinned=new Set(P.pinned_groups||[]),pins=new Set(P.pinned||[]);
   $('#showAllLbl').textContent=pinned.size?'Show all':'Hidden';
   $('#foldersBtn').textContent=pinned.size?`Folders · ${pinned.size}`:'Folders';$('#foldersBtn').classList.toggle('on',pinned.size>0);
   const f=UI.filter.toLowerCase();
@@ -1662,7 +1916,7 @@ function renderList(){
     gd.innerHTML=`<div class="gh" style="cursor:default"><span class="car" style="visibility:hidden">▾</span><b>🦸 Super Assistant</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
     const body=document.createElement('div');body.className='body';
     const show=libs.filter(s=>!f||[s.name,s.title,s.first_prompt].join(' ').toLowerCase().includes(f)).slice(0,2);
-    for(const s of show){body.appendChild(sessRow(s,hid,new Set(),true));libShown++;}
+    for(const s of show){body.appendChild(sessRow(s,hid,pins,true));libShown++;}
     if(!libs.length){const m=document.createElement('div');m.className='more';m.textContent='▶ start Super Assistant';m.title='a Q&A session about every other session';m.onclick=openLibrarian;body.appendChild(m);libShown++;}
     gd.appendChild(body);L.appendChild(gd);
   }
@@ -1671,15 +1925,14 @@ function renderList(){
   for(const s of all){
     if(odir&&(s.cwd||'').replace(/\/$/,'')===odir)continue;
     const key=s.group||s.cwd||'?';
-    if(!groups.has(key))groups.set(key,{key,name:s.group_name||key,items:[],running:0,busy:0,last:0});
+    if(!groups.has(key))groups.set(key,{key,name:s.group_name||key,items:[],running:0,waiting:0,busy:0,last:0});
     const g=groups.get(key);g.items.push(s);
-    if(s.kind!=='disk'){g.running++;if(s.status==='busy'||s.control==='job')g.busy++;}
+    if(s.kind!=='disk'){g.running++;if(needsInput(s))g.waiting++;else if(workingSession(s))g.busy++;}
     g.last=Math.max(g.last,(s.startedAt||0)/1000,s.mtime||0);
   }
-  const order=[...groups.values()].sort((a,b)=>(b.busy-a.busy)||(b.running-a.running)||(b.last-a.last));
+  const order=[...groups.values()].sort((a,b)=>(b.waiting-a.waiting)||(b.busy-a.busy)||(b.running-a.running)||(b.last-a.last));
   let shown=libShown;
   // pinned sessions: always on top, regardless of running-only / folder whitelist
-  const pins=new Set(P.pinned||[]);
   const pinnedItems=all.filter(s=>pins.has(s.sessionId)&&(!hid.has(s.sessionId)||UI.showHidden)&&(!f||[s.name,s.title,s.first_prompt,s.cwd,s.sessionId].join(' ').toLowerCase().includes(f)));
   if(pinnedItems.length){
     pinnedItems.sort((a,b)=>rank(a)-rank(b)||((b.startedAt||0)/1000+(b.mtime||0))-((a.startedAt||0)/1000+(a.mtime||0)));
@@ -1709,7 +1962,7 @@ function renderList(){
     const gd=document.createElement('div');gd.className='grp'+(collapsed?' collapsed':'')+(gHidden?' hiddengrp':'');
     const gh=document.createElement('div');gh.className='gh';
     gh.innerHTML=`<span class="car">▾</span><b title="${esc(g.key)}">${esc(g.name)}</b>`+
-      `<span class="cnt">${g.busy?`<span class="busy">●${g.busy}</span>`:''}<span title="${run.length} running · ${disk.length} on disk">${run.length}${disk.length?'+'+disk.length:''}</span></span>`+
+      `<span class="cnt">${g.waiting?`<span class="wait" title="${g.waiting} awaiting input">! ${g.waiting}</span>`:''}${g.busy?`<span class="busy">●${g.busy}</span>`:''}<span title="${run.length} running · ${disk.length} on disk">${run.length}${disk.length?'+'+disk.length:''}</span></span>`+
       `<span class="act"><span class="pin ${pinned.has(g.key)?'on':''}" title="${pinned.has(g.key)?'remove from shown folders':'show only chosen folders (add this one)'}">★</span>`+
       `<span class="xb" style="position:static;display:inline-flex;width:22px;height:22px;background:none;border:0" title="${gHidden?'unhide this repo':'hide this repo'}">${gHidden?'↺':'⊘'}</span></span>`;
     gh.onclick=e=>{if(e.target.classList.contains('xb')){setPrefs(gHidden?{unhide_group:[g.key]}:{hide_group:[g.key]});return;}
@@ -1724,12 +1977,17 @@ function renderList(){
   }
   if(!shown){const e=document.createElement('div');e.className='group';e.textContent='nothing to show';L.appendChild(e);}
   if(state.sessions.error){const e=document.createElement('div');e.className='group';e.style.color='var(--err)';e.textContent='claude agents: '+state.sessions.error;L.appendChild(e);}
+  // The periodic refresh rebuilds the list. Keep keyboard focus in the same group.
+  if(row){
+    const match=[...L.querySelectorAll('.sess')].find(el=>el.dataset.sid===row.dataset.sid&&el.closest('.grp').className===row.closest('.grp').className);
+    match?.querySelector('.'+focus.classList[0])?.focus({preventScroll:true});
+  }
 }
 function ago(ms){if(!ms)return'';const s=(Date.now()-ms)/1000;if(s<90)return'just now';if(s<5400)return Math.round(s/60)+'m ago';if(s<172800)return Math.round(s/3600)+'h ago';return Math.round(s/86400)+'d ago';}
 async function setPrefs(body){try{state.sessions.prefs=await api('/api/prefs',{method:'POST',body:JSON.stringify(body)});renderList();}catch(e){toast(e.message,true);}}
 function findSess(sid){return [...state.sessions.running,...state.sessions.recent].find(s=>s.sessionId===sid);}
 async function refresh(){
-  try{state.sessions=await api('/api/sessions');state.modes=state.sessions.modes||[];fillModes();applyLabels();renderList();renderHero();renderQuick();updateTop();renderWorking();}
+  try{state.sessions=await api('/api/sessions');state.modes=state.sessions.modes||[];trackTurns();fillModes();applyLabels();renderList();renderHero();renderQuick();updateTop();renderWorking();}
   catch(e){$('#hint').textContent='list error: '+e.message;$('#hint').className='err';}
 }
 function fillModels(){
@@ -1780,7 +2038,10 @@ function updateTop(){
   $('#meta').innerHTML=pills.map(([c,t])=>`<span class="pill ${c}" title="${c.includes('git')&&gi?esc((gi.upstream?'upstream '+gi.upstream+' · ':'')+(gi.dirty+' changed files')+(gi.last?' · last: '+gi.last:'')):esc(s.cwd||'')}">${esc(t)}</span>`).join('');
   if(!gi)refreshGit();
   $('#title').title=[s.name,s.sessionId,s.cwd].filter(Boolean).join(' · ');
-  const h=$('#hint');h.className='';
+  updateConnection(s);
+}
+function updateConnection(s){
+  const h=$('#hint'),help=$('#composerHelp');h.className='';help.replaceChildren();
   const c=s.control;
   if(s.dupes&&s.dupes.length){h.className='err';h.textContent=`Conflict: this session id is running in ${s.dupes.length+1} processes at once (also pid ${s.dupes.map(d=>d.pid+' '+(d.name||'')).join(', ')}). Both write the same transcript. /exit the older one.`;$('#send').disabled=true;$('#stopBtn').style.display='none';return;}
   h.innerHTML='';
@@ -1788,12 +2049,19 @@ function updateTop(){
     const tn=(s.group_name||'ws').replace(/[^A-Za-z0-9_-]/g,'-').slice(0,20);
     const cmd=`tmux new -s ${tn} 'claude --resume ${s.sessionId}'`;
     h.innerHTML=`Read-only: open in a terminal outside tmux. To control it here: type <code>/exit</code> there, then run <code id="mvcmd">${esc(cmd)}</code> <button id="cpcmd" style="padding:1px 8px;font-size:11px">copy</button>. Or just /exit it and Send will resume it headlessly.`;
-    $('#cpcmd').onclick=()=>{navigator.clipboard.writeText(cmd).then(()=>{$('#cpcmd').textContent='copied';setTimeout(()=>$('#cpcmd').textContent='copy',1500);});};
+    const copy=$('#cpcmd');copy.setAttribute('aria-label','Copy tmux command');
+    copy.onclick=()=>{navigator.clipboard.writeText(cmd).then(()=>{copy.textContent='copied';setTimeout(()=>copy.textContent='copy',1500);});};
   } else
   h.textContent=c==='tmux'?'Send types into the tmux pane that runs this session.':
     c==='background'?`Read-only: background session is running. Use "claude attach ${s.short}" in a terminal.`:
     c==='job'?'A claude -p run for this session is in progress…':
     'Send reopens this session in tmux (a real interactive session: artifacts, permission prompts and /commands all work) and types your message in. The first time takes about 5–10 seconds for Claude to start.';
+  if(phone.matches){
+    // Keep the full connection instructions and copy action available in the sheet.
+    help.append(...h.childNodes);
+    h.textContent=c==='locked'||c==='background'?'Read-only · See Settings for terminal instructions':
+      c==='resume'?'Send reopens this session in tmux (5–10 seconds)':'';
+  }
   $('#send').disabled=!(c==='tmux'||c==='resume');
   $('#stopBtn').style.display=(c==='job'||c==='background')?'':'none';
 }
@@ -1802,7 +2070,7 @@ function updateTop(){
 const VIEWS=new Map();
 function stashView(){
   if(!state.cur)return;const log=$('#log');
-  const a=log.querySelector('#ask');if(a)a.remove();const w=log.querySelector('#working');if(w)w.remove();ASK.key=null;
+  const a=log.querySelector('#ask');if(a)a.remove();ASK.key=null;
   if(!log.childNodes.length)return;
   const frag=document.createDocumentFragment();while(log.firstChild)frag.appendChild(log.firstChild);
   VIEWS.set(state.cur,{frag,offset:state.offset,hist:state.hist,R:{...R,pendingBg:new Map(R.pendingBg),subs:new Map(R.subs)},artifactMap:state.artifactMap,ts:Date.now()});
@@ -1811,6 +2079,8 @@ function stashView(){
 function select(sid,opts={}){
   if(sid===state.cur&&!opts.reload)return;
   stashView();
+  TERM.lastWait=false;R.paneBusyTs=0;R.lastTs=0;
+  $('#term').classList.remove('waiting');$('#termBtn').classList.remove('waiting');
   try{if(location.hash!=='#'+sid)history.replaceState(null,'','#'+sid);localStorage.setItem('sc_last',sid);}catch(e){}
   const v=opts.reload?null:VIEWS.get(sid);if(v)VIEWS.delete(sid);
   state.cur=sid;state.offset=-1;CP.root=null;state.hist=[];state.histIdx=null;state.draft='';R.act=null;R.lastAssistant=null;R.lastKind=null;R.lastTool=null;R.paneBusy=false;R.bgAgents=0;R.pendingBg=new Map();R.subs=new Map();R.sentAt=0;setTimeout(pollCtx,400);SUG.text='';renderGhost();syncModelSel();$('#log').innerHTML='';renderList();updateTop();
@@ -1855,11 +2125,11 @@ function applyLabels(){const L=(state.sessions.prefs&&state.sessions.prefs.label
 $('#log').addEventListener('click',e=>{const l=e.target.closest('.lbl.a,.lbl.u');if(!l)return;const who=l.classList.contains('a')?'agent':'user';
   const v=prompt(who==='agent'?'Display name for the agent:':'Display name for you:',LBL[who]);if(v&&v.trim()){setPrefs({labels:{[who]:v.trim()}}).then(applyLabels);}});
 // light markdown for answers: fenced code, inline code, bold, headings, bullets (text is escaped first)
-function md(t){
+function md(t,chat=false){
   const parts=t.split(/```/);let out='';
   for(let i=0;i<parts.length;i++){
     if(i%2===1){const nl=parts[i].indexOf('\n');const body=nl>=0?parts[i].slice(nl+1):parts[i];out+='<pre><code>'+esc(body.replace(/\n$/,''))+'</code></pre>';continue;}
-    out+=mdBlock(esc(parts[i]));
+    out+=mdBlock(esc(parts[i]),chat);
   }
   return out.replace(/^\n+/,'');
 }
@@ -1898,10 +2168,19 @@ function mdInline(x){
 }
 const isRow=l=>/^\s*\|.*\|\s*$/.test(l), isSep=l=>/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
 const cells=l=>l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim());
-function mdBlock(x){ // tables → <table>, everything else → inline formatting
-  const lines=x.split('\n');let out=[];
+function mdBlock(x,chat){ // Keep tables outside the prose measure, like fenced code.
+  const lines=x.split('\n'),out=[],prose=[];
+  function flush(){
+    if(!prose.length)return;
+    const text=prose.join('\n');prose.length=0;
+    if(!chat){out.push(text);return;}
+    // Block headings provide their own spacing. Don't also render the surrounding blank lines.
+    const body=text.replace(/^\n+|\n+$/g,'').replace(/\n*(<span class="h">.*?<\/span>)\n*/g,'$1').replace(/^<span class="h">/,'<span class="h start">');
+    if(body)out.push('<div class="prose">'+body+'</div>');
+  }
   for(let i=0;i<lines.length;i++){
     if(isRow(lines[i])&&i+1<lines.length&&isSep(lines[i+1])){
+      flush();
       const head=cells(lines[i]);let j=i+2;const rows=[];
       while(j<lines.length&&isRow(lines[j])){rows.push(cells(lines[j]));j++;}
       // columns whose every cell is short stay on one line (numbers, levels, names); long text columns wrap by word
@@ -1912,9 +2191,10 @@ function mdBlock(x){ // tables → <table>, everything else → inline formattin
       if(lines[j]==='')i=j; // swallow the blank line after the table so pre-wrap doesn't add a gap
       continue;
     }
-    out.push(mdInline(lines[i]));
+    prose.push(mdInline(lines[i]));
   }
-  return out.join('\n').replace(/\n(<div class="tblwrap">)/g,'$1').replace(/(<\/div>)\n/g,'$1');
+  flush();
+  return chat?out.join(''):out.join('\n').replace(/\n(<div class="tblwrap">)/g,'$1').replace(/(<\/div>)\n/g,'$1');
 }
 function safeJson(t){try{return JSON.parse(t);}catch(e){return null;}}
 function prettyJson(o,fallback){try{return o?JSON.stringify(o,null,2):fallback;}catch(e){return fallback;}}
@@ -1926,6 +2206,7 @@ const R={act:null,n:0,tools:[],lastAssistant:null,lastKind:null,lastTool:null,la
 function bgPending(){const cutoff=Date.now()-3*3600*1000;for(const [k,t] of R.pendingBg)if(t<cutoff)R.pendingBg.delete(k);return R.pendingBg.size;}
 function isBusy(){
   const s=findSess(state.cur);if(!s)return false;
+  if(needsInput(s))return false;
   if(s.control==='job')return true;
   if(Date.now()-R.sentAt<20000)return true;
   if(bgPending()>0&&s.kind!=='disk')return true;
@@ -1977,7 +2258,7 @@ function renderLive(txt,busy){
   const show=!!prev&&!/^(Thinking|Working|Running)/.test(prev);
   if(show){
     const cur=el.querySelector('.cur');if(cur.textContent!==prev)cur.textContent=prev;   // update text only, no rebuild → no blink
-    if(!el.classList.contains('on')||el.parentNode!==log){const w=$('#working');if(w&&w.parentNode===log)log.insertBefore(el,w);else log.appendChild(el);el.classList.add('on');}
+    if(!el.classList.contains('on')||el.parentNode!==log){log.appendChild(el);el.classList.add('on');}
     const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<160;if(atBottom)log.scrollTop=log.scrollHeight;
   }else if(el.classList.contains('on')){el.classList.remove('on');el.querySelector('.cur').textContent='';}
 }
@@ -1989,32 +2270,92 @@ function stageActivity(kind,tool){
   if(/^Task/.test(tool)||['TodoWrite','ExitPlanMode','EnterPlanMode','AskUserQuestion'].includes(tool))return 'plan';
   return 'execute';
 }
+// The session start is often days before the current turn. Keep a separate clock per session.
+const turnStarts=new Map();
+// /sessions has no prompt timestamp. Retain first sightings across Home's reload in this tab.
+let waitStarts=new Map();
+try{waitStarts=new Map(JSON.parse(sessionStorage.getItem('sc_wait_since')||'[]'));}catch{}
+function trackTurns(){
+  const active=new Set(),waiting=new Map(),now=Date.now();
+  for(const s of state.sessions.running){
+    if(needsInput(s)){
+      const seen=waitStarts.get(s.sessionId);
+      waiting.set(s.sessionId,seen&&seen>=(s.startedAt||0)&&seen<=now?seen:now);
+    }
+    if(!workingSession(s))continue;
+    active.add(s.sessionId);
+    if(!turnStarts.has(s.sessionId))turnStarts.set(s.sessionId,now);
+  }
+  for(const sid of turnStarts.keys())if(sid!==state.cur&&!active.has(sid))turnStarts.delete(sid);
+  if(waiting.size!==waitStarts.size||[...waiting].some(([sid,t])=>waitStarts.get(sid)!==t)){
+    waitStarts=waiting;
+    try{sessionStorage.setItem('sc_wait_since',JSON.stringify([...waiting]));}catch{}
+  }
+}
+let elapsedTimer;
+function updateElapsed(){
+  clearTimeout(elapsedTimer);
+  const start=turnStarts.get(state.cur);
+  if(start==null||!$('#stage').classList.contains('on'))return;
+  const ms=Math.max(0,Date.now()-start),seconds=Math.floor(ms/1000);
+  const time=pad2(Math.floor(seconds/60))+':'+pad2(seconds%60);
+  if($('#stageElapsed').textContent!==time)$('#stageElapsed').textContent=time;
+  // Align to turn seconds, even after tab throttling or a change of tools.
+  elapsedTimer=setTimeout(updateElapsed,1000-ms%1000);
+}
+let compactChoice=null;
+try{compactChoice=localStorage.getItem('sc_stage_compact');}catch{}
+function syncStageSize(){
+  const compact=compactChoice===null?phone.matches:compactChoice==='1';
+  const stage=$('#stage'),toggle=$('#stageToggle'),log=$('#log');
+  const stick=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+  stage.classList.toggle('compact',compact);
+  toggle.setAttribute('aria-expanded',String(!compact));
+  toggle.title=compact?'Expand agent stage':'Collapse agent stage';
+  toggle.setAttribute('aria-label',toggle.title);
+  if(stick&&stage.classList.contains('on'))log.scrollTop=log.scrollHeight;
+}
+$('#stageToggle').onclick=()=>{
+  compactChoice=$('#stage').classList.contains('compact')?'0':'1';
+  try{localStorage.setItem('sc_stage_compact',compactChoice);}catch{}
+  syncStageSize();
+};
+phone.addEventListener('change',syncStageSize);
+syncStageSize();
 function renderSubs(on){
   const box=$('#stageSubs'),cut=Date.now()-3*3600*1000;
   for(const [k,v] of R.subs)if(v.ts<cut)R.subs.delete(k);
   const subs=on?[...R.subs.values()]:[],key=subs.map(x=>x.label+x.ts).join('|');
   if(box.dataset.k===key)return;box.dataset.k=key;
+  const count=$('#stageCount'),n=subs.length,label=n===1?'subagent':'subagents';
+  count.hidden=!n;
+  count.querySelector('b').textContent=n;
+  count.querySelector('span').textContent=label;
+  count.title=n+' '+label+(n>6?' · showing 6':'');
+  count.setAttribute('aria-label',count.title);
   const SLOT=[42,58,35.5,64.5,29,71];
-  box.innerHTML=subs.slice(0,6).map((x,i)=>`<span class="sub" style="left:${SLOT[i]}%;--i:${i}"><b>${esc(x.label.length>10?x.label.slice(0,9)+'…':x.label)}</b><span class="rb">${BOT_SVG}</span></span>`).join('')+(subs.length?`<em>${subs.length} subagent${subs.length>1?'s':''}${subs.length>6?' · showing 6':''}</em>`:'');
+  box.innerHTML=subs.slice(0,6).map((x,i)=>`<span class="sub" style="left:${SLOT[i]}%;--i:${i}"><b>${esc(x.label.length>10?x.label.slice(0,9)+'…':x.label)}</b><span class="rb">${BOT_SVG}</span></span>`).join('');
 }
 function renderWorking(){
-  const log=$('#log');let w=$('#working');
-  if(!w){w=document.createElement('div');w.id='working';w.innerHTML='<span class="sp"></span><span class="txt"></span><span class="dots"></span><button title="Interrupt (Esc)">■ Stop</button>';w.querySelector('button').onclick=interruptTurn;}
-  const on=isBusy(),stage=$('#stage');
-  // Measure before the stage takes space away from the transcript.
-  const atBottom=on&&log.scrollHeight-log.scrollTop-log.clientHeight<120;
-  $('#interrupt').classList.toggle('on',on);
+  const log=$('#log'),stage=$('#stage'),on=isBusy(),s=findSess(state.cur);
+  const stick=on&&!stage.classList.contains('on')&&log.scrollHeight-log.scrollTop-log.clientHeight<120;
   stage.classList.toggle('on',on);document.body.classList.toggle('busy',on);
   renderSubs(on);
-  if(on){const k=R.lastKind;const s=findSess(state.cur);const mainBusy=R.paneBusy||(s&&s.control==='job')||Date.now()-R.sentAt<20000;
-    const nbg=bgPending();
-    const t=(!mainBusy&&nbg>0)?`Waiting for ${nbg} background task${nbg>1?'s':''}`:k==='tool_use'?'Running '+(R.lastTool||'tool'):k==='thinking'?'Thinking':k==='user'?'Thinking':k==='tool_result'?'Working':'Working';
-    const activity=stageActivity(k,R.lastTool);
-    for(const node of stage.querySelectorAll('[data-node]'))node.classList.toggle('active',node.dataset.node===activity);
-    {const sl=$('#stageLabel');if(sl.textContent!==t){sl.textContent=t;sl.classList.remove('tick');void sl.offsetWidth;sl.classList.add('tick');}}
-    w.querySelector('.txt').textContent=t;log.appendChild(w);const lv=$('#live');if(lv&&lv.classList.contains('on'))log.insertBefore(lv,w);
-    w.classList.add('on');if(atBottom)log.scrollTop=log.scrollHeight;}
-  else w.classList.remove('on');
+  if(!on){
+    clearTimeout(elapsedTimer);
+    if(!s||!workingSession(s)||R.lastKind==='done')turnStarts.delete(state.cur);
+    return;
+  }
+  if(s.control==='job'&&s.job?.started)turnStarts.set(state.cur,s.job.started*1000);
+  if(!turnStarts.has(state.cur))turnStarts.set(state.cur,Date.now());
+  updateElapsed();
+  const k=R.lastKind,mainBusy=R.paneBusy||s.control==='job'||Date.now()-R.sentAt<20000,nbg=bgPending();
+  const t=(!mainBusy&&nbg>0)?`Waiting for ${nbg} background task${nbg>1?'s':''}`:k==='tool_use'?'Running '+(R.lastTool||'tool'):k==='thinking'||k==='user'?'Thinking':'Working';
+  const activity=stageActivity(k,R.lastTool);
+  for(const node of stage.querySelectorAll('[data-node]'))node.classList.toggle('active',node.dataset.node===activity);
+  const label=$('#stageLabel');
+  if(label.textContent!==t){label.textContent=t;label.title=t;}
+  if(stick)log.scrollTop=log.scrollHeight;
 }
 setInterval(renderWorking,1500);
 function newAct(log,live){
@@ -2039,8 +2380,14 @@ function actAdd(log,el,toolName,live){
 }
 function appendItems(items,initial){
   const log=$('#log');const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+  let turnAt=0;
   if(initial){R.act=null;R.lastAssistant=null;}
   for(const it of items){
+    // Joining a running turn: use the request in the loaded transcript, never the process age.
+    if(initial){
+      if(it.role==='system'&&/^turn finished/.test(it.text||''))turnAt=0;
+      if(it.role==='user'&&!it.meta&&!/^\s*</.test(it.text||''))turnAt=Date.parse(it.ts)||0;
+    }
     if(it.role==='meta'){const s=findSess(state.cur);if(it.title&&s){s.title=it.title;updateTop();}if(it.permission_mode&&s){s.perm=it.permission_mode;updateTop();}
       if(it.frame_link){state.artifactMap[it.frame_link.url]={path:it.frame_link.path,title:it.frame_link.title};}continue;}
     if(it.role==='system'&&/^turn finished/.test(it.text||'')&&!initial)notify('Turn finished',(findSess(state.cur)||{}).name||state.cur);
@@ -2064,7 +2411,7 @@ function appendItems(items,initial){
     else if(it.role==='user'){d.className='msg meta_user';d.innerHTML=`<details><summary>system message (${(it.text||'').length} chars)</summary>${esc(it.text)}</details>`;actAdd(log,d,null,!initial);}
     else if(it.role==='assistant'){if(typeof clearLive==='function')clearLive();if(it.model){const s=findSess(state.cur);if(s&&s.model!==it.model){s.model=it.model;if(state.modelChoice[state.cur]===modelAlias(it.model))delete state.modelChoice[state.cur];updateTop();syncModelSel();}}
       if(R.act)actFinish();
-      d.className='msg assistant';if(it.ts)d.dataset.ts=it.ts;d.innerHTML=`<div class="hdr"><span class="who">${avatar('agent')}<span class="lbl a" title="click to rename">${esc(LBL.agent)}</span></span><span class="ts">${fmtT(it.ts)}</span></div>${md(it.text)}`;log.appendChild(d);R.lastAssistant=d;R.act=null;}
+      d.className='msg assistant';if(it.ts)d.dataset.ts=it.ts;d.innerHTML=`<div class="hdr"><span class="who">${avatar('agent')}<span class="lbl a" title="click to rename">${esc(LBL.agent)}</span></span><span class="ts">${fmtT(it.ts)}</span></div>${md(it.text,true)}`;log.appendChild(d);R.lastAssistant=d;R.act=null;}
     else if(it.role==='tool_use'){d.className='msg tool_use';const inp=safeJson(it.input);const short=toolShort(it.name,inp);if(it.id&&inp){TOOL_IN.set(it.id,{name:it.name,inp});if(TOOL_IN.size>2000)TOOL_IN.delete(TOOL_IN.keys().next().value);}
       if(it.id&&inp&&(inp.run_in_background===true||(it.name==='Agent'&&inp.subagent_type!=='fork')))R.pendingBg.set(it.id,Date.parse(it.ts)||Date.now());
       if(it.id&&inp&&(it.name==='Agent'||it.name==='Task'))R.subs.set(it.id,{label:String(inp.subagent_type||inp.name||'agent'),desc:String(inp.description||''),ts:Date.parse(it.ts)||Date.now()});
@@ -2085,6 +2432,10 @@ function appendItems(items,initial){
       d.className='msg system';d.textContent=it.text;log.appendChild(d);
     }
     else continue;
+  }
+  const s=findSess(state.cur);
+  if(turnAt&&s&&workingSession(s)&&turnAt>=(s.startedAt||0)&&turnAt<turnStarts.get(state.cur)){
+    turnStarts.set(state.cur,turnAt);
   }
   renderWorking();
   if(initial||atBottom)log.scrollTop=log.scrollHeight;
@@ -2335,7 +2686,9 @@ async function pollPane(){
     renderAsk(r.prompt);
     SUG.text=r.suggestion||'';renderGhost();
     if(r.waiting&&!TERM.lastWait){if(!r.prompt)toast('Claude is waiting for you in the terminal · press the terminal button to see');notify('Claude needs your input',(r.prompt&&r.prompt.question)||dispName(s));}
-    TERM.lastWait=r.waiting;
+    if(TERM.lastWait!==!!r.waiting){
+      TERM.lastWait=!!r.waiting;trackTurns();renderList();renderWorking();
+    }
   }catch(e){}
 }
 // ---- interactive prompt card: question + numbered options parsed from the tmux pane
@@ -2357,7 +2710,7 @@ function renderAsk(p){
   const go=el.querySelector('[data-enter]');if(go)go.onclick=async()=>{el.classList.add('sent');await sendKeys({keys:['Enter']});setTimeout(pollPane,400);};
   el.querySelector('.esc').onclick=()=>sendKeys({keys:['Escape']});
   el.querySelector('[data-term]').onclick=()=>openTerm(true);
-  const w=$('#working');if(w&&w.parentNode===log)log.insertBefore(el,w);else log.appendChild(el);
+  log.appendChild(el);
   log.scrollTop=log.scrollHeight;
 }
 async function sendKeys(body){try{await api('/api/keys',{method:'POST',body:JSON.stringify({sid:state.cur,...body})});}catch(e){toast(e.message,true);}}
@@ -2478,11 +2831,28 @@ $('#text').addEventListener('keydown',e=>{
 });
 $('#text').addEventListener('input',()=>{state.histIdx=null;autoGrow();renderGhost();});
 // ---- prompt suggestion: the CLI's dim ghost text after ❯ (read from the tmux pane); shown while the box is empty
-function renderGhost(){const g=$('#ghost');const on=!!SUG.text&&!$('#text').value&&!CP.open;g.classList.toggle('on',on);if(on)g.innerHTML=esc(SUG.text)+'<kbd>Tab</kbd>';$('#text').placeholder=on?'':'Message… (Enter to send, Shift+Enter for a new line, / commands, @ files)';}
+function renderGhost(){const g=$('#ghost');const on=!!SUG.text&&!$('#text').value&&!CP.open;g.classList.toggle('on',on);if(on)g.innerHTML=esc(SUG.text)+'<kbd>Tab</kbd>';$('#text').placeholder=on?'':phone.matches?'Message…':'Message… (Enter to send, Shift+Enter for a new line, / commands, @ files)';}
 function acceptGhost(){if(!SUG.text)return false;const ta=$('#text');ta.value=SUG.text;ta.setSelectionRange(ta.value.length,ta.value.length);ta.focus();autoGrow();renderGhost();return true;}
 $('#ghost').addEventListener('click',acceptGhost);
 function autoGrow(){const ta=$('#text');ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,window.innerHeight*0.4)+'px';}
-autoGrow();
+const settingsToggle=$('#settingsToggle');
+function setComposerSettings(open){
+  settingsToggle.setAttribute('aria-expanded',String(open));
+}
+settingsToggle.onclick=()=>setComposerSettings(settingsToggle.getAttribute('aria-expanded')!=='true');
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+  if(settingsToggle.getAttribute('aria-expanded')==='true'&&!e.target.closest('#composerSettings,#settingsToggle'))setComposerSettings(false);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&settingsToggle.getAttribute('aria-expanded')==='true'){
+    e.preventDefault();e.stopImmediatePropagation();setComposerSettings(false);settingsToggle.focus();
+  }
+},true);
+phone.addEventListener('change',()=>{
+  setComposerSettings(false);renderGhost();autoGrow();
+  const s=findSess(state.cur);if(s)updateConnection(s);
+});
+renderGhost();autoGrow();
 $('#refresh').onclick=refresh;
 (function(){const off=localStorage.getItem('sc_hidelogs')==='1';document.body.classList.toggle('hidelogs',off);$('#logsBtn').classList.toggle('off',off);})();
 $('#logsBtn').onclick=()=>{const off=!document.body.classList.contains('hidelogs');document.body.classList.toggle('hidelogs',off);$('#logsBtn').classList.toggle('off',off);localStorage.setItem('sc_hidelogs',off?'1':'0');};
@@ -2609,7 +2979,7 @@ function syncTheme(){const t=curTheme();const th=THEMES.find(x=>x[0]===t)||THEME
 $('#themeBtn').onclick=e=>{e.stopPropagation();$('#themeMenu').classList.toggle('open');};
 document.addEventListener('click',e=>{if(!e.target.closest('.thwrap'))$('#themeMenu').classList.remove('open');});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key==='b'||e.key==='B')&&!e.shiftKey){e.preventDefault();toggleSidebar();}});
-$('#list').addEventListener('click',e=>{if((e.target.closest('.sess')||e.target.closest('.sr'))&&!e.target.classList.contains('xb'))$('#side').classList.remove('open');});
+$('#list').addEventListener('click',e=>{if(e.target.closest('.sess,.sr')&&!e.target.closest('.rowact'))$('#side').classList.remove('open');});
 $('#loadAll').onclick=()=>{if(!state.cur)return;if(state.es)state.es.close();VIEWS.delete(state.cur);$('#log').innerHTML='';R.act=null;R.lastAssistant=null;loadTranscript(0);};
 $('#stopBtn').onclick=async()=>{try{const r=await api('/api/stop',{method:'POST',body:JSON.stringify({sid:state.cur})});toast('stopped via '+r.via);refresh();}catch(e){toast(e.message,true);}};
 // ---- Ctrl+P style directory picker
@@ -2731,7 +3101,17 @@ $('#effort').onchange=async e=>{
 function renderQuick(){
   const box=$('#quick'),list=((state.sessions||{}).prefs||{}).quick||[];
   const key=list.join('\u0001')+(box.classList.contains('editing')?'*':'');if(box.dataset.k===key)return;box.dataset.k=key;
-  box.innerHTML=list.map((t,i)=>`<span class="q" data-i="${i}" title="${esc(t)}">${esc(t)}</span>`).join('')+'<span class="q tool" data-a="add" title="Save the text in the box as a quick prompt (or type a new one)">+</span>'+(list.length?'<span class="q tool" data-a="edit" title="Remove quick prompts">✎</span>':'');
+  const editing=box.classList.contains('editing');
+  const chip=(text,label,data)=>{
+    const b=document.createElement('button');b.className='q'+(data.a?' tool':'');b.textContent=text;
+    b.title=label;b.setAttribute('aria-label',label);Object.assign(b.dataset,data);return b;
+  };
+  const buttons=list.map((t,i)=>chip(t,(editing?'Remove prompt ':'Insert prompt ')+t,{i}));
+  buttons.push(chip('+','Save the text in the box as a quick prompt (or type a new one)',{a:'add'}));
+  if(list.length)buttons.push(chip(editing?'✓':'✎',editing?'Finish editing quick prompts':'Remove quick prompts',{a:'edit'}));
+  const active=box.contains(document.activeElement)?[...box.children].indexOf(document.activeElement):-1;
+  box.replaceChildren(...buttons);
+  if(active>=0)buttons[Math.min(active,buttons.length-1)].focus();
 }
 $('#quick').addEventListener('click',e=>{
   const q=e.target.closest('.q');if(!q)return;const box=$('#quick'),list=[...(((state.sessions||{}).prefs||{}).quick||[])];
@@ -2739,7 +3119,7 @@ $('#quick').addEventListener('click',e=>{
   if(q.dataset.a==='add'){const cur=$('#text').value.trim();const t=cur||prompt('New quick prompt:','');if(t&&t.trim()&&!list.includes(t.trim())){list.push(t.trim());setPrefs({set_quick:list}).then(renderQuick);}return;}
   const i=+q.dataset.i;
   if(box.classList.contains('editing')){list.splice(i,1);setPrefs({set_quick:list}).then(()=>{if(!list.length)box.classList.remove('editing');renderQuick();});return;}
-  const ta=$('#text');ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+' ':'')+list[i];autoGrow();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+  const ta=$('#text');ta.value=(ta.value.trim()?ta.value.replace(/\s+$/,'')+' ':'')+list[i];autoGrow();renderGhost();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
 });
 // ---- welcome screen (shown until a session is opened)
 const pad2=n=>String(n).padStart(2,'0');
@@ -2750,16 +3130,46 @@ const BOT_SVG=`<svg viewBox="0 0 28 30" aria-hidden="true">
     <rect x="8" y="21" width="12" height="4" rx="1.5" fill="currentColor" opacity=".8"/></g>
   <rect class="lg l1" x="9" y="25" width="3.4" height="5" rx="1"/><rect class="lg l2" x="15.6" y="25" width="3.4" height="5" rx="1"/>
 </svg>`;
-function heroClock(){const el=$('#heroClock');if(!el)return;const d=new Date();el.innerHTML=pad2(d.getHours())+':'+pad2(d.getMinutes())+'<small>'+pad2(d.getSeconds())+'</small>';}
+function heroClock(){
+  const el=$('#heroClock');if(!el)return;
+  const d=new Date();el.innerHTML=pad2(d.getHours())+':'+pad2(d.getMinutes())+'<small>'+pad2(d.getSeconds())+'</small>';
+  for(const time of document.querySelectorAll('#heroWaitList time')){
+    const sec=Math.max(0,Math.floor((d-time.dataset.since)/1000));
+    const age=sec<60?sec+'s':sec<3600?Math.floor(sec/60)+'m':sec<86400?Math.floor(sec/3600)+'h '+Math.floor(sec/60%60)+'m':Math.floor(sec/86400)+'d '+Math.floor(sec/3600%24)+'h';
+    time.textContent=age+'+';
+  }
+}
+function renderWaiting(waiting){
+  const box=$('#heroWaiting'),list=$('#heroWaitList');
+  box.hidden=!waiting.length;
+  waiting.sort((a,b)=>waitStarts.get(a.sessionId)-waitStarts.get(b.sessionId));
+  const rows=waiting.map(s=>[s.sessionId,dispName(s),s.group_name||s.group||s.cwd||'Unknown project',waitStarts.get(s.sessionId)]);
+  const key=JSON.stringify(rows);
+  if(list.dataset.k===key)return;
+  list.dataset.k=key;
+  const focused=list.contains(document.activeElement)?document.activeElement.dataset.sid:null;
+  list.replaceChildren(...rows.map(([sid,name,project,since])=>{
+    const b=document.createElement('button');b.dataset.sid=sid;
+    b.innerHTML='<b></b><span></span><time></time>';
+    b.querySelector('b').textContent=name;b.querySelector('span').textContent=project;
+    const time=b.querySelector('time');time.dataset.since=since||Date.now();
+    b.title=name+' · '+project+' · waiting since at least '+new Date(+time.dataset.since).toLocaleTimeString();
+    b.setAttribute('aria-label','Open '+b.title);
+    b.onclick=()=>select(sid);
+    return b;
+  }));
+  if(focused)[...list.children].find(b=>b.dataset.sid===focused)?.focus({preventScroll:true});
+}
 function renderHero(){
-  if(!$('#empty'))return;
+  if(!$('#heroClock'))return;
   const now=new Date();
   $('#heroDate').textContent=now.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})+' · '+(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
   const run=((state.sessions||{}).running||[]).filter(s=>s.kind!=='disk');
-  const wait=run.filter(s=>s.status==='blocked'||s.status==='waiting').length;
-  $('#heroRun').textContent=pad2(run.length);$('#heroBusy').textContent=pad2(run.filter(s=>s.status==='busy').length);
+  const waiting=run.filter(needsInput),wait=waiting.length;
+  renderWaiting(waiting);
+  $('#heroRun').textContent=pad2(run.length);$('#heroBusy').textContent=pad2(run.filter(workingSession).length);
   $('#heroWait').textContent=pad2(wait);$('#heroWaitT').classList.toggle('hot',wait>0);$('#heroTape').textContent=wait?'INPUT REQUIRED · '+pad2(wait):'ALL SYSTEMS NOMINAL';$('#heroTape').classList.toggle('hot',wait>0);
-  const busy=run.filter(s=>s.status==='busy').slice(0,6),key=busy.map(s=>s.sessionId+dispName(s)).join('|'),hc=$('#heroCrew');
+  const busy=run.filter(workingSession).slice(0,6),key=busy.map(s=>s.sessionId+dispName(s)).join('|'),hc=$('#heroCrew');
   if(hc.dataset.k!==key){hc.dataset.k=key;hc.innerHTML=busy.map(s=>`<span class="cw" data-sid="${s.sessionId}" title="open this working session"><span class="rb">${BOT_SVG}</span><span>${esc(dispName(s))}</span></span>`).join('');hc.querySelectorAll('.cw').forEach(el=>el.onclick=()=>select(el.dataset.sid));}
   heroClock();
 }
