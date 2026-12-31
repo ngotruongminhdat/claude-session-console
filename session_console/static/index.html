@@ -63,40 +63,40 @@
   --r-sm:2px;--r:3px;--r-lg:4px;--shadow:0 12px 40px #000c;--ring:0 0 0 1px var(--acc),0 0 18px #c8ff4d33;
   --brk:linear-gradient(var(--acc),var(--acc)) left top/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) left top/1px 12px no-repeat,linear-gradient(var(--acc),var(--acc)) right top/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) right top/1px 12px no-repeat,linear-gradient(var(--acc),var(--acc)) left bottom/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) left bottom/1px 12px no-repeat,linear-gradient(var(--acc),var(--acc)) right bottom/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) right bottom/1px 12px no-repeat;
 }
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) ::selection{background:var(--acc);color:var(--on-acc)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side{background:var(--bg)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header b,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top b{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header b{font-size:12px;font-family:var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header b::before{content:'';display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top{background:var(--bg)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #log{background:radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/24px 24px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .chip,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .tag,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top .meta .pill{border-radius:2px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess{border-radius:0}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess.active{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 8%,transparent),transparent 70%)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess.active::before{top:0;bottom:0;width:2px;border-radius:0;box-shadow:0 0 12px var(--acc)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess .dot{border-radius:0;width:6px;height:6px;margin-top:7px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess .m,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh b{font-family:var(--mono)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess .m{font-size:10.5px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess .m .sub{color:var(--dim);opacity:1}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh{background:var(--bg)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh b{font-weight:500;font-size:10.5px;letter-spacing:.14em}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh b::before{content:'// ';color:var(--subtle)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp.libgrp{border-radius:0;border:0;background:var(--brk),var(--acc-soft);padding:2px 2px 6px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg{border-radius:0}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .hdr{border-radius:0;background:transparent}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .av{border-radius:0;width:18px;height:18px;font-family:var(--mono)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{background:#0a0d12cc;border-left:1px solid var(--ok)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{border-color:var(--acc-border);border-bottom-right-radius:0}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) table.md th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:transparent;border-bottom-color:var(--line-strong)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose{background:var(--bg)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{border-color:var(--line);background:var(--brk),var(--panel);box-shadow:none}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card:focus-within{border-color:var(--acc-border);box-shadow:0 0 24px color-mix(in srgb,var(--acc) 12%,transparent)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) button.primary{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) button.primary:hover:not(:disabled){box-shadow:0 0 18px color-mix(in srgb,var(--acc) 40%,transparent);filter:none}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header #newBtn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar select{border-radius:2px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .tile{background:var(--brk),var(--panel)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) ::selection{background:var(--acc);color:var(--on-acc)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side{background:var(--bg)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side header b,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #top b{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side header b{font-size:12px;font-family:var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side header b::before{content:'';display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #top{background:var(--bg)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #log{background:radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/24px 24px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .chip,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .tag,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #top .meta .pill{border-radius:2px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess{border-radius:0}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess.active{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 8%,transparent),transparent 70%)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess.active::before{top:0;bottom:0;width:2px;border-radius:0;box-shadow:0 0 12px var(--acc)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess .dot{border-radius:0;width:6px;height:6px;margin-top:7px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess .m,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp>.gh b{font-family:var(--mono)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess .m{font-size:10.5px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess .m .sub{color:var(--dim);opacity:1}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp>.gh{background:var(--bg)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp>.gh b{font-weight:500;font-size:10.5px;letter-spacing:.14em}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp>.gh b::before{content:'// ';color:var(--subtle)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp.libgrp{border-radius:0;border:0;background:var(--brk),var(--acc-soft);padding:2px 2px 6px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg{border-radius:0}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg .hdr{border-radius:0;background:transparent}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg .lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg .av{border-radius:0;width:18px;height:18px;font-family:var(--mono)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.image{background:#0a0d12cc;border-left:1px solid var(--ok)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.user{border-color:var(--acc-border);border-bottom-right-radius:0}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) table.md th{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:transparent;border-bottom-color:var(--line-strong)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose{background:var(--bg)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .card{border-color:var(--line);background:var(--brk),var(--panel);box-shadow:none}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .card:focus-within{border-color:var(--acc-border);box-shadow:0 0 24px color-mix(in srgb,var(--acc) 12%,transparent)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) button.primary{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) button.primary:hover:not(:disabled){box-shadow:0 0 18px color-mix(in srgb,var(--acc) 40%,transparent);filter:none}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side header #newBtn{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .bar button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .bar select{border-radius:2px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .tile{background:var(--brk),var(--panel)}
 /* ---- scene themes: a drawn orbital-city backdrop behind the chat, HUD annotations, stickers on the welcome screen ---- */
 :root[data-theme="horizon"]{
   --bg:#121326;--panel:#171a30;--raised:#1f2340;--popup:#15182c;--code-bg:#0d0e1d;--stripe:#1a1d35;--hover:#232848;--sel:#2a2444;
@@ -127,9 +127,20 @@
   --sans:"Be Vietnam Pro",Inter,system-ui,sans-serif;--display:"Space Grotesk","Be Vietnam Pro",system-ui,sans-serif;
   --r-sm:2px;--r:3px;--r-lg:4px;--shadow:0 12px 40px #000c;--ring:0 0 0 1px var(--acc),0 0 18px #4de1ff55;--brk:linear-gradient(var(--acc),var(--acc)) left top/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) left top/1px 12px no-repeat,linear-gradient(var(--acc),var(--acc)) right top/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) right top/1px 12px no-repeat,linear-gradient(var(--acc),var(--acc)) left bottom/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) left bottom/1px 12px no-repeat,linear-gradient(var(--acc),var(--acc)) right bottom/12px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) right bottom/1px 12px no-repeat;
 }
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .sc-nexus{display:none}
+:root[data-theme="zodiac"]{
+  --bg:#09071a;--panel:#15112b;--raised:#211c3d;--popup:#191430;--code-bg:#0c0a1e;--stripe:#1c1736;--hover:#292345;--sel:#352b53;
+  --line:#373052;--line-strong:#554b79;--fg:#faf7ff;--muted:#ded9f2;--dim:#c0badd;--subtle:#aca5cc;--code-fg:#edeaff;
+  --acc:#ffe299;--acc-text:#ffebba;--acc-border:#806642;--acc-soft:#312637;--on-acc:#211632;--user-bg:#241d3d;--user-head:#2a2144;
+  --ok:#84edff;--ok-text:#c7f9ff;--ok-soft:#102b40;--ok-border:#396580;--busy:#98eaff;--busy-soft:#172842;--busy-border:#396580;--err:#ffa4be;
+  --attention:#ff996b;--on-attention:#2c0c12;--btn:#251e44;--btn-hover:#342955;--tool-bg:#100d25;--tool:var(--tool-bg);
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--sans);--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --shadow:0 14px 44px #03010ec9;--ring:0 0 0 2px var(--acc),0 0 18px #ffe29955;
+  --z-art:inline;--z-spark:none;--z-violet:#b6a2ff;--z-brass:#bc8846;--z-ice:#c3eeff;
+}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene :is(.sc-nexus,.sc-zodiac){display:none}
+:root[data-theme="zodiac"] #scene .sc-city{display:none}:root[data-theme="zodiac"] #scene .sc-zodiac{display:block}
 :root[data-theme="nexus"] #scene .sc-city{display:none}:root[data-theme="nexus"] #scene .sc-nexus{display:block}
-:root[data-theme="nexus"] .stk.bot{display:none}
+:root:is([data-theme="nexus"],[data-theme="zodiac"]) .stk.bot{display:none}
 #scene .sc-nexus .ib{fill:#0b1140;fill-opacity:.35;stroke:#9fe6ff;stroke-opacity:.7;stroke-width:2}
 #scene .sc-nexus .il{fill:none;stroke:#9fe6ff;stroke-opacity:.7;stroke-width:3}#scene .sc-nexus .if{fill:#8fb4ff;fill-opacity:.75}
 #scene .sc-nexus .d1{fill:#eaffff;filter:drop-shadow(0 0 6px #6fe6ff)}#scene .sc-nexus .d2{fill:#ff7ac8;filter:drop-shadow(0 0 6px #ff4da6)}
@@ -140,31 +151,31 @@
 @keyframes nxspin{to{transform:rotate(360deg)}}@keyframes nxbob{50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){#scene .sc-nexus .spin,#scene .sc-nexus .bot,#scene .sc-nexus .flow{animation:none}}
 #scene,.stk{display:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main{position:relative}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.34;-webkit-mask-image:linear-gradient(transparent 12%,#000 85%);mask-image:linear-gradient(transparent 12%,#000 85%);transition:opacity .5s}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main:has(#empty) #scene{opacity:1;-webkit-mask-image:none;mask-image:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene svg{width:100%;height:100%;display:block}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .w1{fill:var(--glow)}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .w2{fill:var(--glow2)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .ann{opacity:0;transition:opacity .5s}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main:has(#empty) #scene .ann{opacity:1}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .ships{}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #main{position:relative}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.34;-webkit-mask-image:linear-gradient(transparent 12%,#000 85%);mask-image:linear-gradient(transparent 12%,#000 85%);transition:opacity .5s}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #main:has(#empty) #scene{opacity:1;-webkit-mask-image:none;mask-image:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene svg{width:100%;height:100%;display:block}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene .w1{fill:var(--glow)}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene .w2{fill:var(--glow2)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene .ann{opacity:0;transition:opacity .5s}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #main:has(#empty) #scene .ann{opacity:1}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene .ships{}
 @keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(260px)}}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #log{position:relative;z-index:1;background:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top{position:relative;z-index:2;background:var(--bg)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #term,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #hint,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #attach,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose{position:relative;z-index:2}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 92%,transparent);backdrop-filter:blur(6px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act{background:color-mix(in srgb,var(--bg) 72%,transparent)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty{position:relative;text-shadow:0 1px 14px #0009}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .eyebrow{color:var(--fg)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .tile{background:var(--brk),color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(8px);border-color:#ffffff22}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .tile span,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .keys{color:var(--muted)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .stk{display:block;filter:drop-shadow(0 6px 10px #0008)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .stk.bot{position:absolute;right:4px;top:-8px;width:112px;transform:rotate(9deg)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .stk.tape{display:inline-flex;align-items:center;height:30px;padding:0 14px;margin-left:8px;align-self:center;transform:rotate(-2.5deg);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:#14110a;text-shadow:none;
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #log{position:relative;z-index:1;background:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #top{position:relative;z-index:2;background:var(--bg)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #term,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #hint,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #attach,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose{position:relative;z-index:2}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.image{background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 92%,transparent);backdrop-filter:blur(6px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .act{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty{position:relative;text-shadow:0 1px 14px #0009}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .eyebrow{color:var(--fg)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .tile{background:var(--brk),color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(8px);border-color:#ffffff22}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .tile span,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .keys{color:var(--muted)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .stk{display:block;filter:drop-shadow(0 6px 10px #0008)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .stk.bot{position:absolute;right:4px;top:-8px;width:112px;transform:rotate(9deg)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .stk.tape{display:inline-flex;align-items:center;height:30px;padding:0 14px;margin-left:8px;align-self:center;transform:rotate(-2.5deg);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:#14110a;text-shadow:none;
   background:repeating-linear-gradient(-45deg,#14110a 0 7px,transparent 7px 14px) top/100% 4px no-repeat,repeating-linear-gradient(-45deg,#14110a 0 7px,transparent 7px 14px) bottom/100% 4px no-repeat,var(--busy)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .stk.tape.hot{background-color:var(--err);color:#fff}
-@media (max-width:700px){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .stk.bot{width:72px;top:-4px}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .ann{display:none}}
-@media (prefers-reduced-motion:reduce){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene .ships{animation:none}}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .stk.tape.hot{background-color:var(--err);color:#fff}
+@media (max-width:700px){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .stk.bot{width:72px;top:-4px}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene .ann{display:none}}
+@media (prefers-reduced-motion:reduce){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene .ships{animation:none}}
 /* ---- design tokens: dark (default) ---- */
 :root{
   --bg:#0c0e13;--panel:#12151c;--raised:#181c25;--popup:#10131a;--code-bg:#0a0c11;--stripe:#14171f;--hover:#1a1e28;--sel:#1e2535;
@@ -738,25 +749,25 @@ body.nosb #side{display:none}
 #compose.drag{outline:2px dashed var(--acc);outline-offset:-4px}
 
 /* ---- soft frames: rounded glass panels instead of square bracketed boxes (kept last so it wins) ---- */
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]){--r-sm:9px;--r:13px;--r-lg:18px;--brk:linear-gradient(transparent,transparent)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .chip,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .tag,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top .meta .pill{border-radius:999px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess{border-radius:11px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess.active::before{top:9px;bottom:9px;width:3px;border-radius:3px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess .dot{border-radius:50%;width:7px;height:7px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp.libgrp{border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--acc) 7%,transparent);padding:2px 4px 6px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg{border-radius:16px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .hdr{border-radius:16px 16px 0 0}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .av{border-radius:50%}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));border-left:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));box-shadow:inset 3px 0 0 -1px color-mix(in srgb,var(--ok) 70%,transparent),0 8px 30px #0004}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{border-radius:16px 16px 5px 16px;border-color:color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 8px 30px #0004}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act{border-radius:12px;border-style:solid;border-color:color-mix(in srgb,var(--line-strong) 60%,transparent)}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant pre,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) table.md{border-radius:10px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{border-radius:18px;border-color:color-mix(in srgb,var(--acc) 22%,var(--line));background:color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 10px 40px #0005,inset 0 1px 0 #ffffff10}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar select{border-radius:11px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .bar button.primary{border-radius:12px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .tile{border-radius:16px;border-color:#ffffff1f;box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #0004}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #empty .acts button{border-radius:12px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #heroCrew .cw{border-radius:999px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) input,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) select{border-radius:10px}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #sys .bar{border-radius:99px;height:5px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #sys .bar i{border-radius:99px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]){--r-sm:9px;--r:13px;--r-lg:18px;--brk:linear-gradient(transparent,transparent)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .chip,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .tag,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #top .meta .pill{border-radius:999px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess{border-radius:11px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess.active::before{top:9px;bottom:9px;width:3px;border-radius:3px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess .dot{border-radius:50%;width:7px;height:7px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp.libgrp{border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--acc) 7%,transparent);padding:2px 4px 6px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg{border-radius:16px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg .hdr{border-radius:16px 16px 0 0}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg .av{border-radius:50%}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.image{border:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));border-left:1px solid color-mix(in srgb,var(--ok) 22%,var(--line));box-shadow:inset 3px 0 0 -1px color-mix(in srgb,var(--ok) 70%,transparent),0 8px 30px #0004}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.user{border-radius:16px 16px 5px 16px;border-color:color-mix(in srgb,var(--acc) 35%,transparent);box-shadow:0 8px 30px #0004}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .act{border-radius:12px;border-style:solid;border-color:color-mix(in srgb,var(--line-strong) 60%,transparent)}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant pre,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) table.md{border-radius:10px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .card{border-radius:18px;border-color:color-mix(in srgb,var(--acc) 22%,var(--line));background:color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 10px 40px #0005,inset 0 1px 0 #ffffff10}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .bar button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .bar select{border-radius:11px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .bar button.primary{border-radius:12px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .tile{border-radius:16px;border-color:#ffffff1f;box-shadow:inset 0 1px 0 #ffffff14,0 10px 30px #0004}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #empty .acts button{border-radius:12px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #heroCrew .cw{border-radius:999px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) button,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) input,:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) select{border-radius:10px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #sys .bar{border-radius:99px;height:5px}:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #sys .bar i{border-radius:99px}
 #stage{border-radius:20px;border-color:color-mix(in srgb,var(--acc) 26%,var(--line));box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 60px color-mix(in srgb,var(--acc) 8%,transparent),0 10px 40px #0005}
 #stage::before,#stage::after{display:none}
-:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{border-color:transparent;box-shadow:inset 3px 0 0 -1px var(--line-strong);border-radius:6px}
+:root:is([data-theme="flux"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant.interim{border-color:transparent;box-shadow:inset 3px 0 0 -1px var(--line-strong);border-radius:6px}
 /* ---- helper robots: one per running subagent, standing around the main robot ---- */
 #stageSubs{position:absolute;inset:0;pointer-events:none;z-index:2}
 #stageSubs .sub{position:absolute;bottom:24px;width:0;display:flex;flex-direction:column;align-items:center;animation:subIn .5s cubic-bezier(.2,1.6,.4,1) backwards;animation-delay:calc(var(--i)*70ms)}
@@ -770,30 +781,30 @@ body.nosb #side{display:none}
 @media (max-width:700px){#stageSubs .sub b{display:none}#stageSubs .sub{bottom:14px}}
 @media (prefers-reduced-motion:reduce){#stageSubs .sub,#stageSubs .sub::after{animation:none}}
 /* ---- let the backdrop show: translucent chrome and panels over the scene (kept last) ---- */
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene{opacity:.62;-webkit-mask-image:linear-gradient(#0008,#000 55%);mask-image:linear-gradient(#0008,#000 55%)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main:has(#empty) #scene{opacity:1}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #top{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(14px);border-bottom-color:#ffffff14}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #hint,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #attach{background:transparent;border-top-color:transparent}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 55%,transparent) 60%)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{background:color-mix(in srgb,var(--panel) 58%,transparent);backdrop-filter:blur(14px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #stage{background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(8px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{background:color-mix(in srgb,var(--panel) 62%,transparent);backdrop-filter:blur(12px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 66%,transparent);backdrop-filter:blur(12px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg .hdr{background:transparent}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act{background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(6px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{background:color-mix(in srgb,var(--bg) 40%,transparent);backdrop-filter:blur(6px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right{background:color-mix(in srgb,var(--bg) 86%,transparent)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh{background:var(--bg)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene{opacity:.62;-webkit-mask-image:linear-gradient(#0008,#000 55%);mask-image:linear-gradient(#0008,#000 55%)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #main:has(#empty) #scene{opacity:1}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #top{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(14px);border-bottom-color:#ffffff14}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #hint,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #attach{background:transparent;border-top-color:transparent}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 55%,transparent) 60%)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .card{background:color-mix(in srgb,var(--panel) 58%,transparent);backdrop-filter:blur(14px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #stage{background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(8px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.image{background:color-mix(in srgb,var(--panel) 62%,transparent);backdrop-filter:blur(12px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 66%,transparent);backdrop-filter:blur(12px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg .hdr{background:transparent}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .act{background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(6px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant.interim{background:color-mix(in srgb,var(--bg) 40%,transparent);backdrop-filter:blur(6px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #right{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp>.gh{background:var(--bg)}
 /* session view: park the hologram robot in the right margin so the chat column does not cover it */
 #scene .sc-nexus .nxbot{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 #sideBot,#sideOrb{display:none}
-:root[data-theme="nexus"] #main{container:main/inline-size}
+:root:is([data-theme="nexus"],[data-theme="zodiac"]) #main{container:main/inline-size}
 :root[data-theme="nexus"] #main:not(:has(#empty)) #scene .sc-nexus .nxbot{display:none}
-:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:block;position:absolute;z-index:0;pointer-events:none;overflow:visible;top:46%;transform:translateY(-50%);
+:root:is([data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:block;position:absolute;z-index:0;pointer-events:none;overflow:visible;top:46%;transform:translateY(-50%);
   width:clamp(0px,calc((100cqw - 960px)/2 - 8px),330px);height:auto;transition:width .4s}
-:root[data-theme="nexus"] #main:not(:has(#empty)) #sideBot{left:6px}
-:root[data-theme="nexus"] #main:not(:has(#empty)) #sideOrb{right:6px}
-@container main (max-width:1120px){:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}}
+:root:is([data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) #sideBot{left:6px}
+:root:is([data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) #sideOrb{right:6px}
+@container main (max-width:1120px){:root:is([data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}}
 body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
 /* Motion stays on the artwork inside each fixed margin. */
 #sideBot .sbot-body{animation:sbotHover 4.8s ease-in-out infinite}
@@ -825,13 +836,13 @@ body.split #main.viewing :is(#sideBot,#sideOrb){display:none!important}
   #sideBot *,#sideOrb *{animation:none!important}
 }
 /* ---- calm session view: the chat comes first. Backdrop recedes, panels turn solid, one robot, motion only while working (kept last) ---- */
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #main:not(:has(#empty)) #scene{opacity:.3;filter:blur(1.5px) saturate(.75) brightness(.8);-webkit-mask-image:none;mask-image:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) #scene{opacity:.3;filter:blur(1.5px) saturate(.75) brightness(.8);-webkit-mask-image:none;mask-image:none}
 #main:not(:has(#empty)) #scene .nxloud{display:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.image{background:color-mix(in srgb,var(--panel) 93%,transparent);backdrop-filter:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 94%,transparent);backdrop-filter:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .act,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .msg.assistant.interim{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #compose .card{background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #stage{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.image{background:color-mix(in srgb,var(--panel) 93%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.user{background:color-mix(in srgb,var(--user-bg) 94%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .act,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .msg.assistant.interim{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #compose .card{background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #stage{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:none}
 #stage{height:132px}
 #stage .floor,#stage .sparks{display:none}
 #stage .beam{opacity:.3;height:112px}
@@ -840,35 +851,35 @@ body:not(.busy) :is(#sideBot,#sideOrb),body:not(.busy) :is(#sideBot,#sideOrb) *{
 body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
 /* ---- liquid glass side panels: the backdrop runs behind the whole app, sidebars float over it as glass (kept last) ---- */
 .gstk{display:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #scene{position:fixed;left:0;top:0;bottom:0;right:auto;width:calc(100vw + var(--sbw))}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) body.nosb #scene{width:100vw}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right){z-index:1;margin:10px;border-radius:26px;overflow:hidden;border:1px solid #ffffff2b;
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #scene{position:fixed;left:0;top:0;bottom:0;right:auto;width:calc(100vw + var(--sbw))}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) body.nosb #scene{width:100vw}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) :is(#side,#right){z-index:1;margin:10px;border-radius:26px;overflow:hidden;border:1px solid #ffffff2b;
   background:linear-gradient(155deg,#ffffff24,#ffffff0a 38%,#ffffff05 62%,#ffffff18);
   -webkit-backdrop-filter:blur(26px) saturate(175%) brightness(1.06);backdrop-filter:blur(26px) saturate(175%) brightness(1.06);
   box-shadow:inset 0 1.5px 0 #ffffff66,inset 0 -1px 0 #ffffff1f,inset 1px 0 0 #ffffff1a,inset 0 0 26px #ffffff0f,0 20px 60px #0007}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side{margin-right:4px}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right{margin-left:4px}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #side header,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #right header{position:relative;z-index:1;border-bottom-color:#ffffff1a}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tools{border-bottom-color:#ffffff1a}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tools input#filter{background:#ffffff12;border-color:#ffffff24;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff2e}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .chip{background:#ffffff10;border-color:#ffffff26;box-shadow:inset 0 1px 0 #ffffff2e}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp>.gh{background:transparent;position:static}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess{transition:background .2s,box-shadow .2s,transform .2s}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess:hover{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff3d,0 6px 18px #0003;transform:translateY(-1px)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .sess.active{background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 26%,transparent),#ffffff10);box-shadow:inset 0 1px 0 #ffffff55,inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 8px 22px #0004}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .grp.libgrp{background:#ffffff0f;border-color:#ffffff30;box-shadow:inset 0 1px 0 #ffffff40}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #sys{border-top-color:#ffffff1a;background:#ffffff08}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tree .node{border-radius:10px;transition:background .2s,box-shadow .2s}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tree .node:hover{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff3d}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) #tree{padding-bottom:110px}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .vres{display:none}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk{display:block;pointer-events:none;filter:drop-shadow(0 5px 8px #0007)}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.bot{width:34px;height:34px;flex:none;transform:rotate(9deg);margin-right:2px}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.holo{position:absolute;right:16px;bottom:16px;width:78px;height:78px;border-radius:50%;transform:rotate(-12deg);display:grid;place-content:center;text-align:center;border:3px solid #fff;
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side{margin-right:4px}:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #right{margin-left:4px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #side header,:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #right header{position:relative;z-index:1;border-bottom-color:#ffffff1a}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #tools{border-bottom-color:#ffffff1a}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #tools input#filter{background:#ffffff12;border-color:#ffffff24;border-radius:999px;box-shadow:inset 0 1px 0 #ffffff2e}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .chip{background:#ffffff10;border-color:#ffffff26;box-shadow:inset 0 1px 0 #ffffff2e}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp>.gh{background:transparent;position:static}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess{transition:background .2s,box-shadow .2s,transform .2s}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess:hover{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff3d,0 6px 18px #0003;transform:translateY(-1px)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .sess.active{background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 26%,transparent),#ffffff10);box-shadow:inset 0 1px 0 #ffffff55,inset 0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 8px 22px #0004}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .grp.libgrp{background:#ffffff0f;border-color:#ffffff30;box-shadow:inset 0 1px 0 #ffffff40}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #sys{border-top-color:#ffffff1a;background:#ffffff08}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #tree .node{border-radius:10px;transition:background .2s,box-shadow .2s}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #tree .node:hover{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff3d}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) #tree{padding-bottom:110px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .vres{display:none}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .gstk{display:block;pointer-events:none;filter:drop-shadow(0 5px 8px #0007)}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .gstk.bot{width:34px;height:34px;flex:none;transform:rotate(9deg);margin-right:2px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .gstk.holo{position:absolute;right:16px;bottom:16px;width:78px;height:78px;border-radius:50%;transform:rotate(-12deg);display:grid;place-content:center;text-align:center;border:3px solid #fff;
   background:conic-gradient(from 40deg,#7ff7ff,#b79bff,#ff8fd0,#ffe08a,#8effc9,#7ff7ff);animation:gHolo 9s linear infinite}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.holo span{font:700 26px/1 var(--display);color:#0b1030;letter-spacing:-.02em}
-:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) .gstk.holo i{font:600 6.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#0b1030;margin-top:3px}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .gstk.holo span{font:700 26px/1 var(--display);color:#0b1030;letter-spacing:-.02em}
+:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) .gstk.holo i{font:600 6.5px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#0b1030;margin-top:3px}
 @keyframes gHolo{to{filter:drop-shadow(0 5px 8px #0007) hue-rotate(360deg)}}
-@media (max-width:800px){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"]) :is(#side,#right){margin:0;border-radius:0}}
+@media (max-width:800px){:root:is([data-theme="horizon"],[data-theme="aurora"],[data-theme="nexus"],[data-theme="zodiac"]) :is(#side,#right){margin:0;border-radius:0}}
 @media (prefers-reduced-motion:reduce){.gstk.holo{animation:none}}
 /* ---- composer extras: quick prompts, effort, context meter, queued notice ---- */
 #quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 8px;align-items:center}
@@ -895,7 +906,7 @@ body:not(.busy) :is(#sideBot,#sideOrb){opacity:.72;transition:opacity .6s}
 :root[data-theme="nexus"] #side{background-color:color-mix(in srgb,var(--bg) 60%,transparent)}
 :root:is([data-theme="horizon"],[data-theme="aurora"]) #side{
   background-color:color-mix(in srgb,var(--bg) 80%,transparent)}
-:root:is([data-theme="nexus"],[data-theme="horizon"],[data-theme="aurora"]) #side .sess.active:not(.waiting){
+:root:is([data-theme="nexus"],[data-theme="horizon"],[data-theme="aurora"],[data-theme="zodiac"]) #side .sess.active:not(.waiting){
   background-color:color-mix(in srgb,var(--bg) 68%,transparent)}
 #side .sess.hiddenrow .t{font-style:italic}
 #side .sess .m,#side .sess .m .sub,#side .sr .m{
@@ -1088,11 +1099,11 @@ body.split #main.viewing{grid-template-columns:minmax(0,1fr) clamp(280px,var(--v
 }
 /* Use the widest possible message, not just its prose, when budgeting both margins.
    No width transition: resizing the sidebar must move the figures immediately. */
-:root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){
+:root:is([data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) :is(#sideBot,#sideOrb){
   width:clamp(0px,calc((100cqw - var(--column))/2 - 24px),330px);max-height:80dvh;overflow:hidden;transition:none}
 body.files #main :is(#sideBot,#sideOrb){display:none!important}
 @container main (max-width:1179px){
-  :root[data-theme="nexus"] #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}
+  :root:is([data-theme="nexus"],[data-theme="zodiac"]) #main:not(:has(#empty)) :is(#sideBot,#sideOrb){display:none}
 }
 
 /* Welcome queue. Long lists scroll within the space of three rows. */
@@ -1130,6 +1141,252 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
   #heroWaitList time{grid-area:1/2/3}
   #heroWaitList button::after{grid-area:1/3/3}
 }
+/* Zodiac • the sky fills the chat. The dial is sized against the usable column. */
+:root[data-theme="zodiac"] #scene{
+  position:absolute;inset:0;width:auto;overflow:hidden;
+  background:radial-gradient(ellipse 34% 51% at 73% 44%,#53408b66 18%,transparent 95%),
+    radial-gradient(ellipse 50% 25% at 92% 23%,#5537bd66,transparent),
+    radial-gradient(ellipse 55% 33% at 44% 68%,#49267f66,transparent),
+    radial-gradient(ellipse 57% 49% at 14% 0%,#29246888,transparent),var(--bg)}
+:root[data-theme="zodiac"] body.nosb #scene{width:auto}
+:root[data-theme="zodiac"] #scene::before{
+  content:"";position:absolute;inset:-15%;transform:rotate(-28deg);
+  background:radial-gradient(ellipse 55% 4% at 52% 56%,#a173ff19,transparent),
+    radial-gradient(ellipse 42% 13% at 64% 54%,#856bff32,transparent),
+    radial-gradient(ellipse 26% 8% at 25% 52%,#568bff24,transparent),
+    radial-gradient(ellipse 18% 7% at 79% 60%,#9bcfff3d,transparent)}
+:root[data-theme="zodiac"] #zodiacSky{position:absolute;inset:0;opacity:.78;
+  mask-image:linear-gradient(90deg,#0007 0 42%,#000 62%)}
+@container main (max-width:759px){
+  :root[data-theme="zodiac"] #zodiacSky{opacity:.45;mask-image:none}
+}
+:root[data-theme="zodiac"] #scene #zodiacDial{
+  position:absolute;overflow:visible;top:54px;right:max(1cqw,50cqw - 720px);
+  width:min(51cqw,755px);height:calc(100% - 222px)}
+:root[data-theme="zodiac"] #main:not(:has(#empty)) #scene{opacity:.67;filter:none}
+:root[data-theme="zodiac"] #main:not(:has(#empty)) #zodiacDial{inset:-33% -10%;width:120%;height:156%;opacity:.15}
+:root[data-theme="zodiac"] #main:not(:has(#empty)) #zPilot{display:none}
+:root[data-theme="zodiac"] .z-name{font:600 14px var(--mono);letter-spacing:1.35px;fill:var(--muted);dominant-baseline:central}
+:root[data-theme="zodiac"] .z-degree{font:500 13px var(--mono);letter-spacing:.5px;fill:var(--acc-text);dominant-baseline:central}
+:root[data-theme="zodiac"] .z-sector.current .z-wedge{fill:url(#zActive);stroke:var(--acc);stroke-width:2}
+:root[data-theme="zodiac"] .z-sector.current .z-lines{stroke-width:2.3}
+:root[data-theme="zodiac"] .z-sector.current .z-name{fill:var(--acc-text)}
+:root[data-theme="zodiac"] .z-sector.current :is(.z-chart,.z-symbol){filter:drop-shadow(0 0 5px #ffbf51)}
+:root[data-theme="zodiac"] .z-house.current{color:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}
+:root[data-theme="zodiac"] #zodiacMini{display:none;--z-labels:none;--z-magnify:1.32;--z-weight:3.4}
+@container main (min-width:760px){
+  :root[data-theme="zodiac"] #main:has(#heroClock) .z-vernier{animation:stageOrbit 180s linear infinite}
+  :root[data-theme="zodiac"] #main:has(#heroClock) .z-hover{animation:sbotHover 5.6s ease-in-out infinite}
+}
+
+/* Keep the controls on clear sky, with the date, clock and sign sharing a header. */
+:root[data-theme="zodiac"] #log:has(#heroClock){display:flex;flex-direction:column;padding-block:16px 24px}
+:root[data-theme="zodiac"] #empty:has(#heroClock){
+  flex:none;width:min(45cqw,640px);max-width:none;margin:auto 0 auto max(1.3cqw,50cqw - 704px);
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:17px}
+:root[data-theme="zodiac"] #empty>*{grid-column:1/-1;min-width:0}
+:root[data-theme="zodiac"] #empty:has(#heroClock)>*{margin:0}
+:root[data-theme="zodiac"] #empty .eyebrow{color:var(--z-ice);letter-spacing:.14em;line-height:1.5}
+:root[data-theme="zodiac"] #empty .eyebrow i{background:var(--ok);box-shadow:0 0 10px var(--ok);transform:rotate(45deg)}
+:root[data-theme="zodiac"] #empty #heroClock{
+  grid-column:1;line-height:1;font-size:clamp(54px,7.25cqw,110px);font-weight:600;letter-spacing:-.055em;
+  color:var(--fg);text-shadow:0 0 24px #baaaff5c;animation:none;white-space:nowrap}
+:root[data-theme="zodiac"] #heroClock small{color:var(--acc);font:500 .37em var(--mono);margin-left:.32em}
+:root[data-theme="zodiac"] #empty #zodiacPlate{
+  grid-column:2;justify-self:end;display:flex;align-items:center;gap:10px;padding:9px 15px 9px 10px;
+  color:var(--acc);background:linear-gradient(122deg,#ffce711c,#d3a6ff0c),var(--panel);
+  border:1px solid var(--acc-border);border-radius:36px 14px 14px 36px;
+  box-shadow:inset 0 1px #fff2,0 6px 20px #0003;white-space:nowrap;text-shadow:none}
+:root[data-theme="zodiac"] #zodiacPlate svg{width:42px;height:42px;filter:drop-shadow(0 0 5px #ffc36348)}
+:root[data-theme="zodiac"] #zodiacPlate b{font:600 14px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+:root[data-theme="zodiac"] #zodiacPlate small{display:block;font:12px/1.5 var(--sans);color:var(--muted)}
+:root[data-theme="zodiac"] #empty .tile{
+  background:linear-gradient(145deg,#b8a4ff14,transparent),color-mix(in srgb,var(--panel) 92%,transparent);
+  border-color:var(--line-strong);padding:14px 12px}
+:root[data-theme="zodiac"] #empty .tile span{letter-spacing:.08em;font-size:11px}
+:root[data-theme="zodiac"] #empty .tile.n.hot b{color:var(--attention)}
+:root[data-theme="zodiac"] #empty .tile.n.hot{border-color:color-mix(in srgb,var(--attention) 70%,var(--line))}
+:root[data-theme="zodiac"] #heroWaiting{background:var(--panel)}
+:root[data-theme="zodiac"] #heroWaiting h2{background:color-mix(in srgb,var(--attention) 7%,transparent)}
+:root[data-theme="zodiac"] #heroWaitList button{gap:8px;padding-inline:12px}
+:root[data-theme="zodiac"] #heroWaitList time{min-width:4ch}
+:root[data-theme="zodiac"] #heroWaitList b{font-size:13.5px}
+:root[data-theme="zodiac"] #empty .acts{gap:8px}
+:root[data-theme="zodiac"] #empty .acts button{padding-inline:14px}
+:root[data-theme="zodiac"] #empty .stk.tape{margin-left:0;transform:rotate(-1.5deg);line-height:1.15;letter-spacing:.08em;padding-inline:11px;font-size:11px}
+:root[data-theme="zodiac"] #empty .stk.tape.hot{background-color:var(--attention);color:var(--on-attention)}
+:root[data-theme="zodiac"] #heroCrew .cw{background:var(--panel);max-width:min(100%,225px)}
+:root[data-theme="zodiac"] #empty .keys{font-size:12px;line-height:2.1;text-wrap:balance}
+:root[data-theme="zodiac"] #empty kbd{padding-inline:4px}
+@container main (max-width:1050px){
+  :root[data-theme="zodiac"] #empty #zodiacPlate{gap:6px;padding:6px 10px 6px 6px}
+  :root[data-theme="zodiac"] #zodiacPlate svg{width:35px;height:35px}
+  :root[data-theme="zodiac"] #zodiacPlate b{font-size:12px}
+  :root[data-theme="zodiac"] #zodiacPlate small{font-size:10.5px}
+  :root[data-theme="zodiac"] #empty .tile span{font-size:10px;letter-spacing:.04em}
+  :root[data-theme="zodiac"] #empty .acts button{padding-inline:10px}
+  :root[data-theme="zodiac"] #empty .stk.tape{font-size:10px;letter-spacing:.05em}
+}
+@container main (max-width:759px){
+  :root[data-theme="zodiac"] #main:has(#empty) #zodiacDial{visibility:hidden}
+  :root[data-theme="zodiac"] #empty:has(#heroClock){
+    width:min(100%,666px);margin:auto;grid-template-columns:minmax(0,1fr) min(39cqw,230px);row-gap:12px}
+  :root[data-theme="zodiac"] #empty .eyebrow{grid-column:1;align-self:end;letter-spacing:.1em}
+  :root[data-theme="zodiac"] #empty #heroClock{font-size:clamp(42px,11cqw,81px)}
+  :root[data-theme="zodiac"] #empty #zodiacPlate{grid-column:1;justify-self:start;align-self:start}
+  :root[data-theme="zodiac"] #empty #zodiacMini{display:block;grid-column:2;grid-row:1/4;width:100%;overflow:visible;justify-self:end}
+  :root[data-theme="zodiac"] #empty:has(#heroWaiting:not([hidden])) #zodiacMini{max-width:clamp(155px,100dvh - 665px,230px)}
+}
+@container main (max-width:535px){
+  :root[data-theme="zodiac"] #empty:has(#heroClock){grid-template-columns:minmax(0,1fr) 47%;padding:0}
+  :root[data-theme="zodiac"] #empty .eyebrow{grid-column:1/-1;font-size:10px;letter-spacing:.07em}
+  :root[data-theme="zodiac"] #empty #heroClock{font-size:13.2cqw;align-self:end}
+  :root[data-theme="zodiac"] #empty #zodiacMini{grid-row:2/4}
+  :root[data-theme="zodiac"] #empty .tile{padding:10px 8px;border-radius:12px}
+  :root[data-theme="zodiac"] #empty .tiles{gap:6px}
+  :root[data-theme="zodiac"] #empty .tile span{font-size:9px;line-height:1.35}
+  :root[data-theme="zodiac"] #empty .acts{gap:6px}
+  :root[data-theme="zodiac"] #empty .acts button{flex:auto;height:44px;padding-inline:9px}
+  :root[data-theme="zodiac"] #empty .acts button.primary{font-size:11px;letter-spacing:.04em}
+  :root[data-theme="zodiac"] #empty .stk.tape{padding-inline:8px;letter-spacing:.04em}
+  :root[data-theme="zodiac"] #log:has(#heroClock){padding-block:8px 10px}
+  :root[data-theme="zodiac"] #empty .keys{font-size:11px}
+  :root[data-theme="zodiac"] #heroWaitList button{row-gap:0}
+}
+@media (max-height:825px){
+  :root[data-theme="zodiac"] #log:has(#heroClock){padding-block:8px}
+  :root[data-theme="zodiac"] #empty:has(#heroClock){row-gap:8px}
+  :root[data-theme="zodiac"] #empty .tile{padding-block:9px}
+  :root[data-theme="zodiac"] #empty .tile span{margin-top:4px}
+  :root[data-theme="zodiac"] #empty .keys{line-height:1.7}
+}
+@media (min-width:601px) and (max-height:780px){
+  :root[data-theme="zodiac"] #empty #heroClock{font-size:clamp(48px,9dvh,69px)}
+  :root[data-theme="zodiac"] #empty .tile b{font-size:30px}
+}
+@container main (min-width:760px) and (max-width:909px){
+  :root[data-theme="zodiac"] #empty:has(#heroClock){margin-left:0;padding-right:0}
+  :root[data-theme="zodiac"] #empty .eyebrow{letter-spacing:.1em}
+  :root[data-theme="zodiac"] #empty #heroClock{font-size:7cqw}
+  :root[data-theme="zodiac"] #heroWaitList button{grid-template-columns:minmax(0,1fr) auto 14px;row-gap:0;line-height:1.25;padding-block:5px}
+  :root[data-theme="zodiac"] #heroWaitList span{grid-area:2/1}
+  :root[data-theme="zodiac"] #heroWaitList time{grid-area:1/2/3}
+  :root[data-theme="zodiac"] #heroWaitList button::after{grid-area:1/3/3}
+  :root[data-theme="zodiac"] #empty .tiles{gap:6px}
+  :root[data-theme="zodiac"] #empty .tile{padding-inline:7px}
+  :root[data-theme="zodiac"] #empty .tile span{font-size:9.5px;letter-spacing:.02em}
+  :root[data-theme="zodiac"] #empty .acts button{padding-inline:9px}
+  :root[data-theme="zodiac"] #empty .acts button.primary{font-size:11px;letter-spacing:.04em}
+  :root[data-theme="zodiac"] #empty .acts{gap:6px}
+  :root[data-theme="zodiac"] #empty .stk.tape{padding-inline:8px;letter-spacing:.02em}
+  :root[data-theme="zodiac"] #empty .keys{font-size:11px;line-height:1.55}
+  :root[data-theme="zodiac"] #empty kbd{padding-inline:3px}
+}
+
+/* Indigo glass, with a separate orange signal for all input requests. */
+:root[data-theme="zodiac"] :is(#side,#right){
+  background:linear-gradient(150deg,#40316866,transparent 33%,transparent 76%,#53408b38),
+    color-mix(in srgb,var(--panel) 92%,transparent);border-color:#9283c166;
+  box-shadow:inset 0 1.5px 0 #fff3,inset 0 0 24px #c7abff0a,0 16px 48px #03020fa3}
+:root[data-theme="zodiac"] #side .sess.active:not(.waiting){
+  background:linear-gradient(115deg,#ffe29920,#b6a2ff0a),var(--panel)}
+:root[data-theme="zodiac"] #side .sess.waiting{background:color-mix(in srgb,var(--attention) 10%,var(--panel))}
+:root[data-theme="zodiac"] #side .sess.waiting:is(:hover,:focus-within){background:color-mix(in srgb,var(--attention) 13%,var(--panel))}
+:root[data-theme="zodiac"] #side .sess.waiting.active::before{background:var(--attention);box-shadow:0 0 10px var(--attention)}
+:root[data-theme="zodiac"] #side .sess.waiting.active{box-shadow:inset 0 0 0 1px var(--attention)}
+:root[data-theme="zodiac"] #side .sess .dot.busy{background:var(--ok)}
+:root[data-theme="zodiac"] #side .sess:not(.waiting) .state{color:var(--ok)}
+:root[data-theme="zodiac"] .grp.pinnedgrp>.gh b{color:var(--acc)}
+:root[data-theme="zodiac"] #side .chip.on{background:var(--acc-soft);border-color:var(--acc-border)}
+:root[data-theme="zodiac"] :is(#tree,#cmdpop) :is(.fi,.fi span){color:var(--z-ice)!important}
+:root[data-theme="zodiac"] #tree .node .st:is(.M,.dot){color:var(--acc)}
+:root[data-theme="zodiac"] :is(.chip .n,.grp.hiddengrp>.gh,.msg.meta_user,.act>summary .tools,#logsBtn.off,.msg.user.pending){opacity:1}
+:root[data-theme="zodiac"] :is(input,textarea)::placeholder{color:var(--dim);opacity:1}
+:root[data-theme="zodiac"] :is(#side,#right) .gstk.bot circle{fill:var(--ok)}
+:root[data-theme="zodiac"] .gstk.holo{
+  background:conic-gradient(from 40deg,var(--acc),var(--z-violet),var(--ok),var(--fg),var(--acc));
+  border-color:var(--acc-text);box-shadow:inset 0 0 0 2px var(--panel),inset 0 0 0 5px #fff7;animation:none}
+:root[data-theme="zodiac"] .gstk.holo :is(span,i){color:var(--bg)}
+:root[data-theme="zodiac"] .atlas-sticker [fill="#55e5ff"]{fill:var(--acc)}
+:root[data-theme="zodiac"] .atlas-sticker [fill="#16b2df"]{fill:var(--z-brass)}
+:root[data-theme="zodiac"] .atlas-sticker [fill="#137dad"]{fill:var(--line-strong)}
+:root[data-theme="zodiac"] #top{background:color-mix(in srgb,var(--bg) 87%,transparent);border-color:var(--line)}
+:root[data-theme="zodiac"] #themeBtn{color:var(--acc)}
+:root[data-theme="zodiac"] #themeMenu{overflow:auto;max-height:calc(100dvh - 86px)}
+:root[data-theme="zodiac"] :is(#ask,#term,#termBtn.waiting,#termWait){
+  --busy:var(--attention);--busy-soft:#321e2a;--busy-border:#94543c}
+:root[data-theme="zodiac"] #top #termBtn.waiting{animation:none}
+:root[data-theme="zodiac"] #hint:not(:empty){background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:3px 10px 2px}
+:root[data-theme="zodiac"] #compose .card{background:var(--panel);box-shadow:inset 0 1px #ffffff10,0 10px 35px #02001880;animation:none}
+:root[data-theme="zodiac"] #compose .card:focus-within{border-color:var(--acc);box-shadow:0 0 20px #ffdf8a1f}
+:root[data-theme="zodiac"] #compose .bar select.pill:disabled{opacity:1;color:var(--subtle);background-color:var(--panel)}
+:root[data-theme="zodiac"] .msg .av.human{color:var(--on-acc);background:var(--acc)}
+:root[data-theme="zodiac"] :is(.msg.assistant,#viewer) :is(code,pre){color:var(--code-fg)}
+:root[data-theme="zodiac"] #viewer a{color:var(--acc-text);text-underline-offset:2px}
+:root[data-theme="zodiac"] #viewer .s{color:var(--ok)}
+:root[data-theme="zodiac"] #viewer .k{color:var(--z-violet)}
+:root[data-theme="zodiac"] #viewer .n{color:var(--acc)}
+:root[data-theme="zodiac"] #viewer .d{color:var(--err)}
+:root[data-theme="zodiac"] table.md th{background:var(--raised);color:var(--acc-text)}
+:root[data-theme="zodiac"] dialog{border-color:var(--line-strong)}
+:root[data-theme="zodiac"] dialog label span{opacity:1!important}
+:root[data-theme="zodiac"] dialog textarea{background:var(--code-bg);border:1px solid var(--line-strong);color:var(--fg);padding:8px;border-radius:var(--r-sm)}
+:root[data-theme="zodiac"] #live .cur::after{animation:none}
+:root[data-theme="zodiac"] .msg:is(.note,.system,.thinking,.meta_user){background:color-mix(in srgb,var(--bg) 85%,transparent)}
+:root[data-theme="zodiac"] #ask.sent{opacity:.85}
+
+/* The stage and helper robots inherit the same star gold and ice light. */
+:root[data-theme="zodiac"] #stage{background:radial-gradient(ellipse at 50% 68%,#3b2b58,transparent 61%),var(--code-bg)}
+:root[data-theme="zodiac"] #stage .stage-badge{animation:none}
+:root[data-theme="zodiac"] #stage .stage-node:not(.active){color:var(--z-ice)}
+:root[data-theme="zodiac"] #stage .stage-eyes{fill:var(--ok);filter:drop-shadow(0 0 2px var(--ok))}
+:root[data-theme="zodiac"] #stage .stage-link{stroke:var(--z-ice)}
+:root[data-theme="zodiac"] #stage .active .stage-link{stroke:var(--acc)}
+:root[data-theme="zodiac"] #stage .floor,:root[data-theme="zodiac"] #stage .sparks i{animation:none}
+:root[data-theme="zodiac"] #stage :is([href="#stageTraces"],.stage-arc){display:none}
+@container (max-width:910px){:root[data-theme="zodiac"] #zStageCharts{display:none}}
+:root[data-theme="zodiac"] .rb .vz{fill:var(--bg)}
+:root[data-theme="zodiac"] .rb .ey{fill:var(--ok-text)}
+:root[data-theme="zodiac"] :is(#heroCrew,#stageSubs) :nth-child(3n) .rb{color:var(--z-violet)}
+:root[data-theme="zodiac"] #stageSubs .sub b{background:var(--bg);position:absolute;top:calc(100% + 4px);margin:0;max-width:7.35cqw;overflow:hidden;text-overflow:ellipsis;letter-spacing:.035em;font-size:9px;padding-inline:3px}
+@container (max-width:700px){:root[data-theme="zodiac"] #stageSubs .sub b{display:none}}
+:root[data-theme="zodiac"] #stageSubs{inset-inline:-10%}
+@container (max-width:600px){:root[data-theme="zodiac"] #stageSubs{inset-inline:-26%}}
+:root[data-theme="zodiac"] :is(button,select,input,textarea,.msg.hl,#compose .card,#tree .node,#sys .bar i),
+:root[data-theme="zodiac"] #ctx i::after{transition:none}
+:root[data-theme="zodiac"] #side .sess{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){
+  :root[data-theme="zodiac"] *,:root[data-theme="zodiac"] *::before,:root[data-theme="zodiac"] *::after{animation:none!important;transition:none!important}
+}
+
+/* Refinish the navigator and neural core in place. All Nexus paint stays intact. */
+:root[data-theme="zodiac"] :is(#sbotPearl,#sbotShell,#sbotDigit) stop:nth-child(2){stop-color:#fff4dc}
+:root[data-theme="zodiac"] #sbotPearl stop:nth-child(3){stop-color:#e6dafa}
+:root[data-theme="zodiac"] #sbotPearl stop:nth-child(4){stop-color:#9d8ee0}
+:root[data-theme="zodiac"] :is(#sbotPearl,#sbotShell) stop:nth-child(5){stop-color:#52449a}
+:root[data-theme="zodiac"] :is(#sbotPearl,#sbotShell) stop:nth-child(6){stop-color:#9c82d3}
+:root[data-theme="zodiac"] :is(#sbotPearl,#sbotShell) stop:last-child{stop-color:var(--acc-text)}
+:root[data-theme="zodiac"] :is(#sbotInk,#sbotCobalt,#sbotLens,#sorbGlass) stop:first-child{stop-color:#513c92}
+:root[data-theme="zodiac"] :is(#sbotInk,#sbotCobalt,#sbotLens,#sorbGlass) stop:nth-child(2){stop-color:#281c5a}
+:root[data-theme="zodiac"] :is(#sbotInk,#sbotCobalt,#sbotLens,#sorbGlass) stop:nth-child(3){stop-color:var(--bg)}
+:root[data-theme="zodiac"] :is(#sbotInk,#sbotCobalt,#sbotLens,#sorbGlass) stop:nth-child(4){stop-color:#21174a}
+:root[data-theme="zodiac"] :is(#sbotInk,#sbotCobalt,#sbotLens,#sorbGlass) stop:nth-child(5){stop-color:#5c429c}
+:root[data-theme="zodiac"] :is(#sbotInk,#sbotCobalt,#sbotLens,#sorbGlass) stop:last-child{stop-color:var(--acc)}
+:root[data-theme="zodiac"] :is(#sbotAura,#sorbAura,#sbotStage,#sbotSteel,#sbotBeam) stop:not(:first-child){stop-color:#6442bf}
+:root[data-theme="zodiac"] :is(#sbotStage,#sbotBeam) stop:nth-child(2){stop-color:var(--z-violet)}
+:root[data-theme="zodiac"] :is(#sbotStage,#sbotSteel) stop:nth-child(even){stop-color:#2a1f59}
+:root[data-theme="zodiac"] :is(#sbotStage,#sbotSteel,#sbotBeam) stop:last-child{stop-color:var(--acc)}
+:root[data-theme="zodiac"] :is(#sbotStrip,#sbotEdge,#sorbTract,#sorbHot) stop{stop-color:var(--acc)}
+:root[data-theme="zodiac"] :is(#sbotStrip,#sbotEdge,#sorbTract) stop:nth-child(odd){stop-color:var(--z-brass)}
+:root[data-theme="zodiac"] :is(#sbotStrip,#sbotEdge,#sorbTract,#sorbHot) stop:first-child{stop-color:#fff9db}
+:root[data-theme="zodiac"] #sbotEar rect,:root[data-theme="zodiac"] #sbotLeg path[stroke="#79f5ff"]{stroke:var(--acc)}
+:root[data-theme="zodiac"] #sbotEar rect:nth-child(2){fill:url(#zMetal)}
+:root[data-theme="zodiac"] #sbotLeg path[fill="url(#sbotShell)"]{fill:url(#zMetal)}
+:root[data-theme="zodiac"] #zNavigator [stroke="#bff4ff"]{stroke:var(--acc)}
+:root[data-theme="zodiac"] #sideOrb :is(.sorb-arc,.sorb-orbit,.sorb-pulse){display:none;animation:none}
+:root[data-theme="zodiac"] #sideOrb text{fill:var(--acc-text)}
+:root[data-theme="zodiac"] #sideOrb [stroke="url(#sorbRim)"]{stroke:url(#zMetal)}
+
 </style>
 </head>
 <body>
@@ -1201,7 +1458,127 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 <ellipse cy="66" rx="92" ry="24" fill="none" stroke="#bff4ff" stroke-opacity=".7" stroke-width="1.5" transform="rotate(-18 0 66)"/><circle cx="-84" cy="92" r="4" fill="#ff7ac8"/><circle cx="80" cy="38" r="4" fill="#fff"/></g>
 <g fill="none" stroke="#bff4ff" stroke-opacity=".75" stroke-width="2"><circle cx="118" cy="-100" r="30"/><path d="M106 -100a12 14 0 0 1 24 0a12 14 0 0 1 -24 0M118 -114v28M108 -104h8M120 -96h8"/><path d="M88 -100H66V-62" stroke-opacity=".4"/><g class="nxpanel" transform="translate(-236 -10) skewY(5)"><rect width="132" height="88" rx="6" fill="#0b1140" fill-opacity=".5"/><path d="M12 16h44M12 26h28" stroke-opacity=".6"/><path d="M14 70l22-14 18 8 24-26 22 10 20-30" stroke="#ffb14d" stroke-width="3" stroke-linejoin="round"/><path d="M110 14l10 4-4 10" stroke="#ffb14d" stroke-width="3"/></g><path class="nxpanel" d="M-104 44H-72" stroke-opacity=".4"/><circle cx="96" cy="20" r="15" stroke="#ffb14d" stroke-width="7" stroke-dasharray="5 4.4" class="spin"/><circle cx="96" cy="20" r="5" stroke="#ffb14d"/></g></g>
 <g class="ann" fill="#dff8ff" fill-opacity=".8" font-family="JetBrains Mono,monospace" font-size="12" letter-spacing="2"><text x="1110" y="716">AGENT-01 // ONLINE</text><text x="262" y="726" font-size="11">GRID 07 // ORCHESTRATION PLANE</text></g>
-</svg></div>
+</svg>
+    <!-- Zodiac's sky is independent of the instrument, so stars stay the same size on a phone. -->
+    <svg class="sc-zodiac" id="zodiacSky" aria-hidden="true">
+      <defs>
+        <radialGradient id="zIce">
+          <stop stop-color="#fff"/><stop offset=".13" stop-color="var(--ok)" stop-opacity=".8"/>
+          <stop offset=".42" stop-color="#6287ff" stop-opacity=".32"/><stop offset="1" stop-color="#8462e9" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="zFlare">
+          <stop stop-color="#fff"/><stop offset=".12" stop-color="#fff4bf"/><stop offset=".35" stop-color="#ffc667" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#ffac57" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="zMetal" x1="0" y1="0" x2=".75" y2="1">
+          <stop stop-color="#c58745"/><stop offset=".18" stop-color="#fff6d0"/><stop offset=".35" stop-color="#d5a258"/>
+          <stop offset=".51" stop-color="#fff1b9"/><stop offset=".68" stop-color="#af733b"/>
+          <stop offset=".87" stop-color="#ffe69a"/><stop offset="1" stop-color="#ae733b"/>
+        </linearGradient>
+        <path id="zRay" d="M0-10Q.65-.8 8 0Q.65.8 0 10Q-.65.8-8 0Q-.65-.8 0-10Z" fill="currentColor"/>
+        <g id="zGlint"><circle r="17" fill="url(#zIce)"/><use href="#zRay" color="#fff"/><circle r="1.6" fill="white"/></g>
+        <g id="zSun"><circle r="20" fill="url(#zFlare)"/><use href="#zRay" color="#fff6d9"/><circle r="2.2" fill="white"/></g>
+        <pattern id="zDust" patternUnits="userSpaceOnUse" width="317" height="249">
+          <path stroke="#d4cbff" stroke-linecap="round" stroke-width="1.3" opacity=".53"
+            d="M9 28h.1M55 9h.1M65 89h.1M12 123h.1M38 153h.1M118 48h.1M131 63h.1M154 74h.1M218 58h.1M269 41h.1M250 113h.1M223 147h.1M289 119h.1M5 183h.1M81 153h.1M154 234h.1M113 164h.1M127 194h.1M300 197h.1M176 17h.1M178 89h.1M288 220h.1M270 166h.1M99 207h.1M32 222h.1M215 194h.1M213 122h.1M278 69h.1M196 165h.1M175 130h.1M68 122h.1M86 116h.1M255 17h.1M46 33h.1M169 182h.1M232 211h.1M144 115h.1M27 198h.1M300 241h.1M179 193h.1M251 164h.1"/>
+          <path stroke="#f8f5ff" stroke-linecap="round" stroke-width="1.9" opacity=".83"
+            d="M24 95h.1M67 225h.1M117 95h.1M193 32h.1M199 96h.1M265 192h.1M14 236h.1M151 202h.1M294 99h.1M51 178h.1M221 235h.1"/>
+        </pattern>
+        <pattern id="zStars" patternUnits="userSpaceOnUse" patternTransform="rotate(19)" width="663" height="493">
+          <use href="#zGlint" transform="translate(82 61) scale(.83)"/><use href="#zSun" transform="translate(423 99) scale(.62)"/>
+          <use href="#zGlint" transform="translate(541 316) scale(.54)"/><use href="#zSun" transform="translate(210 389) scale(.47)"/>
+          <use href="#zGlint" transform="translate(364 196) scale(.42)"/><use href="#zGlint" transform="translate(60 301) scale(.38)"/>
+          <path stroke="var(--ok)" stroke-width="2.4" stroke-linecap="round" opacity=".68"
+            d="M273 45h.1M255 145h.1M105 188h.1M305 321h.1M112 465h.1M382 228h.1M479 248h.1M479 412h.1M571 129h.1M609 233h.1M652 72h.1M631 486h.1"/>
+          <path stroke="var(--acc)" stroke-width="2.1" stroke-linecap="round" opacity=".8"
+            d="M46 147h.1M233 283h.1M603 196h.1M315 382h.1M176 16h.1M469 382h.1M619 43h.1M383 135h.1M561 482h.1M96 434h.1"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#zDust)" opacity=".82"/>
+      <rect width="100%" height="100%" fill="url(#zStars)" opacity=".58"/>
+    </svg>
+    <svg class="sc-zodiac" id="zodiacDial" viewBox="-406 -406 812 812" aria-hidden="true">
+      <defs>
+        <g id="zGlyphs"></g>
+        <radialGradient id="zDisc">
+          <stop stop-color="#19103a" stop-opacity=".28"/><stop offset=".46" stop-color="#191439" stop-opacity=".64"/>
+          <stop offset=".51" stop-color="#49316b" stop-opacity=".6"/><stop offset=".72" stop-color="#211947" stop-opacity=".38"/>
+          <stop offset=".82" stop-color="#312954" stop-opacity=".58"/><stop offset="1" stop-color="#0b0a25" stop-opacity=".85"/>
+        </radialGradient>
+        <radialGradient id="zLens" cx=".45" cy=".28" r=".73">
+          <stop stop-color="#7e66e1" stop-opacity=".5"/><stop offset=".58" stop-color="#201553" stop-opacity=".52"/>
+          <stop offset=".9" stop-color="#0a0925" stop-opacity=".8"/><stop offset="1" stop-color="#6a4dd1" stop-opacity=".48"/>
+        </radialGradient>
+        <linearGradient id="zActive" x2="0" y2="1">
+          <stop stop-color="#ffcf69" stop-opacity=".56"/><stop offset=".18" stop-color="#c58132" stop-opacity=".34"/>
+          <stop offset=".59" stop-color="#eb9a51" stop-opacity=".17"/><stop offset="1" stop-color="#ffdc88" stop-opacity=".04"/>
+        </linearGradient>
+        <linearGradient id="zOrbit">
+          <stop stop-color="#a390ff" stop-opacity="0"/><stop offset=".32" stop-color="#bf99ff" stop-opacity=".45"/>
+          <stop offset=".7" stop-color="#88deff" stop-opacity=".28"/><stop offset="1" stop-color="#d1eaff" stop-opacity=".04"/>
+        </linearGradient>
+        <g id="zStar">
+          <circle r="7.7" fill="currentColor" opacity=".1"/><circle r="4.6" fill="currentColor" opacity=".25"/>
+          <circle r="2.8" fill="currentColor"/><circle r="1.6" fill="white"/>
+        </g>
+        <g id="zPrimary"><circle r="14" fill="url(#zIce)"/><use href="#zRay"/><use href="#zStar" transform="scale(1.35)"/></g>
+        <!-- One 30° sector between the inner circle and the scale. -->
+        <path id="zWedge" d="M-92.7-345.8A358 358 0 0 1 92.7-345.8L45.6-170A176 176 0 0 0-45.6-170Z"/>
+        <g id="zDivision">
+          <path d="M0-175V-359" stroke="var(--acc)" stroke-opacity=".45" stroke-width="1.2"/>
+          <path d="M0-353V-375M0-185V-165" stroke="var(--acc)" stroke-width="2"/>
+          <path d="M0-286l4 6-4 6-4-6Z" fill="var(--acc)"/>
+          <circle cy="-174" r="3" stroke="var(--acc)" fill="var(--panel)"/>
+        </g>
+        <g id="zPole">
+          <path d="M-57-374Q0-383 57-374M0-404V-373" stroke="url(#zMetal)" stroke-width="1.6" fill="none"/>
+          <path d="M-8-392L0-401 8-392 0-370Z" fill="var(--panel)" stroke="var(--acc)" stroke-width="1.6"/>
+          <path d="M-4-391L0-396 4-391 0-382Z" fill="var(--acc)"/>
+          <circle cy="-141" r="3.5" fill="var(--ok)"/>
+        </g>
+      </defs>
+      <!-- Broad, fixed orbital paths lead into the finely divided ecliptic. -->
+      <g fill="none" stroke="url(#zOrbit)">
+        <ellipse rx="1090" ry="429" transform="rotate(-23)" stroke-width="1.4"/>
+        <ellipse rx="1090" ry="442" transform="rotate(-23)" stroke-dasharray="2 8"/>
+        <ellipse rx="682" ry="397" transform="rotate(32)"/>
+        <ellipse rx="852" ry="278" transform="rotate(-34)" stroke-dasharray="9 6 1 6"/>
+        <circle r="425"/><circle r="470" stroke-dasharray="2 10"/>
+      </g>
+      <use href="#zSun" transform="translate(-385 -180) scale(1.6)"/>
+      <use href="#zGlint" transform="translate(-360 309) scale(1.3)"/>
+      <g id="zodiacWheel" text-anchor="middle">
+        <circle r="359" fill="url(#zDisc)" stroke="url(#zMetal)" stroke-width="2.1"/>
+        <g fill="none" stroke="url(#zMetal)">
+          <circle r="374" stroke-width=".9"/><circle r="354" stroke-width=".7" opacity=".68"/>
+          <circle r="365" pathLength="360" stroke-dasharray=".16 .84" stroke-width="5"/>
+          <circle r="365" pathLength="360" stroke-dasharray=".23 4.77" stroke-width="11"/>
+          <circle r="281" stroke-width=".9" opacity=".56"/>
+          <circle r="174" stroke-width="2"/><circle r="169"/>
+        </g>
+        <g id="zodiacSectors" color="var(--z-ice)"></g>
+        <circle r="159" fill="url(#zLens)" stroke="var(--z-violet)" stroke-opacity=".68"/>
+        <g fill="none" stroke="var(--ok)">
+          <circle r="163" pathLength="360" stroke-dasharray=".45 2.55" stroke-width="4" opacity=".62"/>
+          <circle class="z-vernier" r="154" pathLength="360" stroke-dasharray="50 13 10 17" stroke-width="2.4"/>
+          <circle r="141" stroke-dasharray="2 6" stroke-opacity=".6"/>
+        </g>
+        <use href="#zPole"/><use href="#zPole" transform="rotate(90)"/>
+        <use href="#zPole" transform="rotate(180)"/><use href="#zPole" transform="rotate(270)"/>
+        <use href="#zSun" transform="translate(0 -365) scale(1.6)"/>
+        <use href="#zGlint" transform="translate(-307 -212) scale(1.45)"/>
+        <use href="#zGlint" transform="translate(307 212) scale(1.35)"/>
+        <use href="#zSun" transform="translate(307 -212) scale(1.1)"/>
+        <use href="#zSun" transform="translate(-307 212)"/>
+        <g id="zPilot">
+          <ellipse cy="112" rx="96" ry="22" fill="url(#zIce)"/>
+          <ellipse cy="112" rx="75" ry="10" fill="none" stroke="var(--ok)" stroke-width="1.4"/>
+          <ellipse cy="112" rx="87" ry="14" fill="none" stroke="var(--acc)" stroke-dasharray="8 5"/>
+          <g class="z-hover"><use href="#zNavigator" transform="translate(-9 -128) scale(.65)"/></g>
+        </g>
+      </g>
+    </svg>
+    </div>
     <svg id="sideOrb" class="sc-nexus" viewBox="-170 -174 340 440" aria-hidden="true">
       <defs>
         <radialGradient id="sorbAura"><stop offset="0" stop-color="#5fe6ff" stop-opacity=".8"/><stop offset=".32" stop-color="#3f7dff" stop-opacity=".52"/><stop offset=".74" stop-color="#442cff" stop-opacity=".28"/><stop offset="1" stop-color="#3f7dff" stop-opacity="0"/></radialGradient>
@@ -1287,7 +1664,21 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
       </g>
       <g class="sorb-float">
         <circle r="168" fill="url(#sorbAura)"/>
-        <g transform="rotate(161)" fill="none" stroke-linecap="round">
+        <!-- A graduated brass ecliptic cradles the original neural glass. -->
+        <g display="var(--z-art,none)">
+          <circle r="143" fill="none" stroke="var(--panel)" stroke-width="30"/>
+          <circle r="143" fill="none" stroke="url(#zMetal)" stroke-width="32" opacity=".12"/>
+          <g fill="none" stroke="url(#zMetal)">
+            <circle r="158" stroke-width="3"/><circle r="128" stroke-width="2.5"/>
+            <circle r="155" pathLength="360" stroke-dasharray=".35 2.65" stroke-width="2.4"/>
+          </g>
+          <g id="zodiacBand" color="var(--acc)"></g>
+          <g fill="url(#zMetal)" stroke="var(--acc)">
+            <path d="M-5-159L0-166 5-159 0-157ZM-5 159L0 166 5 159 0 157Z"/>
+            <circle cx="-160" r="4"/><circle cx="160" r="4"/>
+          </g>
+        </g>
+        <g class="sorb-arc" transform="rotate(161)" fill="none" stroke-linecap="round">
           <use href="#sorbBand"/>
           <use href="#sorbTrack" stroke="#edffff" stroke-width="1.6" class="sorb-orbit"/>
           <use href="#sorbTrack" stroke="#fff" stroke-width="4.5" class="sorb-orbit sorb-charge"/>
@@ -1350,17 +1741,30 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <path d="M-75 88Q-14 141 69 94Q-13 131-75 88" fill="#71ecff"/>
         <path d="M-95 65C-67 110 33 121 91 70Q7 165-95 65" fill="#3f7dff" opacity=".44" filter="url(#sorbBlur)"/>
         <ellipse cy="116" rx="58" ry="12" fill="url(#sorbLight)"/>
-        <g transform="rotate(-19)" fill="none" stroke-linecap="round">
+        <g class="sorb-arc" transform="rotate(-19)" fill="none" stroke-linecap="round">
           <use href="#sorbBand"/>
           <use href="#sorbTrack" stroke="#edffff" stroke-width="1.6" class="sorb-orbit"/>
           <use href="#sorbTrack" stroke="#fff" stroke-width="4.5" class="sorb-orbit sorb-charge"/>
           <use href="#sorbStar" transform="translate(131 42) scale(1.35)" class="sorb-glow"/>
           <use href="#sorbStar" transform="translate(-152 27) scale(.88)"/>
         </g>
+        <g display="var(--z-art,none)" fill="none" stroke="url(#zMetal)" stroke-width="2.6">
+          <g transform="rotate(27)">
+            <path d="M0-126A96 126 0 0 1 0 126"/>
+            <path d="M0-126A96 126 0 0 0 0 126" stroke-width="1.4" opacity=".6"/>
+            <circle cy="-126" r="4.5" fill="var(--panel)"/><circle cy="126" r="4.5" fill="var(--panel)"/>
+          </g>
+          <g transform="rotate(-24)">
+            <path d="M-124 0A124 77 0 0 0 124 0" stroke-width="3.3"/>
+            <path d="M-124 0A124 72 0 0 0 124 0" stroke="var(--acc-text)" stroke-width=".9"/>
+            <use href="#zGlint" x="-92" y="52" stroke="none" class="sorb-glow"/>
+          </g>
+        </g>
       </g>
       <text y="238" text-anchor="middle" fill="#bff4ff" font-family="JetBrains Mono,monospace" font-size="16" font-weight="600" letter-spacing="3">NEURAL CORE</text>
     </svg>
-    <svg id="sideBot" class="sc-nexus" viewBox="-170 0 340 440" aria-hidden="true">
+    <!-- Shared paints stay available to the instrument when the margin robot is hidden. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <defs>
         <radialGradient id="sbotPearl" cx=".38" cy=".24" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".32" stop-color="#f8fdff"/><stop offset=".58" stop-color="#cfe5ff"/><stop offset=".76" stop-color="#8abaff"/><stop offset=".9" stop-color="#4574d6"/><stop offset=".96" stop-color="#54b5fb"/><stop offset="1" stop-color="#cbffff"/></radialGradient>
         <linearGradient id="sbotShell"><stop offset="0" stop-color="#e5fbff"/><stop offset=".12" stop-color="#83b8f7"/><stop offset=".25" stop-color="#e7f6ff"/><stop offset=".43" stop-color="#fff"/><stop offset=".62" stop-color="#c5e0ff"/><stop offset=".84" stop-color="#547ed4"/><stop offset=".95" stop-color="#356ab6"/><stop offset="1" stop-color="#8dfaff"/></linearGradient>
@@ -1404,6 +1808,8 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
           <path d="M0-18Q1-2 15 0Q1 2 0 18Q-1 2-15 0Q-1-2 0-18" fill="#fff"/>
         </g>
       </defs>
+    </svg>
+    <svg id="sideBot" class="sc-nexus" viewBox="-170 0 340 440" aria-hidden="true">
       <!-- Three machined tiers with a luminous surface under the feet. -->
       <ellipse cx="-5" cy="206" rx="159" ry="202" fill="url(#sbotAura)" opacity=".64"/>
       <ellipse cy="378" rx="168" ry="61" fill="url(#sbotAura)"/>
@@ -1431,7 +1837,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <circle cx="-113" cy="279" r="2"/><circle cx="-92" cy="311" r="1.3"/><circle cx="-121" cy="327" r="1.6"/>
         <circle cx="118" cy="296" r="1.8"/><circle cx="87" cy="318" r="2"/><circle cx="103" cy="339" r="1.2"/>
       </g>
-      <g class="sbot-body">
+      <g id="zNavigator" class="sbot-body">
         <use href="#sbotLeg"/>
         <use href="#sbotLeg" transform="scale(-1 1)"/>
         <!-- Shoulder bearings and relaxed left arm. -->
@@ -1458,6 +1864,13 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <path d="M-39 218Q-33 208-16 210M-41 227Q-40 247-30 263" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".78"/>
         <path d="M-33 227Q-34 213 0 214T33 227C30 264 24 278 0 279S-30 263-33 227Z" fill="url(#sbotCobalt)" stroke="url(#sbotEdge)" stroke-width="3"/>
         <path d="M-29 231Q-33 216 0 217T30 230Q-6 225-26 254Z" fill="url(#sbotReflection)"/>
+        <g display="var(--z-art,none)" fill="var(--acc)">
+          <path d="M-22 241L-6 234 2 244 20 237 10 253-4 261 2 244" fill="none" stroke="var(--acc)" stroke-width="1.7"/>
+          <circle cx="-22" cy="241" r="2.6"/><circle cx="-6" cy="234" r="2.2"/>
+          <circle cx="20" cy="237" r="2.7"/><circle cx="10" cy="253" r="2"/><circle cx="-4" cy="261" r="2.3"/>
+          <use href="#zSun" transform="translate(2 244) scale(.94)"/>
+          <path d="M-88 269Q-73 276-60 269M64 248Q77 248 85 237" fill="none" stroke="url(#zMetal)" stroke-width="6"/>
+        </g>
         
         <rect x="-28" y="176" width="56" height="30" rx="13" fill="url(#sbotInk)"/>
         <path d="M-23 200Q0 206 23 200" fill="none" stroke="#5fe6ff" stroke-width="2"/>
@@ -1477,8 +1890,16 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
           </g>
           <path d="M105 221Q98 214 107 207L125 208Q128 218 143 219C137 233 117 236 105 221Z" fill="url(#sbotPearl)" stroke="#a2eaff" stroke-width="1.5"/>
           <path d="M118 221C108 221 104 211 101 207Q96 201 100 198Q105 193 112 203L124 212" fill="url(#sbotPearl)" stroke="#78c8ff" stroke-width="1.6"/>
-          <use href="#sbotSpark" transform="translate(124 174)" class="sbot-beacon"/>
-          <use href="#sbotSpark" transform="translate(145 157) scale(.4)"/>
+          <use display="var(--z-spark,inline)" href="#sbotSpark" transform="translate(124 174)" class="sbot-beacon"/>
+          <use display="var(--z-spark,inline)" href="#sbotSpark" transform="translate(145 157) scale(.4)"/>
+          <g display="var(--z-art,none)" transform="translate(128 164)">
+            <circle r="26" fill="var(--panel)" fill-opacity=".88" stroke="url(#zMetal)" stroke-width="2.7"/>
+            <circle r="21.5" pathLength="36" fill="none" stroke="var(--acc)" stroke-dasharray=".35 2.65" stroke-width="4"/>
+            <ellipse rx="34" ry="9" transform="rotate(-26)" fill="none" stroke="var(--ok)" stroke-width="1.6"/>
+            <path d="M0-18L4-4 15 0 4 4 0 18-4 4-15 0-4-4Z" fill="url(#zMetal)"/>
+            <use href="#zSun" class="sbot-beacon"/>
+            <use href="#zGlint" transform="translate(24 -20) scale(.69)"/>
+          </g>
         </g>
         <g transform="rotate(-5 0 134)">
           <path d="M-3 60L-2 31H2L3 60Z" fill="url(#sbotShell)" stroke="#7bf4ff"/>
@@ -1500,6 +1921,13 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
           </g>
           <path d="M-10 149Q0 161 10 149" fill="none" stroke="#82faff" stroke-width="4.5" stroke-linecap="round"/>
           <path d="M-44 183Q-4 196 40 184" fill="none" stroke="#bff4ff" stroke-width="2" stroke-linecap="round"/>
+          <g display="var(--z-art,none)">
+            <path d="M-73 99Q-30 72 0 72T73 99Q39 85 0 86T-73 99" fill="url(#zMetal)"/>
+            <path d="M-11 76L0 62 11 76 0 89Z" fill="var(--panel)" stroke="url(#zMetal)" stroke-width="2.6"/>
+            <use href="#zSun" transform="translate(0 76) scale(.73)"/>
+            <path d="M-74 158L-68 165M-81 153L-76 161M74 158L68 165M81 153L76 161" stroke="var(--z-brass)" stroke-width="2.6"/>
+            <use href="#zSun" transform="translate(0 29) scale(1.25)"/>
+          </g>
         </g>
       </g>
     </svg>
@@ -1513,6 +1941,8 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
     <div id="log"><div id="empty"><svg class="stk bot" viewBox="0 0 120 120" aria-hidden="true"><defs><g id="stkBot"><path d="M57 36V18h6v18z"/><circle cx="60" cy="13" r="7"/><rect x="20" y="34" width="80" height="62" rx="16"/><rect x="9" y="54" width="13" height="22" rx="4"/><rect x="98" y="54" width="13" height="22" rx="4"/></g></defs>
 <use href="#stkBot" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><use href="#stkBot" style="fill:var(--acc)"/><circle cx="60" cy="13" r="4" style="fill:var(--ok)"/>
 <rect x="30" y="47" width="60" height="27" rx="11" fill="#10121f"/><circle cx="46" cy="60.5" r="6" style="fill:var(--ok)"/><circle cx="74" cy="60.5" r="6" style="fill:var(--ok)"/><path d="M46 84h6M57 84h6M68 84h6" stroke="#10121f" stroke-width="3" stroke-linecap="round"/></svg><div class="eyebrow"><i></i><span id="heroDate"></span></div><h1 id="heroClock">--:--</h1>
+      <div id="zodiacPlate" role="group" aria-label="Current tropical sign" hidden></div>
+      <svg id="zodiacMini" display="none" viewBox="-406 -406 812 812" aria-hidden="true"><use href="#zodiacWheel"/></svg>
       <section id="heroWaiting" aria-label="Sessions waiting for input" hidden>
         <h2>Needs input <small>Time observed</small></h2>
         <div id="heroWaitList"></div>
@@ -1611,6 +2041,9 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
             <svg viewBox="-140 0 280 166">
               <rect x="-660" width="1320" height="166" fill="url(#stageDots)" opacity=".18"/>
               <use href="#stageTraces"/><use href="#stageTraces" transform="scale(-1 1)"/>
+              <g id="zStageCharts" display="var(--z-art,none)" color="var(--z-ice)" opacity=".62">
+                <use id="zStageWest" x="-505" y="94"/><use id="zStageEast" x="505" y="94"/>
+              </g>
               <ellipse cy="105" rx="205" ry="102" fill="url(#stageGlow)" opacity=".36"/>
               <g fill="none" stroke="var(--acc)" stroke-width=".8">
                 <path opacity=".11" d="M-680 121H680M-680 127H680M-680 137H680M-680 154H680M-550 166l355-45M-390 166l248-45M-264 166l169-45M-160 166l102-45M550 166l-355-45M390 166l-248-45M264 166 95 121M160 166 58 121"/>
@@ -1626,7 +2059,19 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 
             <!-- Nested view boxes let the links span the column without stretching the icons. -->
             <svg viewBox="-300 0 600 166" preserveAspectRatio="none" fill="var(--acc)">
-              <path d="M-240 94Q-201 61-120 41Q0 5 120 41Q201 61 240 94" stroke="var(--acc)" stroke-opacity=".44" fill="none"/>
+              <path class="stage-arc" d="M-240 94Q-201 61-120 41Q0 5 120 41Q201 61 240 94" stroke="var(--acc)" stroke-opacity=".44" fill="none"/>
+              <g display="var(--z-art,none)" fill="var(--ok)">
+                <path d="M-240 94L-190.5 64.25-120 41-60 27.5 0 22 60 27.5 120 41 190.5 64.25 240 94"
+                  stroke="var(--acc)" stroke-opacity=".68" fill="none"/>
+                <path d="M-190.5 64.25L-216 21-268 48-292 37M-268 48L-240 94M190.5 64.25L210 30 246 52 277 23 293 41M246 52L240 94"
+                  stroke="currentColor" stroke-width=".8" stroke-opacity=".35" fill="none"/>
+                <circle cx="-216" cy="21" r="2"/><circle cx="-268" cy="48" r="1.7"/><circle cx="-292" cy="37" r="1.4"/>
+                <circle cx="210" cy="30" r="2"/><circle cx="246" cy="52" r="1.5"/><circle cx="277" cy="23" r="2"/><circle cx="293" cy="41" r="1.5"/>
+                <use href="#zGlint" transform="translate(-190.5 64.25) scale(.62)"/>
+                <use href="#zSun" transform="translate(-60 27.5) scale(.58)"/>
+                <use href="#zSun" transform="translate(60 27.5) scale(.58)"/>
+                <use href="#zGlint" transform="translate(190.5 64.25) scale(.62)"/>
+              </g>
               <g opacity=".85"><circle cx="-190.5" cy="64.25" r="1.8"/><circle cx="-60" cy="27.5" r="1.8"/>
                 <circle cx="60" cy="27.5" r="1.8"/><circle cx="190.5" cy="64.25" r="1.8"/></g>
             </svg>
@@ -2980,8 +3425,90 @@ $('#title').onclick=async()=>{const s=findSess(state.cur);if(!s)return;const v=p
   const name=v.trim();await setPrefs({names:{[state.cur]:name}});
   if(name&&s.control==='tmux'){try{await api('/api/send',{method:'POST',body:JSON.stringify({sid:state.cur,text:'/rename '+name})});}catch(e){}}
   setTimeout(refresh,800);};
+// One entry per month, starting with January's ingress. Each chart uses local
+// x,y star positions, with | separating the branches of the stick figure.
+const ZODIAC=[
+  {name:'Aquarius',day:20,glyph:'M-11-2l5-5 3 4 5-5 3 4 6-5M-11 7l5-5 3 4 5-5 3 4 6-5',
+    stars:'47,5 27,-7 9,-16 -7,-13 -17,-18 -30,-14|-17,-18 -14,-28|-30,-14 -37,2 -29,12 -40,30|-37,2 -13,9 -20,22 -8,31',bright:2},
+  {name:'Pisces',day:19,glyph:'M-7-10Q2 0-7 10M7-10Q-2 0 7 10M-10 0H10',
+    stars:'-21,-19 -27,-32 -20,-39 -12,-30 -21,-19 -30,3 -43,32 -20,24 4,13 21,6 30,-6 43,-5 49,6 38,14 26,13 21,6',bright:5},
+  {name:'Aries',day:21,glyph:'M0 10V-1C0-13-14-12-9-2M0-1C0-13 14-12 9-2',
+    stars:'-47,2 -26,-8 12,-17 36,-6 41,9 37,19',bright:2},
+  {name:'Taurus',day:20,glyph:'M-10-10C-6-10-7-4 0-4S6-10 10-10M7 3A7 7 0 1 1-7 3A7 7 0 1 1 7 3Z',
+    stars:'-39,-36 4,-7 13,2 22,14 8,14 -4,12 -49,-7|22,14 43,23 48,33',bright:5},
+  {name:'Gemini',day:21,glyph:'M-9-10Q0-7 9-10M-9 10Q0 7 9 10M-5-8V8M5-8V8',
+    stars:'-37,-21 -25,-8 -13,9 -18,19 -15,34|-13,9 7,27|-43,3 -25,-8 -4,-9 13,-19 36,-20|5,-33 13,-19 23,2 28,23|23,2 45,13',bright:0},
+  {name:'Cancer',day:21,glyph:'M10-8C5-11-9-10-10-3A3.5 3.5 0 1 0-3-3A3.5 3.5 0 0 0-10-3M-10 8C-5 11 9 10 10 3A3.5 3.5 0 1 0 3 3A3.5 3.5 0 0 0 10 3',
+    stars:'12,-38 3,-9 0,5 -31,32|0,5 32,29',bright:4},
+  {name:'Leo',day:23,glyph:'M-3 3A4 4 0 1 1-11 3A4 4 0 0 1-3 3C-3-2-8-10 1-10C12-10-1 10 6 10Q9 10 11 7',
+    stars:'43,-23 34,-32 18,-29 10,-11 22,3 26,24 -19,15 -47,24 -14,-5 10,-11|-14,-5 -19,15',bright:5},
+  {name:'Virgo',day:23,glyph:'M-11-8Q-9-10-8-6V6M-8-6Q-3-12-3-5V6M-3-5Q2-12 2-5V1Q2 8 11 10M2-1C11-15 15 3 0 10',
+    stars:'47,-23 26,-17 14,-2 5,18 -16,32|14,-2 -7,-14 -28,-10 -45,-22|-7,-14 -18,6 5,18|-18,6 -43,9|26,-17 19,-33',bright:4},
+  {name:'Libra',day:23,glyph:'M-10 8H10M-10 3H-4A6.3 6.3 0 1 1 4 3H10',
+    stars:'-30,-6 4,-34 38,-1 0,13 -30,-6|-30,-6 -37,19 -28,33|0,13 13,33',bright:2},
+  {name:'Scorpio',day:23,glyph:'M-11-8Q-9-10-8-6V7M-8-6Q-3-12-3-5V7M-3-5Q2-12 2-5V3Q2 9 10 6M6 4L11 6 8 10',
+    stars:'28,-36 24,-20 35,-11 44,-1|24,-20 11,-11 3,-5 -3,4 -6,26 -20,34 -35,30 -44,16 -39,7 -30,9',bright:5},
+  {name:'Sagittarius',day:22,glyph:'M-9 10L10-9M0-9H10V1M-8-2L3 9',
+    stars:'-22,-10 0,-32 21,-8 -22,-10 -15,24 15,28 21,-8 48,7 15,28|-22,-10 -40,-17 -48,1 -36,15 -15,24',bright:4},
+  {name:'Capricorn',day:22,glyph:'M-11-7Q-8-11-6-6L-4 3C-2-11 3-15 3-4V3C3 11 11 9 11 3C11-3 3-1 2 5Q1 9-4 11',
+    stars:'-46,-14 -30,-8 -4,-6 23,-11 43,-27 40,-13 29,3 9,26 -12,19 -33,3 -46,-14',bright:0}
+];
+function zodiacSign(date){
+  const month=date.getMonth();
+  return date.getDate()>=ZODIAC[month].day?month:(month+11)%12;
+}
+function zodiacChart({stars,bright},index){
+  const lines=stars.split('|').map(points=>`<polyline points="${points}"/>`).join('');
+  const nodes=[...new Set(stars.split(/[ |]/))].map((point,i)=>
+    `<use href="#${i===bright?'zPrimary':'zStar'}" transform="translate(${point})"/>`).join('');
+  return `<g id="zChart${index}" class="z-chart" transform="scale(.88)"><g class="z-lines" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--z-weight,1.8)">${lines}</g>${nodes}</g>`;
+}
+// Build this theme's SVG only when selected, and re-index it on a change
+// of sign. The active sector stays at the instrument's upper index mark.
+function updateZodiac(date){
+  const current=zodiacSign(date),sign=ZODIAC[current],sectors=$('#zodiacSectors');
+  if(sectors.dataset.sign===sign.name)return;
+  const glyph=i=>`<use href="#zGlyph${i}" style="scale:var(--z-magnify,1)"/>`;
+  if(!$('#zGlyphs').childElementCount)$('#zGlyphs').innerHTML=ZODIAC.map(({glyph},i)=>
+    `<path id="zGlyph${i}" d="${glyph}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join('');
+  const band=[],wheel=[],upright=a=>a>90&&a<270?180:0;
+  ZODIAC.forEach((s,i)=>{
+    const angle=(i-current+12)%12*30,active=i===current?' current':'';
+    // Ecliptic longitude starts at the March equinox (Aries).
+    const degrees=(i+10)%12*30;
+    wheel.push(`<g class="z-sector${active}" data-sign="${s.name}" transform="rotate(${angle})">
+      <use class="z-wedge" href="#zWedge" fill="${active?'url(#zActive)':'none'}"/>
+      <use href="#zDivision" transform="rotate(-15)"/>
+      <g color="${active?'var(--acc-text)':'currentColor'}" transform="translate(0 -234) rotate(${-angle})">${zodiacChart(s,i)}</g>
+      <g class="z-symbol" color="var(--acc)" transform="translate(0 -311) rotate(${-angle}) scale(1.43)">${glyph(i)}</g>
+      <text display="var(--z-labels,inline)" class="z-name" transform="translate(0 -343) rotate(${upright(angle)})">${s.name.toUpperCase()}</text>
+      <text display="var(--z-labels,inline)" class="z-degree" transform="rotate(-15) translate(0 -386) rotate(${upright(angle-15)})">${degrees}°</text>
+    </g>`);
+    band.push(`<g class="z-house${active}" transform="rotate(${angle})">
+      <path d="M0-132V-154" transform="rotate(-15)" stroke="var(--acc)" opacity=".52"/>
+      <g transform="translate(0 -143) rotate(${-angle}) scale(.87)">${glyph(i)}</g></g>`);
+  });
+  sectors.innerHTML=wheel.join('');
+  $('#zodiacBand').innerHTML=band.join('');
+  // The current constellation and its opposite flank the wide agent stage.
+  $('#zStageWest').setAttribute('href','#zChart'+current);
+  $('#zStageEast').setAttribute('href','#zChart'+((current+6)%12));
+  sectors.dataset.sign=sign.name;
+  const plate=$('#zodiacPlate');
+  if(plate){
+    const fmt=(m,d)=>new Date(2000,m,d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const range=fmt(current,sign.day)+' – '+fmt(current+1,ZODIAC[(current+1)%12].day-1);
+    plate.innerHTML=`<svg viewBox="-24 -24 48 48" aria-hidden="true">
+      <circle r="21" fill="var(--panel)" stroke="currentColor" stroke-opacity=".6"/>
+      <circle r="18" fill="none" stroke="currentColor" stroke-dasharray="1 3.71" opacity=".65"/>
+      <path d="M0-24l3 3-3 3-3-3ZM0 24l3-3-3-3-3 3Z" fill="currentColor"/>
+      ${glyph(current)}</svg><span><b>${sign.name}</b><small>${range}</small></span>`;
+  }
+}
+
 const THEMES=[
   ['nexus','Nexus',['#1b1060','#122a86','#4de1ff','#ff4da6']],
+  ['zodiac','Zodiac',['#09071a','#352b53','#ffe299','#84edff']],
   ['horizon','Horizon',['#15173a','#6a3f6c','#ff6f7d','#5fe3d6']],
   ['aurora','Aurora',['#030810','#0b3440','#4dffc3','#7db7ff']],
   ['flux','Flux',['#06080b','#10141b','#c8ff4d','#6fe0ff']],
@@ -2997,6 +3524,8 @@ const LIGHT_THEMES=new Set(['light','github-light']);
 function applyTheme(name){document.documentElement.dataset.theme=name==='dark'?'':name;localStorage.setItem('sc_theme',name);syncTheme();}
 function curTheme(){return document.documentElement.dataset.theme||'dark';}
 function syncTheme(){const t=curTheme();const th=THEMES.find(x=>x[0]===t)||THEMES[0];$('#themeBtn').innerHTML=`<span class="ic">${LIGHT_THEMES.has(t)?'☀':'☾'}</span><span class="tn"> ${esc(th[1])}</span>`;
+  const plate=$('#zodiacPlate');if(plate)plate.hidden=t!=='zodiac';
+  if(t==='zodiac')updateZodiac(new Date());
   const panel=getComputedStyle(document.documentElement).getPropertyValue('--panel').trim();document.querySelector('meta[name=theme-color]').setAttribute('content',panel||'#12151c');
   const m=$('#themeMenu');m.innerHTML=THEMES.map(([id,label,sw])=>`<div class="th ${id===t?'on':''}" data-t="${id}"><span class="sw">${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="nm">${label}</span>${id===t?'<span class="ck">✓</span>':''}</div>`).join('');
   m.querySelectorAll('.th').forEach(el=>el.onclick=()=>{applyTheme(el.dataset.t);m.classList.remove('open');});}
@@ -3157,8 +3686,10 @@ const BOT_SVG=`<svg viewBox="0 0 28 30" aria-hidden="true">
   <rect class="lg l1" x="9" y="25" width="3.4" height="5" rx="1"/><rect class="lg l2" x="15.6" y="25" width="3.4" height="5" rx="1"/>
 </svg>`;
 function heroClock(){
+  const d=new Date();
+  if(curTheme()==='zodiac')updateZodiac(d);
   const el=$('#heroClock');if(!el)return;
-  const d=new Date();el.innerHTML=pad2(d.getHours())+':'+pad2(d.getMinutes())+'<small>'+pad2(d.getSeconds())+'</small>';
+  el.innerHTML=pad2(d.getHours())+':'+pad2(d.getMinutes())+'<small>'+pad2(d.getSeconds())+'</small>';
   for(const time of document.querySelectorAll('#heroWaitList time')){
     const sec=Math.max(0,Math.floor((d-time.dataset.since)/1000));
     const age=sec<60?sec+'s':sec<3600?Math.floor(sec/60)+'m':sec<86400?Math.floor(sec/3600)+'h '+Math.floor(sec/60%60)+'m':Math.floor(sec/86400)+'d '+Math.floor(sec/3600%24)+'h';
