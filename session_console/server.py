@@ -38,7 +38,7 @@ PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(PKG_DIR, "static")
 CONFIG_DIR = os.environ.get("SESSION_CONSOLE_CONFIG") or os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "session_console")
 CACHE_DIR = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.join(HOME, ".cache")), "session_console")
-# the assistant ("Super Assistant") session runs in its own folder: CLAUDE.md there teaches it `session-console wiki …`
+# the assistant ("Chief of Staff") session runs in its own folder: CLAUDE.md there teaches it `session-console wiki …`
 ASSISTANT_DIR = os.environ.get("SESSION_CONSOLE_ASSISTANT_DIR") or os.path.join(CONFIG_DIR, "assistant")
 ASSISTANT_TEMPLATE = os.path.join(PKG_DIR, "assistant_template")
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
@@ -1851,11 +1851,11 @@ class Handler(BaseHTTPRequestHandler):
             fp = os.path.join(STATIC, name)
             if name != "index.html" and os.path.isfile(fp):
                 ctype = {"svg": "image/svg+xml", "png": "image/png", "webmanifest": "application/manifest+json",
-                         "json": "application/json", "css": "text/css", "js": "text/javascript"}.get(name.rsplit(".", 1)[-1], "application/octet-stream")
+                         "json": "application/json", "css": "text/css", "js": "text/javascript", "html": "text/html; charset=utf-8"}.get(name.rsplit(".", 1)[-1], "application/octet-stream")
                 with open(fp, "rb") as f:
                     data = f.read()
                 self.send_response(200); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(data)))
-                self.send_header("Cache-Control", "public, max-age=86400"); self.end_headers(); self.wfile.write(data)
+                self.send_header("Cache-Control", "no-cache" if name.endswith(".html") else "public, max-age=86400"); self.end_headers(); self.wfile.write(data)
                 return
             return self._send(404, {"error": "not found"})
         if not self._authed(q):
