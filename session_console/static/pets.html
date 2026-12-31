@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Session pets</title>
+<style>
+  :root {
+    --popup: #0c1234;
+    --fg: #eaf6ff;
+    --muted: #b9c8e6;
+    --acc: #4de1ff;
+    --busy: #ffc857;
+    --err: #ff5c8a;
+    --light: var(--acc);
+    --rim: #1f6f96;
+    font: 600 11px/16px system-ui, sans-serif;
+    color: var(--fg);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  * { box-sizing: border-box }
+  html, body { margin: 0; overflow: hidden; background: transparent }
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    outline: none;
+  }
+  [hidden] { display: none !important }
+  .library { position: absolute; width: 0; height: 0; pointer-events: none }
+
+  /* Intrinsic sizing also works in the host's initial 1 × 1 viewport.
+     The first row reserves the headroom for a hint and the close button. */
+  #widget {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: max-content;
+    padding: 1px 2px 2px;
+    display: grid;
+    grid-template-columns: auto auto 22px;
+    grid-template-rows: 17px auto;
+    justify-items: end;
+    align-items: start;
+  }
+  #crew {
+    grid-area: 2 / 1 / 3 / -1;
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+  }
+  .pet {
+    width: 76px;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transform-origin: 50% 84%;
+    animation: appear .24s ease-out;
+  }
+  .pet.leaving { pointer-events: none; animation: depart .18s ease-in forwards }
+  .pet > svg { display: block; width: 76px; height: 90px; color: var(--light); pointer-events: none }
+  [data-pose="ask"] { --light: var(--busy); --rim: #ae792a }
+  .mirror[data-pose="ask"] > svg { transform: scaleX(-1) }
+  .pet:disabled { --light: #a5c2e6; --rim: #42547d; width: 66px; cursor: default }
+  .pet:disabled > svg { width: 66px; height: 78px }
+  .pet:disabled .robot, .pet:disabled .dock { filter: saturate(.55) brightness(.84) }
+  .pet[data-pose="offline"] { --light: #ff8ba9; --rim: #904664 }
+
+  .pill, #quit {
+    color: var(--fg);
+    background: var(--popup);
+    border: 1px solid var(--rim);
+    border-radius: 999px;
+    box-shadow: 0 1px 2px #05091d99;
+  }
+  .name, #more {
+    display: block;
+    height: 18px;
+    padding: 0 6px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+  .name { min-width: 36px; pointer-events: none }
+  [data-pose="ask"] .name, .pet:disabled .name, #more { color: var(--light) }
+  #more { order: 6; margin-left: 2px; min-width: 30px; font-variant-numeric: tabular-nums }
+  .pet:enabled:is(:hover, :focus-visible) .name {
+    background: #151c4a;
+    border-color: var(--light);
+    color: var(--light);
+  }
+  #tip {
+    grid-area: 1 / 1 / 2 / 3;
+    position: relative;
+    justify-self: start;
+    max-width: 500px;
+    padding: 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #project { font-weight: 500; color: var(--muted) }
+  #state { color: var(--light); white-space: nowrap }
+  #project::before, #state::before { content: " · "; color: #8292bd }
+  /* A long prompt can use several lines to the left, clear of the faces. */
+  #widget.wrap #tip {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    max-width: clamp(408px, var(--detail-width), 1000px);
+    max-height: 122px;
+    line-height: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-radius: 13px;
+    padding: 4px 9px;
+    margin-right: 6px;
+  }
+  #widget.wrap #fullName { display: block }
+  #widget.wrap #project::before { content: none }
+  #widget.wrap #crew { grid-column-start: 2 }
+  #quit {
+    grid-area: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-color: #42547d;
+    color: var(--muted);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .12s;
+  }
+  #widget:hover #quit, #quit:focus-visible { opacity: 1; pointer-events: auto }
+  #quit:is(:hover, :focus-visible) { border-color: var(--err); color: var(--err) }
+
+  /* The shared model has interchangeable tools, hands and expressions. */
+  .pet:not([data-pose="type"]) .typing,
+  .pet:not([data-pose="scan"]) .scanning,
+  .pet:not([data-pose="fix"]) .fixing,
+  .pet:not([data-pose="spin"]) .spinning,
+  .pet:not([data-pose="ask"]) .asking,
+  .pet:not([data-pose="sleep"]) .zzz,
+  .pet:not([data-pose="offline"]) .signal,
+  .pet:enabled .resting, .pet:disabled .awake,
+  .pet:not([data-pose="ask"]):enabled .notice,
+  .pet[data-pose="ask"] .smile { display: none }
+
+  @keyframes appear {
+    from { opacity: 0; transform: scale(.8) translateY(4px) }
+    72% { transform: scale(1.012) }
+  }
+  @keyframes depart { to { opacity: 0; transform: scale(.78) translateY(-5px) } }
+  /* Align the small movements to 125 ms steps so WebKit can reuse frames.
+     The session sets a different starting beat for each pet. */
+  .pet g { transform-box: fill-box; transform-origin: center }
+  .torso { animation: bob 4s steps(4) var(--phase) infinite }
+  .pet:enabled .beacon { animation: pulse 2.5s steps(5) var(--phase) infinite }
+  .eyes { animation: blink 10s steps(1) var(--phase) infinite }
+  .gaze { animation: glance 10s steps(3) var(--phase) infinite }
+  .pet .head { transform-origin: center bottom; transform: rotate(var(--tilt, 0deg)) }
+  @keyframes bob { 50% { transform: translateY(-2.3%) } }
+  @keyframes pulse { 50% { opacity: .34 } }
+  @keyframes blink {
+    0%, 31.25%, 33.75%, 90%, 92.5%, 100% { transform: scaleY(1) }
+    32.5%, 91.25% { transform: scaleY(.09) }
+  }
+  @keyframes glance {
+    0%, 17.5%, 32.5%, 65%, 80%, 100% { transform: none }
+    21.25%, 28.75% { transform: translate(-8%, 5%) }
+    68.75%, 76.25% { transform: translate(8%, -4%) }
+  }
+
+  /* Call once, then settle on the platform with the hand still raised. */
+  [data-pose="ask"] { --tilt: -5deg }
+  [data-pose="ask"] .robot { animation: hop 5s steps(1) var(--phase) infinite }
+  [data-pose="ask"] .torso { animation: none }
+  .pet .wave { transform-origin: 25% 88%; animation: wave 5s steps(3) var(--phase) infinite }
+  [data-pose="ask"] .notice { animation: ping 5s steps(4) var(--phase) infinite }
+  @keyframes hop {
+    0%, 20%, 100% { transform: none }
+    2.5%, 17.5% { transform: translateY(1.5%) }
+    5%, 15% { transform: translateY(-3.5%) }
+    7.5%, 12.5% { transform: translateY(-6%) }
+    10% { transform: translateY(-7%) }
+  }
+  @keyframes wave {
+    0%, 30%, 100% { transform: none }
+    7.5%, 22.5% { transform: rotate(-22deg) }
+    15% { transform: rotate(10deg) }
+  }
+  @keyframes ping {
+    0%, 20%, 100% { transform: none }
+    10% { transform: scale(1.06) rotate(5deg) }
+  }
+
+  [data-pose="type"] { --tilt: 3deg }
+  .tap { animation: tap 2s steps(2) var(--phase) infinite }
+  .tap.right { animation-delay: calc(var(--phase) - 1s) }
+  .cursor { animation: pulse 1.5s steps(1) var(--phase) infinite }
+  @keyframes tap {
+    0%, 25%, 50%, 100% { transform: none }
+    12.5%, 37.5% { transform: translateY(32%) }
+  }
+  [data-pose="scan"] { --tilt: -4deg }
+  .pet .lens { transform-origin: 74% 85%; animation: examine 4s steps(4) var(--phase) infinite }
+  @keyframes examine {
+    0%, 100% { transform: rotate(8deg) }
+    25%, 50% { transform: translate(-9%, 3%) rotate(-12deg) }
+    75% { transform: translateY(8%) rotate(10deg) }
+  }
+  [data-pose="fix"] { --tilt: -3deg }
+  .pet .wrench { transform-origin: 36% 76%; animation: turn 2.5s steps(3) var(--phase) infinite }
+  .sparks { animation: sparks 2.5s steps(2) var(--phase) infinite }
+  @keyframes turn {
+    0%, 20%, 80%, 100% { transform: none }
+    35%, 65% { transform: rotate(14deg) }
+    50% { transform: rotate(-26deg) }
+  }
+  @keyframes sparks {
+    0%, 25%, 55%, 100% { opacity: 0; transform: scale(.4) }
+    35%, 65% { opacity: 1; transform: scale(.9) }
+    45%, 75% { opacity: 0; transform: translateY(-18%) scale(1.1) }
+  }
+  [data-pose="spin"] { --tilt: 5deg }
+  .cog { animation: rotate 8s steps(64) var(--phase) infinite }
+  .crank { animation: rotate 4s steps(32) var(--phase) infinite reverse }
+  @keyframes rotate { to { transform: rotate(1turn) } }
+
+  .pet:disabled { --tilt: 7deg }
+  .pet:disabled .torso { transform-origin: center bottom; animation: breathe 6s steps(6) infinite }
+  [data-pose="sleep"] .notice { animation: dream 6s steps(6) infinite }
+  @keyframes breathe {
+    0%, 100% { transform: translateY(2%) scaleY(.97) }
+    50% { transform: translateY(-.7%) }
+  }
+  @keyframes dream { 50% { transform: translateY(-12%); opacity: .78 } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important }
+  }
+</style>
+</head>
+<body>
+<main id="widget" aria-label="Claude Code sessions">
+  <div id="crew"><span id="more" class="pill" hidden></span></div>
+  <div id="tip" class="pill" role="tooltip" hidden><bdi id="fullName"></bdi><bdi id="project"></bdi><span id="state"></span></div>
+  <button type="button" id="quit" aria-label="Close desktop pets">
+    <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M2 2l6 6M8 2L2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </button>
+</main>
+
+<!-- Paints and reusable parts are defined once, even with six robots. -->
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="pearl" cx=".39" cy=".2" r=".84">
+      <stop stop-color="#fff"/><stop offset=".33" stop-color="#f8fdff"/>
+      <stop offset=".59" stop-color="#cfe5ff"/><stop offset=".78" stop-color="#8abaff"/>
+      <stop offset=".91" stop-color="#4574d6"/><stop offset="1" stop-color="#8dfaff"/>
+    </radialGradient>
+    <linearGradient id="shell">
+      <stop stop-color="#83b8f7"/><stop offset=".27" stop-color="#e7f6ff"/>
+      <stop offset=".42" stop-color="#fff"/><stop offset=".73" stop-color="#8abaff"/>
+      <stop offset=".91" stop-color="#356ab6"/><stop offset="1" stop-color="#8dfaff"/>
+    </linearGradient>
+    <radialGradient id="visor" cx=".48" cy=".36" r=".72">
+      <stop stop-color="#162d61"/><stop offset=".67" stop-color="#061236"/>
+      <stop offset=".88" stop-color="#010824"/><stop offset="1" stop-color="#2154af"/>
+    </radialGradient>
+    <linearGradient id="glass" x2=".15" y2="1">
+      <stop stop-color="#fff" stop-opacity=".77"/><stop offset=".27" stop-color="#a4ecff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#5c93ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trim" x2="0" y2="1">
+      <stop stop-color="#214797"/><stop offset=".46" stop-color="#080e38"/>
+      <stop offset=".72" stop-color="#2864d6"/><stop offset="1" stop-color="#e5ffff"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#5fe6ff"/><stop offset=".1" stop-color="#212590"/>
+      <stop offset=".25" stop-color="#0b0d43"/><stop offset=".5" stop-color="#3572d4"/>
+      <stop offset=".78" stop-color="#050d3d"/><stop offset=".95" stop-color="#301fa8"/>
+      <stop offset="1" stop-color="#868cff"/>
+    </linearGradient>
+    <radialGradient id="cobalt" cx=".4" cy=".19" r=".86">
+      <stop stop-color="#98ffff"/><stop offset=".4" stop-color="#2670ff"/>
+      <stop offset=".84" stop-color="#153bba"/><stop offset="1" stop-color="#242091"/>
+    </radialGradient>
+
+    <!-- The lower lip and the two light rings stay put during a jump. -->
+    <g id="platform">
+      <path d="M5 79v3a33 6 0 0 0 66 0v-3Z" fill="url(#steel)" stroke="#070b24" stroke-width="2"/>
+      <ellipse cx="38" cy="79" rx="33" ry="6" fill="#101b5a" stroke="#070b24" stroke-width="1.8"/>
+      <ellipse cx="38" cy="79" rx="31.8" ry="5.4" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.3"/>
+      <ellipse cx="38" cy="79" rx="26.5" ry="3.7" fill="currentColor" fill-opacity=".4" stroke="currentColor" stroke-width=".9"/>
+      <path d="M13 85q25 5 50 0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+      <path d="M24 84q14 1.5 28 0" stroke="#fff" stroke-width="1" fill="none"/>
+      <ellipse cx="38" cy="79" rx="21" ry="2.7" fill="#08102f" opacity=".72"/>
+    </g>
+    <g id="boot" stroke="#070b24" stroke-width="1.6">
+      <path d="M24 66h11l-1 11H23Z" fill="url(#steel)"/>
+      <path d="M23 70q5-1 11 1l-.5 6-11 .2Z" fill="url(#shell)"/>
+      <path d="M18.5 77.5Q19 72 27 72q8 0 8 5v1.5q-1 2.1-9 2.1-8 0-7.5-3.1Z" fill="url(#pearl)"/>
+      <path d="M21 76.5q2-3 6-2.7" fill="none" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g id="chassis">
+      <path d="M24 62q0 11 14 11t14-11" fill="#102463" stroke="#070b24" stroke-width="2"/>
+      <path d="M22.5 54Q22 46 38 46t15.5 8Q53 71 38 71T22.5 54Z" fill="url(#pearl)" stroke="#070b24" stroke-width="1.8"/>
+      <path d="M24 51q14 5 28 0l-1 6q-13-4-26 0Z" fill="#193b88" opacity=".56"/>
+      <path d="M29 57q0-3 9-3t9 3q-1 10-9 10t-9-10Z" fill="url(#cobalt)" stroke="url(#trim)" stroke-width="1.5"/>
+      <path d="M38 55.6q.7 3.6 4.9 4.7-3.8.7-4.9 5-1.2-4.2-4.9-5 4-1.1 4.9-4.7Z" fill="currentColor"/>
+      <circle cx="38" cy="60.3" r="1.5" fill="white"/>
+    </g>
+    <g id="arm" stroke="#070b24" stroke-width="1.6">
+      <path d="M23 50q-10 3-10 14l7 1 7-11q0-4-4-4Z" fill="url(#pearl)"/>
+      <ellipse cx="16" cy="63" rx="4.6" ry="4.3" fill="#153b85"/>
+    </g>
+    <g id="hand" stroke="#081136" stroke-width="1.5">
+      <rect x="-5.5" y="-4.6" width="11" height="9.2" rx="4.4" fill="url(#pearl)"/>
+      <path d="M-1.9 2v1.6M1 2v1.6" stroke="#4070b7" stroke-width="1.2"/>
+    </g>
+    <g id="rest">
+      <path d="M12.7 62q4.3 2.5 8.6 1l.7 6h-11Z" fill="url(#shell)" stroke="#070b24" stroke-width="1.5"/>
+      <use href="#hand" x="16" y="69"/>
+    </g>
+    <g id="helmet">
+      <path d="M38 18v-8" stroke="#070b24" stroke-width="3.6"/>
+      <path d="M38 17v-6" stroke="#d2f4ff" stroke-width="1.4"/>
+      <ellipse cx="38" cy="17.6" rx="5.3" ry="3" fill="url(#steel)" stroke="#070b24" stroke-width="1.5"/>
+      <circle cx="38" cy="10" r="3.3" fill="currentColor" stroke="#070b24" stroke-width="1.6"/>
+      <circle cx="37.2" cy="9.3" r="1.35" fill="#fff"/>
+      <rect x="6.5" y="26" width="63" height="16" rx="6" fill="url(#trim)" stroke="#070b24" stroke-width="1.9"/>
+      <path d="M9.5 30v8M66.5 30v8" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M11 35C11 21.5 21 16.5 38 16.5S65 22 65 35C65 47 55 52.5 38 52.5S11 47 11 35Z" fill="url(#pearl)" stroke="#070b24" stroke-width="1.9"/>
+      <path d="M16.5 26q6-9 23-7M55 48q6-3.5 7-9" fill="none" stroke="#fff" stroke-width="1.4"/>
+      <path d="M16 36q0-12.7 22-12.7T60 36Q60 48 38 48T16 36Z" fill="url(#visor)" stroke="url(#trim)" stroke-width="2"/>
+      <path d="M17 36Q17 24 38 24q17 0 20 8c-11-5-31 5-41 4Z" fill="url(#glass)"/>
+      <path d="M20 30q3-4 12-4.5M53 44q4-1 5-5" fill="none" stroke="#cbfaff" stroke-opacity=".78" stroke-width="1.1"/>
+    </g>
+    <g id="eye">
+      <ellipse rx="6.7" ry="7.1" fill="currentColor" opacity=".1"/>
+      <rect x="-3.7" y="-5" width="7.4" height="10" rx="3.7" fill="currentColor" opacity=".3"/>
+      <rect x="-2.8" y="-4.3" width="5.6" height="8.6" rx="2.8" fill="currentColor"/>
+      <ellipse cx="-.55" cy="-1.2" rx="1.65" ry="2.1" fill="#fff"/>
+    </g>
+    <path id="bubble" d="M56 3.5h10a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6h-6l-5 3 .8-3a6 6 0 0 1-5.8-6v-5a6 6 0 0 1 6-6Z"/>
+    <path id="teeth" d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5"/>
+    <g id="gear" fill="none" stroke-linecap="butt">
+      <use href="#teeth" stroke="#070b24" stroke-width="6"/>
+      <circle r="5.8" fill="#070b24" stroke="#070b24" stroke-width="3"/>
+      <use href="#teeth" stroke="currentColor" stroke-width="3.3"/>
+      <circle r="4.4" fill="#11225a" stroke="currentColor" stroke-width="3.5"/>
+      <circle r="1.5" fill="#fff"/>
+    </g>
+  </defs>
+</svg>
+
+<template id="pet">
+  <button class="pet" type="button">
+    <svg viewBox="0 -2 76 92" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+      <use class="dock" href="#platform"/>
+      <g class="robot">
+        <use href="#boot"/><use href="#boot" transform="translate(76 0) scale(-1 1)"/>
+        <g class="torso">
+          <use href="#arm"/><use href="#arm" transform="translate(76 0) scale(-1 1)"/>
+          <use href="#chassis"/>
+          <g class="head">
+            <g class="beacon" fill="currentColor">
+              <circle cx="38" cy="10" r="6.5" opacity=".16"/>
+              <circle cx="38" cy="10" r="5" opacity=".24"/>
+            </g>
+            <use href="#helmet"/>
+            <g class="awake gaze">
+              <g class="eyes"><use href="#eye" x="29.5" y="35.5"/><use href="#eye" x="46.5" y="35.5"/></g>
+              <path class="smile" d="M35 41q3 3.6 6 0" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <ellipse class="asking" cx="38" cy="41" rx="1.9" ry="2.2" fill="currentColor"/>
+            </g>
+            <g class="resting" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M25 36q4.5 4 9 0m8 0q4.5 4 9 0"/>
+              <path class="zzz" d="M36 42q2 1.6 4 0"/>
+              <path class="signal" d="M36 43q2-3 4 0"/>
+            </g>
+          </g>
+          <g class="resting">
+            <use href="#rest"/><use href="#rest" transform="translate(76 0) scale(-1 1)"/>
+          </g>
+
+          <g class="asking">
+            <use href="#rest"/>
+            <g class="wave" stroke="#070b24" stroke-width="1.6">
+              <path d="M56 62q1-6 5-9l7 3q-1 7-6 10-6 1-6-4Z" fill="url(#pearl)"/>
+              <path d="M60 55l7 3" stroke="#174386" stroke-width="2"/>
+              <path d="M60.5 53l-3-4q-1.5-3 1.2-3l2.8 2.1-.2-5.1q.3-3 3-1l.5 4 .7-5q1.8-2 3 .4l-.5 5.5 1.8-3.4q2.9-.8 2.4 2l-2.5 7q-3 6-9.2.5Z" fill="url(#pearl)"/>
+              <circle cx="65.2" cy="51.5" r="2.2" fill="currentColor" stroke="#3264ac" stroke-width="1"/>
+            </g>
+          </g>
+
+          <!-- Alternating taps behind a little terminal. -->
+          <g class="typing">
+            <g class="tap"><use href="#hand" x="21" y="57.5"/></g>
+            <g class="tap right"><use href="#hand" x="55" y="57.5"/></g>
+            <path d="M21 62q-1-3 2-3h30q3 0 2 3l-3 12H24Z" fill="url(#trim)" stroke="#070b24" stroke-width="1.7"/>
+            <path d="M23.5 61h29l-2.4 10H26Z" fill="#0a153e" stroke="currentColor" stroke-width="1"/>
+            <path d="M29 63.5l4 2.5-3 2.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+            <path class="cursor" d="M36 68h5" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M20 73h36l-2 3H22Z" fill="url(#shell)" stroke="#070b24" stroke-width="1.5"/>
+          </g>
+
+          <g class="scanning">
+            <use href="#rest"/>
+            <path d="M58 64l-4-9 7-2 3 9Z" fill="url(#shell)" stroke="#070b24" stroke-width="1.6"/>
+            <g class="lens">
+              <path d="M53 44l6 11" stroke="#070b24" stroke-width="6"/>
+              <path d="M53 44l6 11" stroke="#4b80dc" stroke-width="2.5"/>
+              <circle cx="48" cy="36" r="10" fill="#4de1ff" fill-opacity=".2" stroke="#070b24" stroke-width="4.5"/>
+              <circle cx="48" cy="36" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M40.7 35q1.5-6 7-6.3M54 40l1-2" fill="none" stroke="white" stroke-width="1.6"/>
+              <use href="#hand" x="59" y="56"/>
+            </g>
+          </g>
+
+          <g class="fixing">
+            <use href="#rest"/>
+            <g class="wrench">
+              <path d="M55 68l2-14q-8-6 .4-14l.5 6 5 1 3-5.5q6 8-3 13.5l-2.5 14q-3.5 4-5.4-1Z" fill="url(#pearl)" stroke="#070b24" stroke-width="1.8"/>
+              <path d="M60 55l-1 7" stroke="#2856bc" stroke-width="2"/>
+              <use href="#hand" x="59" y="61"/>
+            </g>
+            <g class="sparks" stroke="#0c1234" stroke-width="1.1">
+              <path d="M68 30l1.6 4.6L74 36l-4.4 1.5L68 42l-1.4-4.5L62 36l4.6-1.4Z" fill="currentColor"/>
+              <circle cx="72" cy="27" r="1.7" fill="white"/>
+            </g>
+          </g>
+
+          <g class="spinning">
+            <path d="M16 63q10 10 17 4l14-2 13-2" stroke="#070b24" stroke-width="9" fill="none"/>
+            <path d="M16 63q10 10 17 4l14-2 13-2" stroke="#66a0f1" stroke-width="5" fill="none"/>
+            <use href="#hand" x="23" y="68"/><use href="#hand" x="54" y="65"/>
+            <g class="cog"><use href="#gear" x="33" y="64"/></g>
+            <g class="crank"><use href="#gear" transform="translate(46 68) scale(.61)" color="#cfe5ff"/></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Dark speech bubbles also back the symbols on white desktops. -->
+      <g class="notice">
+        <use href="#bubble" fill="#0c1234" stroke="#070b24" stroke-width="3"/>
+        <use href="#bubble" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <g class="asking">
+          <path d="M61 7.5v5" stroke="currentColor" stroke-width="3"/>
+          <circle cx="61" cy="16.5" r="1.5" fill="currentColor"/>
+        </g>
+        <path class="zzz" d="M53.8 12h4.8l-4.8 5h5M61 8h6.5l-6.5 8h7" stroke="currentColor" stroke-width="1.9" fill="none"/>
+        <path class="signal" d="M54 9q7-5.5 14 0M56.5 12q4.5-3.5 9 0M60.8 16h.4M55 6l12 12" stroke="currentColor" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+    <span class="name pill" dir="auto"></span>
+  </button>
+</template>
+
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const widget = byId('widget');
+const crew = byId('crew');
+const more = byId('more');
+const tip = byId('tip');
+const quit = byId('quit');
+const params = new URLSearchParams(location.search);
+const limit = 6;
+const poses = ['type', 'scan', 'fix', 'spin'];
+const pets = new Map();
+const sleeper = Symbol('sleeper');
+let hovered = null;
+let pointerRight = null;
+
+function post(message) {
+  window.webkit?.messageHandlers?.pets?.postMessage?.(message);
+}
+quit.addEventListener('click', () => post({quit: true}));
+
+let lastWidth, lastHeight;
+function reportSize(force = false) {
+  const box = widget.getBoundingClientRect();
+  const width = Math.ceil(box.width);
+  const height = Math.ceil(box.height);
+  if (force || width !== lastWidth || height !== lastHeight) {
+    post({size: [width, height]});
+    lastWidth = width;
+    lastHeight = height;
+  }
+}
+new ResizeObserver(() => {
+  if (lastWidth) reportSize();
+}).observe(widget);
+
+function showTip(pet) {
+  hovered = pet;
+  widget.classList.remove('wrap');
+  tip.hidden = !pet;
+  if (!pet) return;
+
+  byId('fullName').textContent = pet.name;
+  byId('project').textContent = pet.project;
+  byId('state').textContent = pet.state;
+  tip.dataset.pose = pet.button.dataset.pose;
+  tip.style.left = '0px';
+  if (tip.scrollWidth > tip.clientWidth) {
+    // Leave about six lines for the full name and two for project/state.
+    tip.style.setProperty('--detail-width', Math.ceil(tip.scrollWidth / 6 + 20) + 'px');
+    widget.classList.add('wrap');
+  } else {
+    const center = pet.button.offsetLeft + pet.button.offsetWidth / 2;
+    const left = center - tip.offsetWidth / 2;
+    const rightLimit = quit.offsetLeft - 4 - tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(left, rightLimit) - tip.offsetLeft) + 'px';
+  }
+}
+
+// Resizing a WebKit view under a stationary cursor can synthesize mouse
+// exits on individual buttons. Only real movement should switch the hint.
+widget.addEventListener('mousemove', event => {
+  const pet = pets.get(event.target.dataset.sessionId) || null;
+  pointerRight = pet && innerWidth - event.clientX;
+  if (pet !== hovered) showTip(pet);
+});
+widget.addEventListener('mouseleave', () => {
+  pointerRight = null;
+  showTip(null);
+});
+
+function seedFor(id) {
+  let hash = 2166136261;
+  for (let i = 0; i < id.length; i++) hash = Math.imul(hash ^ id.charCodeAt(i), 16777619);
+  return hash >>> 0;
+}
+
+function createPet(id) {
+  const button = byId('pet').content.firstElementChild.cloneNode(true);
+  const pet = {button, label: button.querySelector('.name')};
+  if (id === sleeper) {
+    button.disabled = true;
+  } else {
+    const seed = seedFor(id);
+    pet.job = poses[seed % poses.length];
+    button.dataset.sessionId = id;
+    button.classList.toggle('mirror', !!(seed & 1));
+    button.style.setProperty('--phase', -125 * ((seed >>> 8) % 80) + 'ms');
+    button.addEventListener('click', () => post({open: id}));
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) {
+        pointerRight = null;
+        showTip(pet);
+      }
+    });
+    button.addEventListener('blur', () => {
+      if (hovered === pet) showTip(null);
+    });
+  }
+  pets.set(id, pet);
+  crew.insertBefore(button, more);
+  return pet;
+}
+
+const graphemes = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
+function shortName(name) {
+  const chars = graphemes ? Array.from(graphemes.segment(name), part => part.segment) : Array.from(name);
+  return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : name;
+}
+
+function displayName(session) {
+  if (session.sessionId === sleeper) return session.status === 'sleep' ? 'Sleeping' : 'Offline';
+  for (const value of [session.name, session.title, session.first_prompt]) {
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return session.sessionId.slice(0, 8);
+}
+
+function updatePet(session, index) {
+  const {sessionId: id, status} = session;
+  const pet = pets.get(id) || createPet(id);
+  const {button, label} = pet;
+  const resting = id === sleeper;
+  const pose = resting ? status : status === 'busy' ? pet.job : 'ask';
+  const name = displayName(session);
+
+  // Flex order changes priority without detaching an animated SVG.
+  button.style.order = index;
+  if (button.dataset.pose !== pose) button.dataset.pose = pose;
+  if (pet.name !== name) {
+    pet.name = name;
+    label.textContent = shortName(name);
+  }
+  pet.project = session.group_name || 'Unknown project';
+  pet.state = pose === 'ask' ? 'Needs input' : 'Working';
+  button.setAttribute('aria-label', resting ? name : 'Open ' + [name, pet.project, pet.state].join(' · '));
+}
+
+async function render(running) {
+  const waiting = [];
+  const working = [];
+  for (const session of running || []) {
+    if (typeof session?.sessionId !== 'string' || !session.sessionId) continue;
+    if (session.status === 'waiting' || session.status === 'blocked') waiting.push(session);
+    if (session.status === 'busy') working.push(session);
+  }
+  const visible = waiting.concat(working).slice(0, limit);
+  const extra = waiting.length + working.length - visible.length;
+  if (!visible.length) visible.push({sessionId: sleeper, status: running ? 'sleep' : 'offline'});
+
+  // Let departures finish in their own slots before shrinking the host or
+  // filling vacancies. Reduced motion gives us an empty animation list.
+  const leaving = [];
+  for (const [id, pet] of pets) {
+    if (visible.some(s => s.sessionId === id)) continue;
+    if (hovered === pet) showTip(null);
+    pet.button.classList.add('leaving');
+    leaving.push(pet.button);
+    pets.delete(id);
+  }
+  if (leaving.length) {
+    await Promise.allSettled(leaving.flatMap(b => b.getAnimations().map(a => a.finished)));
+    leaving.forEach(b => b.remove());
+  }
+  visible.forEach(updatePet);
+  more.hidden = !extra;
+  if (extra) {
+    more.textContent = '+' + extra;
+    more.dataset.pose = waiting.length > limit ? 'ask' : '';
+  }
+  // Compare the untransformed slots, even during the entrance animation.
+  if (pointerRight !== null) {
+    const x = widget.offsetWidth - pointerRight;
+    const target = [...pets.values()].find(({button}) =>
+      !button.disabled && x >= button.offsetLeft && x < button.offsetLeft + button.offsetWidth);
+    showTip(target || null);
+  } else if (hovered) {
+    showTip(hovered);
+  }
+  reportSize(true);
+}
+
+const demo = [
+  {sessionId: 'auth', name: 'Auth flow', group_name: 'Console', status: 'waiting'},
+  {sessionId: 'release', name: 'Deploy', group_name: 'Web', status: 'blocked'},
+  {sessionId: 'build-ui', title: 'Build UI', group_name: 'Console', status: 'busy'},
+  {sessionId: 'review', name: 'Review', group_name: 'Docs', status: 'busy'},
+  {sessionId: 'tests', first_prompt: 'Fix tests', group_name: 'API', status: 'busy'},
+  {sessionId: 'refactor', name: 'Refactor', group_name: 'Core', status: 'busy'},
+  {sessionId: 'docs', name: 'Changelog', group_name: 'Docs', status: 'busy'},
+  {sessionId: 'lint', name: 'Lint', group_name: 'Web', status: 'busy'}
+];
+
+const endpoint = '/api/sessions?token=' + encodeURIComponent(params.get('token') || '');
+let requested = 0;
+let received = 0;
+let rendering;
+async function poll() {
+  const request = ++requested;
+  let running = null;
+  try {
+    const response = await fetch(endpoint, {
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout?.(9000)
+    });
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data.running)) running = data.running;
+    }
+  } catch {
+    // A null result distinguishes a failed request from an empty crew.
+  }
+  // Keep the three-second cadence even if one request is slow. Discard
+  // stale replies and let an in-progress departure finish before updating.
+  if (request < received) return;
+  received = request;
+  await rendering;
+  if (request === received) rendering = render(running);
+}
+
+switch (params.get('demo')) {
+  case '1': render(demo); break;
+  case '0': render([]); break;
+  default: poll(); setInterval(poll, 3000);
+}
+</script>
+</body>
+</html>

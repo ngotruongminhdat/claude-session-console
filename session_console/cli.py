@@ -51,6 +51,39 @@ def cmd_where(a):
     print("tmux:      ", shutil.which("tmux") or "NOT installed")
 
 
+AUTOSTART = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "autostart", "session-console-pets.desktop")
+
+
+def _pets_python():
+    """A python that has PyGObject: this one if it does, else the system python (a virtualenv usually lacks gi)."""
+    for py in dict.fromkeys([sys.executable, "/usr/bin/python3"]):
+        try:
+            if subprocess.run([py, "-c", "import gi; gi.require_version('WebKit2', '4.1')"], capture_output=True).returncode == 0:
+                return py
+        except OSError:
+            pass
+    sys.exit("desktop pets need GTK 3 + WebKitGTK for python: sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1")
+
+
+def cmd_pets(a):
+    if platform.system() != "Linux":
+        sys.exit("desktop pets are only available on Linux for now")
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pets.py")
+    cmd = [_pets_python(), script, "--port", str(a.port), "--token-file", srv.TOKEN_PATH, "--corner", a.corner]
+    if a.uninstall:
+        if os.path.exists(AUTOSTART):
+            os.remove(AUTOSTART)
+        return print("removed", AUTOSTART)
+    if a.install:
+        os.makedirs(os.path.dirname(AUTOSTART), exist_ok=True)
+        with open(AUTOSTART, "w") as f:
+            f.write("[Desktop Entry]\nType=Application\nName=Session Console pets\n"
+                    f"Exec={' '.join(cmd)}\nX-GNOME-Autostart-enabled=true\nX-GNOME-Autostart-Delay=8\n")
+        print("installed", AUTOSTART, "(starts at login)")
+    srv.load_or_create_token()
+    os.execv(cmd[0], cmd)
+
+
 def _systemd_unit(a):
     exe = " ".join(_exe())
     return f"""[Unit]
@@ -152,6 +185,12 @@ def main(argv=None):
     p = srv.add_serve_args(sp.add_parser("install-service", help="install as a user service (systemd on Linux, launchd on macOS)"))
     p.set_defaults(f=cmd_install_service)
     sp.add_parser("uninstall-service", help="remove the user service").set_defaults(f=cmd_uninstall_service)
+    p = sp.add_parser("pets", help="show active sessions as small robots in a corner of the desktop (Linux)")
+    p.add_argument("--port", type=int, default=8765, help="port of the running console")
+    p.add_argument("--corner", default="bottom-right", choices=["bottom-right", "bottom-left", "top-right", "top-left"])
+    p.add_argument("--install", action="store_true", help="also start the pets at every login")
+    p.add_argument("--uninstall", action="store_true", help="stop starting the pets at login")
+    p.set_defaults(f=cmd_pets)
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "wiki":  # hand everything after `wiki` to its own parser (so `wiki --help` works)
         from . import wiki
