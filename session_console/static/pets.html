@@ -8,15 +8,11 @@
 <title>Session pets</title>
 <style>
   :root {
-    --popup: #0c1234;
-    --fg: #eaf6ff;
-    --muted: #b9c8e6;
-    --acc: #4de1ff;
-    --busy: #ffc857;
-    --err: #ff5c8a;
-    --light: var(--acc);
-    --rim: #1f6f96;
-    font: 600 11px/16px system-ui, sans-serif;
+    --fg: #eef6ff;
+    --muted: #b5c5e0;
+    --light: #8fedff;
+    --rim: #466692;
+    font: 600 11px/17px system-ui, sans-serif;
     color: var(--fg);
     -webkit-user-select: none;
     user-select: none;
@@ -44,69 +40,143 @@
     right: 0;
     bottom: 0;
     width: max-content;
-    padding: 1px 2px 2px;
+    padding: 2px 3px 3px;
     display: grid;
-    grid-template-columns: auto auto 22px;
-    grid-template-rows: 17px auto;
+    grid-template-columns: auto auto 23px;
+    grid-template-rows: 20px auto;
     justify-items: end;
     align-items: start;
   }
   #crew {
     grid-area: 2 / 1 / 3 / -1;
     display: flex;
-    gap: 2px;
     align-items: flex-end;
   }
   .pet {
-    width: 76px;
     display: flex;
     flex: none;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
-    transform-origin: 50% 84%;
-    animation: appear .24s ease-out;
+    width: 100px;
+    transform-origin: 50% 76%;
+    animation: appear .46s ease-out;
   }
-  .pet.leaving { pointer-events: none; animation: depart .18s ease-in forwards }
-  .pet > svg { display: block; width: 76px; height: 90px; color: var(--light); pointer-events: none }
-  [data-pose="ask"] { --light: var(--busy); --rim: #ae792a }
-  .mirror[data-pose="ask"] > svg { transform: scaleX(-1) }
-  .pet:disabled { --light: #a5c2e6; --rim: #42547d; width: 66px; cursor: default }
-  .pet:disabled > svg { width: 66px; height: 78px }
-  .pet:disabled .robot, .pet:disabled .dock { filter: saturate(.55) brightness(.84) }
-  .pet[data-pose="offline"] { --light: #ff8ba9; --rim: #904664 }
+  .pet.leaving { pointer-events: none; animation: depart .32s ease-in forwards }
+  .pet > svg { display: block; width: 100px; height: 96px; pointer-events: none }
+
+  /* The glass, neural fibres and projector share a palette. */
+  .pet {
+    --ink: #03092c;
+    --deep: #143894;
+    --blue: #297dff;
+    --light: #55efff;
+    --ice: #c1ffff;
+    --violet: #9166ff;
+    --hot: #ff4eac;
+    --rim: #327ba1;
+    --tilt: -19deg;
+    --phase: 0s;
+    --tempo: calc(var(--ticks) * 125ms);
+  }
+  [data-tone="iris"] {
+    --ink: #0f0735;
+    --deep: #39258c;
+    --blue: #7152ff;
+    --light: #b4a0ff;
+    --ice: #f7e3ff;
+    --violet: #de70ff;
+    --hot: #ff62c8;
+    --rim: #7462b4;
+  }
+  [data-tone="lagoon"] {
+    --deep: #063968;
+    --blue: #008fcf;
+    --light: #37ffe3;
+    --ice: #bffff9;
+    --violet: #5282ff;
+    --hot: #e772ff;
+    --rim: #25878c;
+  }
+  [data-tone="azure"] {
+    --deep: #192986;
+    --blue: #3b5bff;
+    --light: #79c1ff;
+    --ice: #d6fcff;
+    --violet: #ba76ff;
+    --rim: #536bb1;
+  }
+  [data-pose="ask"] {
+    --ink: #210b20;
+    --deep: #92351e;
+    --blue: #f36a17;
+    --light: #ffcc51;
+    --ice: #fff8c6;
+    --violet: #ff8152;
+    --hot: #ff4764;
+    --rim: #cc8c36;
+  }
+  [data-pose="ask"]:is([data-tone="iris"], [data-tone="lagoon"]) {
+    --deep: #975123;
+    --blue: #ef8c24;
+    --light: #ffdd68;
+    --violet: #ff9844;
+    --hot: #ff642c;
+  }
+  .pet:disabled {
+    --ink: #080e21;
+    --deep: #15264a;
+    --blue: #385699;
+    --light: #7faeda;
+    --ice: #c3dcf4;
+    --violet: #706eb8;
+    --hot: #aab6ff;
+    --rim: #465b7d;
+    cursor: default;
+  }
+  .pet[data-pose="offline"] {
+    --deep: #202839;
+    --blue: #485566;
+    --light: #97a8bb;
+    --ice: #d7e1eb;
+    --violet: #708094;
+    --rim: #556176;
+  }
 
   .pill, #quit {
     color: var(--fg);
-    background: var(--popup);
+    background: linear-gradient(#1c2a48, #0a1127 75%);
     border: 1px solid var(--rim);
     border-radius: 999px;
-    box-shadow: 0 1px 2px #05091d99;
+    box-shadow: inset 0 1px #ffffff12, 0 1px 1px #03061970;
   }
   .name, #more {
     display: block;
-    height: 18px;
-    padding: 0 6px;
-    max-width: 100%;
+    height: 19px;
+    padding: 0 8px;
+    max-width: 96%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     text-align: center;
   }
-  .name { min-width: 36px; pointer-events: none }
-  [data-pose="ask"] .name, .pet:disabled .name, #more { color: var(--light) }
-  #more { order: 6; margin-left: 2px; min-width: 30px; font-variant-numeric: tabular-nums }
+  .name { min-width: 44px; pointer-events: none }
+  [data-pose="ask"] .name, #more[data-pose="ask"] {
+    color: #ffe39c;
+    background: linear-gradient(#3d2b2c, #1b1421 75%);
+  }
+  .pet:disabled .name { color: #c0cfe7 }
+  #more { order: 6; min-width: 32px; color: var(--light); font-variant-numeric: tabular-nums }
   .pet:enabled:is(:hover, :focus-visible) .name {
-    background: #151c4a;
+    background: #18243f;
     border-color: var(--light);
-    color: var(--light);
+    color: var(--ice);
   }
   #tip {
     grid-area: 1 / 1 / 2 / 3;
     position: relative;
     justify-self: start;
     max-width: 500px;
-    padding: 0 8px;
+    padding: 0 9px;
     white-space: nowrap;
     overflow: hidden;
     pointer-events: none;
@@ -114,12 +184,12 @@
   #project { font-weight: 500; color: var(--muted) }
   #state { color: var(--light); white-space: nowrap }
   #project::before, #state::before { content: " · "; color: #8292bd }
-  /* A long prompt can use several lines to the left, clear of the faces. */
+  /* Long prompts wrap beside the orbs, within the host's 1600px cap. */
   #widget.wrap #tip {
     grid-area: 1 / 1 / 3 / 2;
     align-self: center;
-    max-width: clamp(408px, var(--detail-width), 1000px);
-    max-height: 122px;
+    max-width: clamp(408px, var(--detail-width), 940px);
+    max-height: 132px;
     line-height: 14px;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -134,8 +204,8 @@
     grid-area: 1 / 3;
     display: grid;
     place-items: center;
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     border-color: #42547d;
     color: var(--muted);
     opacity: 0;
@@ -143,111 +213,72 @@
     transition: opacity .12s;
   }
   #widget:hover #quit, #quit:focus-visible { opacity: 1; pointer-events: auto }
-  #quit:is(:hover, :focus-visible) { border-color: var(--err); color: var(--err) }
-
-  /* The shared model has interchangeable tools, hands and expressions. */
-  .pet:not([data-pose="type"]) .typing,
-  .pet:not([data-pose="scan"]) .scanning,
-  .pet:not([data-pose="fix"]) .fixing,
-  .pet:not([data-pose="spin"]) .spinning,
-  .pet:not([data-pose="ask"]) .asking,
-  .pet:not([data-pose="sleep"]) .zzz,
-  .pet:not([data-pose="offline"]) .signal,
-  .pet:enabled .resting, .pet:disabled .awake,
-  .pet:not([data-pose="ask"]):enabled .notice,
-  .pet[data-pose="ask"] .smile { display: none }
+  #quit:is(:hover, :focus-visible) { border-color: #ff7194; color: #ff97ae }
 
   @keyframes appear {
-    from { opacity: 0; transform: scale(.8) translateY(4px) }
-    72% { transform: scale(1.012) }
+    from { opacity: 0; transform: translateY(7px) scale(.78) }
+    72% { opacity: 1 }
   }
-  @keyframes depart { to { opacity: 0; transform: scale(.78) translateY(-5px) } }
-  /* Align the small movements to 125 ms steps so WebKit can reuse frames.
-     The session sets a different starting beat for each pet. */
-  .pet g { transform-box: fill-box; transform-origin: center }
-  .torso { animation: bob 4s steps(4) var(--phase) infinite }
-  .pet:enabled .beacon { animation: pulse 2.5s steps(5) var(--phase) infinite }
-  .eyes { animation: blink 10s steps(1) var(--phase) infinite }
-  .gaze { animation: glance 10s steps(3) var(--phase) infinite }
-  .pet .head { transform-origin: center bottom; transform: rotate(var(--tilt, 0deg)) }
-  @keyframes bob { 50% { transform: translateY(-2.3%) } }
-  @keyframes pulse { 50% { opacity: .34 } }
-  @keyframes blink {
-    0%, 31.25%, 33.75%, 90%, 92.5%, 100% { transform: scaleY(1) }
-    32.5%, 91.25% { transform: scaleY(.09) }
-  }
-  @keyframes glance {
-    0%, 17.5%, 32.5%, 65%, 80%, 100% { transform: none }
-    21.25%, 28.75% { transform: translate(-8%, 5%) }
-    68.75%, 76.25% { transform: translate(8%, -4%) }
-  }
+  @keyframes depart { to { opacity: 0; transform: translateY(-5px) scale(.8) } }
 
-  /* Call once, then settle on the platform with the hand still raised. */
-  [data-pose="ask"] { --tilt: -5deg }
-  [data-pose="ask"] .robot { animation: hop 5s steps(1) var(--phase) infinite }
-  [data-pose="ask"] .torso { animation: none }
-  .pet .wave { transform-origin: 25% 88%; animation: wave 5s steps(3) var(--phase) infinite }
-  [data-pose="ask"] .notice { animation: ping 5s steps(4) var(--phase) infinite }
-  @keyframes hop {
-    0%, 20%, 100% { transform: none }
-    2.5%, 17.5% { transform: translateY(1.5%) }
-    5%, 15% { transform: translateY(-3.5%) }
-    7.5%, 12.5% { transform: translateY(-6%) }
-    10% { transform: translateY(-7%) }
-  }
-  @keyframes wave {
-    0%, 30%, 100% { transform: none }
-    7.5%, 22.5% { transform: rotate(-22deg) }
-    15% { transform: rotate(10deg) }
-  }
-  @keyframes ping {
-    0%, 20%, 100% { transform: none }
-    10% { transform: scale(1.06) rotate(5deg) }
-  }
+  /* Every orbit is centred at (0, 0) in the -50 -44 100 96 viewBox. */
+  .orbit, .spin, .beat, .wave { transform-origin: 0 0 }
+  .orbit { transform: rotate(var(--tilt)) }
+  .pet:not([data-pose="ask"]) :is(.wave, .marker),
+  .pet:not([data-pose="busy"]) :is(.impulse, .spin) { display: none }
 
-  [data-pose="type"] { --tilt: 3deg }
-  .tap { animation: tap 2s steps(2) var(--phase) infinite }
-  .tap.right { animation-delay: calc(var(--phase) - 1s) }
-  .cursor { animation: pulse 1.5s steps(1) var(--phase) infinite }
-  @keyframes tap {
-    0%, 25%, 50%, 100% { transform: none }
-    12.5%, 37.5% { transform: translateY(32%) }
+  /* Keep motion on 125 ms beats so WebKit can reuse frames. Each session
+     gets its own phase and an even number of beats per pulse. */
+  [data-pose="busy"] .float { animation: drift calc(var(--tempo) * 2) steps(var(--ticks)) var(--phase) infinite }
+  [data-pose="busy"] .radiance { animation: pulse var(--tempo) steps(calc(var(--ticks) / 2)) var(--phase) infinite }
+  [data-pose="busy"] .spin { animation: rotate calc(var(--tempo) * 5) steps(calc(var(--ticks) * 5)) var(--phase) infinite }
+  [data-pose="busy"] .orbit { animation: tilt calc(var(--tempo) * 4) steps(calc(var(--ticks) * 2)) var(--phase) infinite }
+  [data-pose="busy"] .impulse {
+    stroke: white;
+    stroke-width: 1.36;
+    stroke-dasharray: 5 95;
+    animation: transmit var(--tempo) steps(var(--ticks)) var(--phase) infinite;
   }
-  [data-pose="scan"] { --tilt: -4deg }
-  .pet .lens { transform-origin: 74% 85%; animation: examine 4s steps(4) var(--phase) infinite }
-  @keyframes examine {
-    0%, 100% { transform: rotate(8deg) }
-    25%, 50% { transform: translate(-9%, 3%) rotate(-12deg) }
-    75% { transform: translateY(8%) rotate(10deg) }
+  [data-pose="busy"] .impulse.return {
+    animation-delay: calc(var(--phase) - 1.5s);
+    animation-direction: reverse;
   }
-  [data-pose="fix"] { --tilt: -3deg }
-  .pet .wrench { transform-origin: 36% 76%; animation: turn 2.5s steps(3) var(--phase) infinite }
-  .sparks { animation: sparks 2.5s steps(2) var(--phase) infinite }
-  @keyframes turn {
-    0%, 20%, 80%, 100% { transform: none }
-    35%, 65% { transform: rotate(14deg) }
-    50% { transform: rotate(-26deg) }
-  }
-  @keyframes sparks {
-    0%, 25%, 55%, 100% { opacity: 0; transform: scale(.4) }
-    35%, 65% { opacity: 1; transform: scale(.9) }
-    45%, 75% { opacity: 0; transform: translateY(-18%) scale(1.1) }
-  }
-  [data-pose="spin"] { --tilt: 5deg }
-  .cog { animation: rotate 8s steps(64) var(--phase) infinite }
-  .crank { animation: rotate 4s steps(32) var(--phase) infinite reverse }
+  @keyframes drift { 50% { transform: translateY(-1.8px) } }
+  @keyframes pulse { 50% { opacity: .4 } }
   @keyframes rotate { to { transform: rotate(1turn) } }
+  @keyframes tilt { 50% { transform: rotate(calc(var(--tilt) + 11deg)) } }
+  @keyframes transmit { to { stroke-dashoffset: -100 } }
 
-  .pet:disabled { --tilt: 7deg }
-  .pet:disabled .torso { transform-origin: center bottom; animation: breathe 6s steps(6) infinite }
-  [data-pose="sleep"] .notice { animation: dream 6s steps(6) infinite }
-  @keyframes breathe {
-    0%, 100% { transform: translateY(2%) scaleY(.97) }
-    50% { transform: translateY(-.7%) }
+  [data-pose="ask"] .beat { animation: heartbeat 2.5s steps(2) var(--phase) infinite }
+  [data-pose="ask"] .radiance { animation: kindle 2.5s steps(2) var(--phase) infinite }
+  [data-pose="ask"] .wave { opacity: 0; animation: ripple 2.5s steps(2) var(--phase) infinite }
+  @keyframes heartbeat {
+    0%, 20%, 40%, 100% { transform: scale(1) }
+    10% { transform: scale(1.045) }
+    30% { transform: scale(1.024) }
   }
-  @keyframes dream { 50% { transform: translateY(-12%); opacity: .78 } }
+  @keyframes kindle {
+    0%, 20%, 40%, 100% { opacity: .38 }
+    10%, 30% { opacity: 1 }
+  }
+  @keyframes ripple {
+    0% { transform: scale(.98) }
+    10% { opacity: .86; transform: scale(1.05); animation-timing-function: steps(16) }
+    90%, 100% { opacity: 0; transform: scale(1.22) }
+  }
+
+  .pet:disabled .float { animation: breathe 8s steps(16) infinite }
+  .pet:disabled .network { opacity: .19 }
+  .pet:disabled .radiance { opacity: .11 }
+  .pet:disabled .surface, .pet:disabled .emitter { opacity: .56 }
+  .pet:disabled .orbit { opacity: .65 }
+  [data-pose="offline"] .band { stroke-dasharray: 15 7 6 10 }
+  [data-pose="offline"] .band ellipse:last-child { stroke: #abb9c9 }
+  [data-pose="offline"] .satellites { display: none }
+  @keyframes breathe { 50% { opacity: .88; transform: translateY(-1.5px) } }
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important }
+    .impulse { display: none }
   }
 </style>
 </head>
@@ -262,207 +293,227 @@
   </button>
 </main>
 
-<!-- Paints and reusable parts are defined once, even with six robots. -->
+<!-- The lights and paths are shared. Coordinates are in pixels at desktop scale. -->
 <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="pearl" cx=".39" cy=".2" r=".84">
-      <stop stop-color="#fff"/><stop offset=".33" stop-color="#f8fdff"/>
-      <stop offset=".59" stop-color="#cfe5ff"/><stop offset=".78" stop-color="#8abaff"/>
-      <stop offset=".91" stop-color="#4574d6"/><stop offset="1" stop-color="#8dfaff"/>
+    <radialGradient id="backing">
+      <stop offset=".63" stop-color="#02071d"/>
+      <stop offset=".74" stop-color="#02071d" stop-opacity=".66"/>
+      <stop offset=".86" stop-color="#070e2d" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#070e2d" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="shell">
-      <stop stop-color="#83b8f7"/><stop offset=".27" stop-color="#e7f6ff"/>
-      <stop offset=".42" stop-color="#fff"/><stop offset=".73" stop-color="#8abaff"/>
-      <stop offset=".91" stop-color="#356ab6"/><stop offset="1" stop-color="#8dfaff"/>
-    </linearGradient>
-    <radialGradient id="visor" cx=".48" cy=".36" r=".72">
-      <stop stop-color="#162d61"/><stop offset=".67" stop-color="#061236"/>
-      <stop offset=".88" stop-color="#010824"/><stop offset="1" stop-color="#2154af"/>
+    <radialGradient id="skylight" cx=".33" cy=".19" r=".72">
+      <stop stop-color="#fff" stop-opacity=".66"/>
+      <stop offset=".36" stop-color="#bde7ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="glass" x2=".15" y2="1">
-      <stop stop-color="#fff" stop-opacity=".77"/><stop offset=".27" stop-color="#a4ecff" stop-opacity=".42"/>
-      <stop offset="1" stop-color="#5c93ff" stop-opacity="0"/>
+    <linearGradient id="gold" x1=".15" y1="0" x2=".85" y2="1">
+      <stop stop-color="#fff8ba"/><stop offset=".46" stop-color="#ffdc64"/>
+      <stop offset="1" stop-color="#ff9228"/>
     </linearGradient>
-    <linearGradient id="trim" x2="0" y2="1">
-      <stop stop-color="#214797"/><stop offset=".46" stop-color="#080e38"/>
-      <stop offset=".72" stop-color="#2864d6"/><stop offset="1" stop-color="#e5ffff"/>
-    </linearGradient>
-    <linearGradient id="steel">
-      <stop stop-color="#5fe6ff"/><stop offset=".1" stop-color="#212590"/>
-      <stop offset=".25" stop-color="#0b0d43"/><stop offset=".5" stop-color="#3572d4"/>
-      <stop offset=".78" stop-color="#050d3d"/><stop offset=".95" stop-color="#301fa8"/>
-      <stop offset="1" stop-color="#868cff"/>
-    </linearGradient>
-    <radialGradient id="cobalt" cx=".4" cy=".19" r=".86">
-      <stop stop-color="#98ffff"/><stop offset=".4" stop-color="#2670ff"/>
-      <stop offset=".84" stop-color="#153bba"/><stop offset="1" stop-color="#242091"/>
-    </radialGradient>
+    <g id="star">
+      <circle r="3.9" fill="var(--flare)"/>
+      <path d="M0-2.9Q.3-.3 2.6 0Q.3.3 0 2.9Q-.3.3-2.6 0Q-.3-.3 0-2.9" fill="#fff"/>
+      <circle r=".72" fill="white"/>
+    </g>
+    <g id="node">
+      <circle r="3.7" fill="var(--hotspot)"/>
+      <circle r=".75" fill="white"/>
+    </g>
 
-    <!-- The lower lip and the two light rings stay put during a jump. -->
-    <g id="platform">
-      <path d="M5 79v3a33 6 0 0 0 66 0v-3Z" fill="url(#steel)" stroke="#070b24" stroke-width="2"/>
-      <ellipse cx="38" cy="79" rx="33" ry="6" fill="#101b5a" stroke="#070b24" stroke-width="1.8"/>
-      <ellipse cx="38" cy="79" rx="31.8" ry="5.4" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.3"/>
-      <ellipse cx="38" cy="79" rx="26.5" ry="3.7" fill="currentColor" fill-opacity=".4" stroke="currentColor" stroke-width=".9"/>
-      <path d="M13 85q25 5 50 0" stroke="currentColor" stroke-width="1.2" fill="none"/>
-      <path d="M24 84q14 1.5 28 0" stroke="#fff" stroke-width="1" fill="none"/>
-      <ellipse cx="38" cy="79" rx="21" ry="2.7" fill="#08102f" opacity=".72"/>
+    <!-- Four sets of folds, with common junctions for the travelling signals. -->
+    <g id="cortex">
+      <path d="M1.6-12C.5-20 7-23 11-17C16-20 21-16 20-12Q26-10 23-4C28-1 26 5 22 7C23 12 18 16 14 14Q9 20 4 15C.6 12 4 8 2 4S3-5 1.6-12Z"/>
+      <path d="M2-12Q5-19 11-17C11-13 6-14 6-9M11-17C15-12 19-16 20-12Q14-14 15-7C20-11 24-5 23-4
+               M2-4Q4-9 10-9T11-17M6-9Q4-5 8-4T8 5M13 12C18 10 13 5 22 7M4 15Q10 16 13 12C20 15 19 8 22 7
+               M6 1C16 3 9-5 15-7Q20-10 23-4M8 5Q10-1 17 1C23 3 25 0 23-4M4 10Q8 11 8 5" stroke-width=".47"/>
+      <path d="M2-12C1-17 9-20 11-17C12-14 17-18 20-12Q23-8 23-4C25 3 22 5 17 6T14 14Q6 18 3 13
+               M2-9C7-19 7-5 2-3M2-11Q5-16 9-12T15-7Q21-10 23-4M8 5Q8 0 16 0T23-4
+               M2 3Q9 0 12-4T19-9M3 11Q3 15 13 12C17 15 20 8 22 7M8 5Q16 1 22 7M13 12Q7 17 5 13" stroke-width=".41" opacity=".86"/>
     </g>
-    <g id="boot" stroke="#070b24" stroke-width="1.6">
-      <path d="M24 66h11l-1 11H23Z" fill="url(#steel)"/>
-      <path d="M23 70q5-1 11 1l-.5 6-11 .2Z" fill="url(#shell)"/>
-      <path d="M18.5 77.5Q19 72 27 72q8 0 8 5v1.5q-1 2.1-9 2.1-8 0-7.5-3.1Z" fill="url(#pearl)"/>
-      <path d="M21 76.5q2-3 6-2.7" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <g id="arbor">
+      <path d="M1 4Q4-4 2-11T9-20Q11-15 16-15C21-14 22-9 23-4S27 3 22 7Q16 10 13 12T4 16Z"/>
+      <path d="M2-11Q4-17 11-17C15-18 21-16 21-10M6-9Q5-13 11-17Q10-9 15-7M8 5Q5-3 15-7Q22-8 23-4
+               M2-3Q9-3 10-10T18-12M8 5Q12 2 19 3T23-4M13 12Q11 5 19 3M3 12Q6 13 13 12Q23 13 22 7" stroke-width=".46"/>
+      <path d="M1 17C10 18 7 8 14 7S26 6 23-4M1-3Q6-9 13-11T21-14" stroke="var(--ice)" stroke-width=".68"/>
     </g>
-    <g id="chassis">
-      <path d="M24 62q0 11 14 11t14-11" fill="#102463" stroke="#070b24" stroke-width="2"/>
-      <path d="M22.5 54Q22 46 38 46t15.5 8Q53 71 38 71T22.5 54Z" fill="url(#pearl)" stroke="#070b24" stroke-width="1.8"/>
-      <path d="M24 51q14 5 28 0l-1 6q-13-4-26 0Z" fill="#193b88" opacity=".56"/>
-      <path d="M29 57q0-3 9-3t9 3q-1 10-9 10t-9-10Z" fill="url(#cobalt)" stroke="url(#trim)" stroke-width="1.5"/>
-      <path d="M38 55.6q.7 3.6 4.9 4.7-3.8.7-4.9 5-1.2-4.2-4.9-5 4-1.1 4.9-4.7Z" fill="currentColor"/>
-      <circle cx="38" cy="60.3" r="1.5" fill="white"/>
+    <g id="lattice">
+      <path d="M1-8L5-18L11-17L19-14L23-4L25 3L22 7L13 12L8 17L3 14L1 5ZM2-8L11-17L15-7L23-4L16 2L22 7M8 5L16 2L13 12L3 14"/>
+      <path d="M5-18L6-9L19-14L15-7L6-9L8 5L2-1L15-7L16 2L25 3M1 5L8 5L13 12L22 7L8 5L8 17M2-1L5-18" stroke-width=".49"/>
+      <path d="M2-1L6-9L11-17L23-4L22 7L8 17L1 5" stroke="var(--ice)" stroke-width=".6"/>
     </g>
-    <g id="arm" stroke="#070b24" stroke-width="1.6">
-      <path d="M23 50q-10 3-10 14l7 1 7-11q0-4-4-4Z" fill="url(#pearl)"/>
-      <ellipse cx="16" cy="63" rx="4.6" ry="4.3" fill="#153b85"/>
+    <g id="helix">
+      <path d="M1.6-12C2-23 12-19 15-13C23-15 26-10 23-4C28 4 22 10 17 10C15 19 2 19 2 9Q5 2 1.6-12Z"/>
+      <path d="M1.6-12Q6-15 11-17C22-20 20-5 15-7C10-9 12-14 18-12T23-4M11-17Q2-6 12-6T18-12
+               M6-9C-2-3 10 0 15-7M13 12C11 6 25 5 23-4M4 13C4 6 12 11 17 10Q24 9 22 7M3-5Q9 4 15 0T23-4" stroke-width=".46"/>
+      <path d="M2 0Q12-4 11-17M15-7Q23 1 14 3T13 12Q9 8 4 14" stroke="var(--ice)" stroke-width=".68"/>
     </g>
-    <g id="hand" stroke="#081136" stroke-width="1.5">
-      <rect x="-5.5" y="-4.6" width="11" height="9.2" rx="4.4" fill="url(#pearl)"/>
-      <path d="M-1.9 2v1.6M1 2v1.6" stroke="#4070b7" stroke-width="1.2"/>
+    <path id="axon" pathLength="100" d="M.5 22C1 14 9 13 8 5S.5-2 6-9Q12-16 6-17"/>
+    <g id="tracts" fill="none">
+      <path d="M0 24C2 14 10 18 11 8T20 6Q25 6 23-4M.5 19Q0 13 5 8T6 0Q3-3 6-9Q8-13 15-7" stroke="var(--fiber)" stroke-width=".43" opacity=".77"/>
+      <path d="M2 3C7-1 15-1 15-7S11-12 11-17M8 5C13 0 19 7 21-1Q21-6 15-7" stroke="var(--fiber)" stroke-width=".71"/>
+      <path d="M1.5 18Q3 14 13 12C15 5 19 10 22 7M8 5Q8 9 13 12" stroke="var(--tract)" stroke-width=".73"/>
+      <use href="#axon" stroke="var(--tract)" stroke-width=".89"/>
     </g>
-    <g id="rest">
-      <path d="M12.7 62q4.3 2.5 8.6 1l.7 6h-11Z" fill="url(#shell)" stroke="#070b24" stroke-width="1.5"/>
-      <use href="#hand" x="16" y="69"/>
+    <g id="junctions">
+      <use href="#star" x="11" y="-17"/><use href="#star" x="23" y="-4"/>
+      <circle cx="6" cy="-9" r=".8"/><circle cx="13" cy="12" r=".74"/>
+      <circle cx="15" cy="-7" r=".66"/><circle cx="8" cy="5" r=".82"/>
+      <circle cx="22" cy="7" r=".7"/><circle cx="2" cy="-3" r=".6"/>
     </g>
-    <g id="helmet">
-      <path d="M38 18v-8" stroke="#070b24" stroke-width="3.6"/>
-      <path d="M38 17v-6" stroke="#d2f4ff" stroke-width="1.4"/>
-      <ellipse cx="38" cy="17.6" rx="5.3" ry="3" fill="url(#steel)" stroke="#070b24" stroke-width="1.5"/>
-      <circle cx="38" cy="10" r="3.3" fill="currentColor" stroke="#070b24" stroke-width="1.6"/>
-      <circle cx="37.2" cy="9.3" r="1.35" fill="#fff"/>
-      <rect x="6.5" y="26" width="63" height="16" rx="6" fill="url(#trim)" stroke="#070b24" stroke-width="1.9"/>
-      <path d="M9.5 30v8M66.5 30v8" stroke="currentColor" stroke-width="2.4"/>
-      <path d="M11 35C11 21.5 21 16.5 38 16.5S65 22 65 35C65 47 55 52.5 38 52.5S11 47 11 35Z" fill="url(#pearl)" stroke="#070b24" stroke-width="1.9"/>
-      <path d="M16.5 26q6-9 23-7M55 48q6-3.5 7-9" fill="none" stroke="#fff" stroke-width="1.4"/>
-      <path d="M16 36q0-12.7 22-12.7T60 36Q60 48 38 48T16 36Z" fill="url(#visor)" stroke="url(#trim)" stroke-width="2"/>
-      <path d="M17 36Q17 24 38 24q17 0 20 8c-11-5-31 5-41 4Z" fill="url(#glass)"/>
-      <path d="M20 30q3-4 12-4.5M53 44q4-1 5-5" fill="none" stroke="#cbfaff" stroke-opacity=".78" stroke-width="1.1"/>
-    </g>
-    <g id="eye">
-      <ellipse rx="6.7" ry="7.1" fill="currentColor" opacity=".1"/>
-      <rect x="-3.7" y="-5" width="7.4" height="10" rx="3.7" fill="currentColor" opacity=".3"/>
-      <rect x="-2.8" y="-4.3" width="5.6" height="8.6" rx="2.8" fill="currentColor"/>
-      <ellipse cx="-.55" cy="-1.2" rx="1.65" ry="2.1" fill="#fff"/>
-    </g>
-    <path id="bubble" d="M56 3.5h10a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6h-6l-5 3 .8-3a6 6 0 0 1-5.8-6v-5a6 6 0 0 1 6-6Z"/>
-    <path id="teeth" d="M0-7V7M-7 0H7M-5-5L5 5M-5 5L5-5"/>
-    <g id="gear" fill="none" stroke-linecap="butt">
-      <use href="#teeth" stroke="#070b24" stroke-width="6"/>
-      <circle r="5.8" fill="#070b24" stroke="#070b24" stroke-width="3"/>
-      <use href="#teeth" stroke="currentColor" stroke-width="3.3"/>
-      <circle r="4.4" fill="#11225a" stroke="currentColor" stroke-width="3.5"/>
-      <circle r="1.5" fill="#fff"/>
-    </g>
+
+    <!-- Hide the far half of the orbit only where it passes behind the glass. -->
+    <clipPath id="near">
+      <path clip-rule="evenodd" d="M-50-50H50V50H-50Z M-34.5 0A34.5 34.5 0 0 1 34.5 0Z"/>
+    </clipPath>
   </defs>
 </svg>
 
 <template id="pet">
   <button class="pet" type="button">
-    <svg viewBox="0 -2 76 92" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
-      <use class="dock" href="#platform"/>
-      <g class="robot">
-        <use href="#boot"/><use href="#boot" transform="translate(76 0) scale(-1 1)"/>
-        <g class="torso">
-          <use href="#arm"/><use href="#arm" transform="translate(76 0) scale(-1 1)"/>
-          <use href="#chassis"/>
-          <g class="head">
-            <g class="beacon" fill="currentColor">
-              <circle cx="38" cy="10" r="6.5" opacity=".16"/>
-              <circle cx="38" cy="10" r="5" opacity=".24"/>
-            </g>
-            <use href="#helmet"/>
-            <g class="awake gaze">
-              <g class="eyes"><use href="#eye" x="29.5" y="35.5"/><use href="#eye" x="46.5" y="35.5"/></g>
-              <path class="smile" d="M35 41q3 3.6 6 0" fill="none" stroke="currentColor" stroke-width="1.7"/>
-              <ellipse class="asking" cx="38" cy="41" rx="1.9" ry="2.2" fill="currentColor"/>
-            </g>
-            <g class="resting" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M25 36q4.5 4 9 0m8 0q4.5 4 9 0"/>
-              <path class="zzz" d="M36 42q2 1.6 4 0"/>
-              <path class="signal" d="M36 43q2-3 4 0"/>
-            </g>
-          </g>
-          <g class="resting">
-            <use href="#rest"/><use href="#rest" transform="translate(76 0) scale(-1 1)"/>
+    <svg viewBox="-50 -44 100 96" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+      <!-- These paints inherit this session's colours, even when its state changes. -->
+      <defs>
+        <radialGradient data-paint="glass" fx=".4" fy=".36">
+          <stop offset=".47" stop-color="var(--deep)"/><stop offset=".78" stop-color="var(--ink)"/>
+          <stop offset=".9" stop-color="var(--ink)"/><stop offset=".969" stop-color="var(--deep)"/>
+          <stop offset="1" stop-color="var(--light)"/>
+        </radialGradient>
+        <linearGradient data-paint="edge" x1=".15" y1=".08" x2=".8" y2=".92">
+          <stop stop-color="#fff"/><stop offset=".14" stop-color="var(--light)"/>
+          <stop offset=".39" stop-color="var(--blue)"/><stop offset=".68" stop-color="var(--violet)"/>
+          <stop offset=".87" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--ice)"/>
+        </linearGradient>
+        <radialGradient data-paint="aura">
+          <stop stop-color="var(--light)" stop-opacity=".66"/>
+          <stop offset=".42" stop-color="var(--blue)" stop-opacity=".54"/>
+          <stop offset=".78" stop-color="var(--violet)" stop-opacity=".3"/>
+          <stop offset="1" stop-color="var(--blue)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient data-paint="flare">
+          <stop stop-color="#fff"/><stop offset=".17" stop-color="var(--ice)"/>
+          <stop offset=".42" stop-color="var(--light)" stop-opacity=".7"/>
+          <stop offset="1" stop-color="var(--blue)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient data-paint="hotspot">
+          <stop stop-color="#fff"/><stop offset=".35" stop-color="var(--hot)"/>
+          <stop offset="1" stop-color="var(--violet)" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient data-paint="fiber" gradientUnits="userSpaceOnUse" x1="2" y1="-20" x2="12" y2="17">
+          <stop stop-color="var(--ice)"/><stop offset=".32" stop-color="var(--light)"/>
+          <stop offset=".75" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--ice)"/>
+        </linearGradient>
+        <linearGradient data-paint="tract" gradientUnits="userSpaceOnUse" x1="16" y1="-14" x2="2" y2="18">
+          <stop stop-color="var(--light)"/><stop offset=".34" stop-color="var(--violet)"/>
+          <stop offset=".66" stop-color="var(--hot)"/><stop offset="1" stop-color="var(--ice)"/>
+        </linearGradient>
+        <linearGradient data-paint="ring">
+          <stop stop-color="var(--ice)"/><stop offset=".15" stop-color="var(--violet)"/>
+          <stop offset=".38" stop-color="var(--violet)" stop-opacity=".55"/>
+          <stop offset=".62" stop-color="var(--blue)" stop-opacity=".5"/>
+          <stop offset=".9" stop-color="var(--light)"/><stop offset="1" stop-color="white"/>
+        </linearGradient>
+        <linearGradient data-paint="beam" x2="0" y2="1">
+          <stop stop-color="var(--blue)" stop-opacity="0"/>
+          <stop offset=".58" stop-color="var(--blue)" stop-opacity=".36"/>
+          <stop offset="1" stop-color="var(--light)" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+
+      <!-- A stationary emitter below the levitating glass. -->
+      <g class="emitter" transform="translate(0 44)">
+        <ellipse rx="31" ry="7.5" fill="url(#backing)" opacity=".84"/>
+        <ellipse rx="34" ry="8" fill="var(--aura)"/>
+        <path d="M-22.5 0V1.8A22.5 4.2 0 0 0 22.5 1.8V0Z" fill="var(--ring)" stroke="var(--ink)" stroke-width=".55"/>
+        <ellipse rx="22.5" ry="4.5" fill="var(--ink)" stroke="var(--edge)" stroke-width=".74"/>
+        <ellipse rx="17.5" ry="3.2" fill="var(--aura)" stroke="var(--blue)" stroke-width=".62"/>
+        <ellipse rx="13.4" ry="2.35" fill="var(--flare)" stroke="var(--light)" stroke-width=".62"/>
+        <path d="M-20-25H20L5 0Q0 2-5 0Z" fill="var(--beam)" opacity=".54"/>
+        <path d="M-12-21L-3 0H-2L-10-21ZM12-21L3 0H2L10-21ZM-.4-23H.4V0H-.4Z" fill="var(--beam)" opacity=".64"/>
+        <ellipse rx="26" ry="1.45" fill="var(--flare)"/>
+        <ellipse rx="12" ry="5.5" fill="var(--flare)" class="radiance"/>
+      </g>
+
+      <g class="float">
+        <ellipse rx="48.5" ry="42" fill="url(#backing)"/>
+        <ellipse rx="49.5" ry="42" fill="var(--aura)"/>
+        <g class="wave" fill="none">
+          <circle r="35" stroke="#944115" stroke-width="2" opacity=".46"/>
+          <circle r="35" stroke="var(--light)" stroke-width="1.08"/>
+        </g>
+        <g class="beat">
+          <circle r="35.25" fill="#050922" opacity=".38"/>
+          <circle r="34.4" fill="var(--glass)" stroke="var(--edge)" stroke-width=".93"/>
+          <g class="radiance">
+            <circle r="32" fill="var(--aura)"/>
+            <ellipse cy="7" rx="27" ry="17" fill="var(--hotspot)" opacity=".26"/>
           </g>
 
-          <g class="asking">
-            <use href="#rest"/>
-            <g class="wave" stroke="#070b24" stroke-width="1.6">
-              <path d="M56 62q1-6 5-9l7 3q-1 7-6 10-6 1-6-4Z" fill="url(#pearl)"/>
-              <path d="M60 55l7 3" stroke="#174386" stroke-width="2"/>
-              <path d="M60.5 53l-3-4q-1.5-3 1.2-3l2.8 2.1-.2-5.1q.3-3 3-1l.5 4 .7-5q1.8-2 3 .4l-.5 5.5 1.8-3.4q2.9-.8 2.4 2l-2.5 7q-3 6-9.2.5Z" fill="url(#pearl)"/>
-              <circle cx="65.2" cy="51.5" r="2.2" fill="currentColor" stroke="#3264ac" stroke-width="1"/>
+          <ellipse rx="9" ry="27" fill="url(#backing)" opacity=".45"/>
+          <g class="network">
+            <g fill="var(--flare)" opacity=".46">
+              <ellipse cx="-13" cy="-8" rx="14" ry="13"/>
+              <ellipse cx="13" cy="-8" rx="14" ry="13"/>
+            </g>
+            <g fill="none" stroke="var(--fiber)" stroke-width=".69">
+              <use class="folds"/><use class="folds" transform="scale(-1 1)"/>
+              <path d="M-8 5Q0-1 8 5M-5 10Q0 4 5 10M-2-3Q0-1 2-3" stroke-width=".67"/>
+            </g>
+            <use href="#tracts"/><use href="#tracts" transform="scale(-1 1)"/>
+            <g fill="none">
+              <use href="#axon" class="impulse"/>
+              <use href="#axon" class="impulse return" transform="scale(-1 1)"/>
+            </g>
+            <g fill="white">
+              <use href="#junctions"/><use href="#junctions" transform="scale(-1 1)"/>
+              <use href="#node" x="-6" y="-9"/><use href="#node" x="15" y="-7"/>
+              <use href="#node" x="-13" y="12"/><use href="#node" x="8" y="5"/>
+              <use href="#star" transform="translate(0 3) scale(1.12)"/>
+              <ellipse cy="22" rx="3.5" ry="2.3" fill="var(--flare)"/>
             </g>
           </g>
 
-          <!-- Alternating taps behind a little terminal. -->
-          <g class="typing">
-            <g class="tap"><use href="#hand" x="21" y="57.5"/></g>
-            <g class="tap right"><use href="#hand" x="55" y="57.5"/></g>
-            <path d="M21 62q-1-3 2-3h30q3 0 2 3l-3 12H24Z" fill="url(#trim)" stroke="#070b24" stroke-width="1.7"/>
-            <path d="M23.5 61h29l-2.4 10H26Z" fill="#0a153e" stroke="currentColor" stroke-width="1"/>
-            <path d="M29 63.5l4 2.5-3 2.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
-            <path class="cursor" d="M36 68h5" stroke="currentColor" stroke-width="1.9"/>
-            <path d="M20 73h36l-2 3H22Z" fill="url(#shell)" stroke="#070b24" stroke-width="1.5"/>
+          <!-- Reflections on the front surface and caustic at the south pole. -->
+          <g class="surface">
+            <ellipse cx="-4" cy="-15" rx="26.5" ry="15.3" transform="rotate(-21 -4 -15)" fill="url(#skylight)"/>
+            <path d="M-27-15Q-19-30 1-31C-13-32.4-25-23-27-15" fill="white" opacity=".8"/>
+            <ellipse cx="-22.6" cy="-17.7" rx="2.4" ry="1.05" fill="white" opacity=".68" transform="rotate(-53 -22.6 -17.7)"/>
+            <path d="M-31.5-9A33 33 0 0 1-11-31M27 18Q32 11 32.7 3" stroke="var(--ice)" stroke-width=".63" fill="none"/>
+            <path d="M-26 18C-18 29 11 32 25 19Q1 47-26 18" fill="var(--blue)" opacity=".28"/>
+            <path d="M-21 24Q-3 38 19 26Q-4 36-21 24" fill="var(--light)"/>
+            <ellipse cy="31.7" rx="16" ry="3" fill="var(--flare)"/>
           </g>
+        </g>
 
-          <g class="scanning">
-            <use href="#rest"/>
-            <path d="M58 64l-4-9 7-2 3 9Z" fill="url(#shell)" stroke="#070b24" stroke-width="1.6"/>
-            <g class="lens">
-              <path d="M53 44l6 11" stroke="#070b24" stroke-width="6"/>
-              <path d="M53 44l6 11" stroke="#4b80dc" stroke-width="2.5"/>
-              <circle cx="48" cy="36" r="10" fill="#4de1ff" fill-opacity=".2" stroke="#070b24" stroke-width="4.5"/>
-              <circle cx="48" cy="36" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M40.7 35q1.5-6 7-6.3M54 40l1-2" fill="none" stroke="white" stroke-width="1.6"/>
-              <use href="#hand" x="59" y="56"/>
-            </g>
+        <g class="orbit" fill="none" clip-path="url(#near)">
+          <g class="band">
+            <ellipse rx="45" ry="18" stroke="#060a27" stroke-opacity=".56" stroke-width="1.95"/>
+            <ellipse rx="45" ry="18" stroke="var(--ring)" stroke-opacity=".17" stroke-width="3.2"/>
+            <ellipse rx="45" ry="18" stroke="var(--ring)" stroke-width="1"/>
           </g>
-
-          <g class="fixing">
-            <use href="#rest"/>
-            <g class="wrench">
-              <path d="M55 68l2-14q-8-6 .4-14l.5 6 5 1 3-5.5q6 8-3 13.5l-2.5 14q-3.5 4-5.4-1Z" fill="url(#pearl)" stroke="#070b24" stroke-width="1.8"/>
-              <path d="M60 55l-1 7" stroke="#2856bc" stroke-width="2"/>
-              <use href="#hand" x="59" y="61"/>
-            </g>
-            <g class="sparks" stroke="#0c1234" stroke-width="1.1">
-              <path d="M68 30l1.6 4.6L74 36l-4.4 1.5L68 42l-1.4-4.5L62 36l4.6-1.4Z" fill="currentColor"/>
-              <circle cx="72" cy="27" r="1.7" fill="white"/>
-            </g>
+          <g class="satellites">
+            <use href="#star" transform="translate(35.6 11) scale(1.13)"/>
+            <use href="#star" transform="translate(-41.2 7.25) scale(.78)"/>
           </g>
-
-          <g class="spinning">
-            <path d="M16 63q10 10 17 4l14-2 13-2" stroke="#070b24" stroke-width="9" fill="none"/>
-            <path d="M16 63q10 10 17 4l14-2 13-2" stroke="#66a0f1" stroke-width="5" fill="none"/>
-            <use href="#hand" x="23" y="68"/><use href="#hand" x="54" y="65"/>
-            <g class="cog"><use href="#gear" x="33" y="64"/></g>
-            <g class="crank"><use href="#gear" transform="translate(46 68) scale(.61)" color="#cfe5ff"/></g>
+          <!-- Project a rotating circle onto the same ellipse as the band. -->
+          <g transform="scale(1 .4)">
+            <g class="spin">
+              <circle r="45" pathLength="100" stroke="white" stroke-width="1" stroke-dasharray="5 2 1 17"/>
+              <g fill="var(--flare)">
+                <ellipse cx="-45" rx="3.5" ry="7"/><ellipse cx="45" rx="3.5" ry="7"/>
+              </g>
+              <g fill="white">
+                <ellipse cx="-45" rx="1" ry="2"/><ellipse cx="45" rx="1" ry="2"/>
+              </g>
+            </g>
           </g>
         </g>
       </g>
-
-      <!-- Dark speech bubbles also back the symbols on white desktops. -->
-      <g class="notice">
-        <use href="#bubble" fill="#0c1234" stroke="#070b24" stroke-width="3"/>
-        <use href="#bubble" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <g class="asking">
-          <path d="M61 7.5v5" stroke="currentColor" stroke-width="3"/>
-          <circle cx="61" cy="16.5" r="1.5" fill="currentColor"/>
-        </g>
-        <path class="zzz" d="M53.8 12h4.8l-4.8 5h5M61 8h6.5l-6.5 8h7" stroke="currentColor" stroke-width="1.9" fill="none"/>
-        <path class="signal" d="M54 9q7-5.5 14 0M56.5 12q4.5-3.5 9 0M60.8 16h.4M55 6l12 12" stroke="currentColor" stroke-width="2" fill="none"/>
+      <g class="marker" transform="translate(28 -29)">
+        <circle r="14" fill="var(--flare)" opacity=".7"/>
+        <rect x="-7.4" y="-7.4" width="14.8" height="14.8" rx="3" transform="rotate(45)" fill="url(#gold)" stroke="#291221" stroke-width="1.6"/>
+        <path d="M-1.2-4.7H1.2L.8 1H-.8Z" fill="#331925"/>
+        <circle cy="3.6" r="1.32" fill="#331925"/>
       </g>
     </svg>
     <span class="name pill" dir="auto"></span>
@@ -479,7 +530,9 @@ const tip = byId('tip');
 const quit = byId('quit');
 const params = new URLSearchParams(location.search);
 const limit = 6;
-const poses = ['type', 'scan', 'fix', 'spin'];
+const shapes = ['cortex', 'arbor', 'lattice', 'helix'];
+const tones = ['iris', 'azure', 'lagoon', 'ion'];
+let nextOrb = 0;
 const pets = new Map();
 const sleeper = Symbol('sleeper');
 let hovered = null;
@@ -489,6 +542,15 @@ function post(message) {
   window.webkit?.messageHandlers?.pets?.postMessage?.(message);
 }
 quit.addEventListener('click', () => post({quit: true}));
+// Drag anywhere on the widget to move the window; the host does the actual move. A drag must not count as a click.
+let dragFrom = null, dragged = false;
+window.addEventListener('mousedown', e => { if (e.button === 0) { dragFrom = [e.screenX, e.screenY]; dragged = false; } });
+window.addEventListener('mousemove', e => {
+  if (!dragFrom || !(e.buttons & 1)) { dragFrom = null; return; }
+  if (Math.hypot(e.screenX - dragFrom[0], e.screenY - dragFrom[1]) > 6) { dragFrom = null; dragged = true; post({drag: true}); }
+});
+window.addEventListener('click', e => { if (dragged) { dragged = false; e.stopPropagation(); e.preventDefault(); } }, true);
+window.addEventListener('dblclick', e => { if (!e.target.closest('button')) post({reset: true}); });
 
 let lastWidth, lastHeight;
 function reportSize(force = false) {
@@ -515,6 +577,7 @@ function showTip(pet) {
   byId('project').textContent = pet.project;
   byId('state').textContent = pet.state;
   tip.dataset.pose = pet.button.dataset.pose;
+  tip.dataset.tone = pet.button.dataset.tone;
   tip.style.left = '0px';
   if (tip.scrollWidth > tip.clientWidth) {
     // Leave about six lines for the full name and two for project/state.
@@ -549,13 +612,26 @@ function seedFor(id) {
 function createPet(id) {
   const button = byId('pet').content.firstElementChild.cloneNode(true);
   const pet = {button, label: button.querySelector('.name')};
+  // SVG paint URLs are document-wide. Give each keyed orb its own set once.
+  const number = ++nextOrb;
+  for (const paint of button.querySelectorAll('[data-paint]')) {
+    const key = paint.dataset.paint;
+    paint.id = key + '-' + number;
+    button.style.setProperty('--' + key, 'url(#' + paint.id + ')');
+  }
+  const seed = id === sleeper ? 0 : seedFor(id);
+  for (const folds of button.querySelectorAll('.folds')) {
+    folds.setAttribute('href', '#' + shapes[seed % shapes.length]);
+  }
   if (id === sleeper) {
     button.disabled = true;
   } else {
-    const seed = seedFor(id);
-    pet.job = poses[seed % poses.length];
     button.dataset.sessionId = id;
-    button.classList.toggle('mirror', !!(seed & 1));
+    // Mix low and high bits so IDs differing only in their suffix still vary.
+    const hue = (seed ^ (seed >>> 18)) >>> 0;
+    button.dataset.tone = tones[hue % tones.length];
+    button.style.setProperty('--tilt', ((seed >>> 8) % 73 - 42) + 'deg');
+    button.style.setProperty('--ticks', 20 + 2 * ((seed >>> 18) % 7));
     button.style.setProperty('--phase', -125 * ((seed >>> 8) % 80) + 'ms');
     button.addEventListener('click', () => post({open: id}));
     button.addEventListener('focus', () => {
@@ -592,7 +668,7 @@ function updatePet(session, index) {
   const pet = pets.get(id) || createPet(id);
   const {button, label} = pet;
   const resting = id === sleeper;
-  const pose = resting ? status : status === 'busy' ? pet.job : 'ask';
+  const pose = resting ? status : status === 'busy' ? 'busy' : 'ask';
   const name = displayName(session);
 
   // Flex order changes priority without detaching an animated SVG.
