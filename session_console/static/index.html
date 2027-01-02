@@ -1439,7 +1439,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 :root[data-theme="zodiac"] #sideOrb [stroke="url(#sorbRim)"]{stroke:url(#zMetal)}
 
 /* Keep wide Markdown tables legible inside a narrow chat or file preview. */
-:root:is([data-theme="strata"],[data-theme="lac"]){
+:root:is([data-theme="strata"],[data-theme="lac"],[data-theme="tet"]){
   table.md th{font-weight:600;color:var(--acc-text)}
   .tblwrap{container:table / inline-size}
   table.md :is(th,td){min-width:0;width:auto;white-space:normal;overflow-wrap:anywhere}
@@ -1843,8 +1843,8 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
   #tools .search::before{content:"";left:13px;top:11px;width:10px;height:10px;transform:none;border:1.4px solid var(--dim);border-radius:50%}
   #tools .search::after{content:"";position:absolute;left:22px;top:22px;width:6px;height:1.5px;background:var(--dim);transform:rotate(45deg)}
   #tools input#filter{height:36px;padding-left:35px;border-radius:var(--r-sm);background:var(--bg)}
-  #tools .chips{gap:4px}
-  #tools .chip{padding:5px 4px;font-size:11.5px;flex:auto;border-radius:5px;color:var(--muted);background:var(--raised)}
+  #tools .chips{display:block;text-wrap:balance;margin-block:-2px}
+  #tools .chip{padding:5px 4px;margin-block:2px;white-space:nowrap;font-size:11.5px;border-radius:5px;color:var(--muted);background:var(--raised)}
   #tools .chip.on{background:var(--acc-soft);border-color:var(--acc-border);color:var(--acc-text)}
   #tools .chip:hover{color:var(--fg);border-color:var(--acc-border)}
   #side .list{padding:12px 10px 16px}
@@ -2151,6 +2151,495 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
 }
+/* Tết • Hội An at midnight */
+:root[data-theme="tet"]{
+  color-scheme:dark;
+  --bg:#160f20;--panel:#221828;--raised:#302132;--popup:#291c2c;--code-bg:#150f1e;--stripe:#2a1e30;
+  --hover:#392638;--sel:#472533;--line:#483144;--line-strong:#725062;
+  --fg:#fff5eb;--muted:#e5ced2;--dim:#ccb6c5;--subtle:#c1afbf;--code-fg:#f6e9f2;
+  --acc:#ff9e89;--acc-text:#ffcd92;--acc-soft:#442232;--acc-border:#99525d;--on-acc:#310e18;
+  --user-bg:#401f30;--user-head:var(--user-bg);--tet-gold:#ffcc74;--tet-pink:#ffa4b8;
+  --ok:#72ead6;--ok-text:#adf8e5;--ok-soft:#163234;--ok-border:#38726c;
+  --busy:var(--ok);--busy-soft:var(--ok-soft);--busy-border:var(--ok-border);
+  --attention:#ffce66;--on-attention:#3a1707;--err:#ff98ab;
+  --btn:#342436;--btn-hover:#4b3044;--tool-bg:#1d1525;--tool:var(--tool-bg);
+  --r-sm:9px;--r:13px;--r-lg:17px;--shadow:0 12px 42px #0c031ba6;--ring:0 0 0 3px #ffaf8144;
+  --sans:"Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Space Grotesk","Be Vietnam Pro",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  ::selection{background:var(--acc-text);color:var(--on-acc)}
+  :is(input,textarea)::placeholder{opacity:1;color:var(--dim)}
+  :is(button,input,select):focus-visible{outline:2px solid var(--acc-text);outline-offset:1px}
+  :is(.chip .n,.grp.hiddengrp>.gh,.act>summary .tools,#logsBtn.off,#ghost,.msg.meta_user,.msg.user.pending,#ask.sent){opacity:1}
+  button.primary,#side header #newBtn{
+    color:#fff9ea;background:linear-gradient(165deg,#c72a40,#b31633);border:1px solid #f55b58;
+    box-shadow:inset 0 1px #ffbe835e,0 3px 15px #9e123b33}
+  button.primary:hover:not(:disabled),#side header #newBtn:hover{filter:none;background:#ce2640;border-color:#ffb681}
+  button:disabled,#compose .bar select.pill:disabled{opacity:1;color:var(--dim);background:var(--raised);border-color:var(--line);box-shadow:none}
+  #main{isolation:isolate}
+  .tet-library{position:absolute;pointer-events:none}
+  :is(.gstk,.stk,.atlas-sticker,.rb,#stageArt>svg,#stageArt .fx),#stageSubs .sub::after{display:none}
+  .tet-night,.tet-night>*,.tet-petals i,.tet-firework i{position:absolute;pointer-events:none}
+  .tet-night{
+    inset:0;z-index:-2;overflow:hidden;
+    background:radial-gradient(ellipse at 4% 24%,#b5233d4a,transparent 40%),
+      radial-gradient(ellipse at 93% 38%,#a8245144,transparent 39%),linear-gradient(#150f23,#2e1733 64%,#1a1022)}
+  .tet-night :is(.tet-petals,.tet-sky){inset:0}
+  .tet-town{width:100%;height:clamp(285px,28cqw,41dvh);bottom:0;left:0;opacity:.83}
+  .tet-bough{width:clamp(142px,16cqw,min(240px,24dvh));left:0;top:40px}
+  .tet-bough.east{right:0;left:auto;transform:scaleX(-1)}
+  .tet-sway.lit{filter:hue-rotate(24deg) brightness(1.3) drop-shadow(0 0 10px #ffb44088)}
+  .tet-sway{animation:tetSway 6s steps(15) infinite alternate}
+  .tet-petals i{width:10px;height:7px;border-radius:90% 5% 80% 12%;top:-2%;opacity:0;
+    background:linear-gradient(155deg,#fff3d7,#ff7492 80%);box-shadow:0 0 6px #ff728466;
+    animation:tetFall 23s linear var(--delay) infinite}
+  .tet-petals i:nth-child(3n){width:7px;height:6px;background:linear-gradient(155deg,#fff4ad,#ffb12e)}
+  .tet-petals i:nth-child(2n){width:6px;height:5px;animation-duration:19s}
+  .tet-live .tet-petals i{animation-duration:12s}
+  .tet-live .tet-petals i:nth-child(2n){animation-duration:9s}
+  .tet-petals{mask-image:linear-gradient(90deg,#000 20%,#0001 36% 64%,#000 80%)}
+  .tet-firework{top:10%;right:8%;width:min(23cqw,300px);aspect-ratio:1;
+    background:radial-gradient(circle,#ff652028,transparent 55%);animation:tetBurst 1.55s linear forwards}
+  .tet-firework i{left:49.5%;bottom:50%;width:1.2%;height:var(--reach);transform-origin:bottom;transform:rotate(var(--angle))}
+  .tet-firework i::before{
+    content:"";display:block;height:25%;border-radius:90% 90% 0 0;box-shadow:0 -2px 6px #ffb14e5c;
+    background:linear-gradient(white 6%,#ffc235 26%,#fa6f2a55 74%,transparent);
+    animation:tetFire 1.5s ease-out}
+  .tet-firework i:nth-child(even)::before{background:linear-gradient(#fff7cf 8%,#ff849a 29%,#ff527766 74%,transparent)}
+  #main:not(:has(#heroClock)){
+    .tet-night{background:linear-gradient(#180f22,#2a152a 68%,#18101f)}
+    .tet-night>:is(.tet-town,.tet-sky,.tet-petals){opacity:.4}
+    .tet-bough{width:min(14cqw,188px,19dvh);opacity:.8}
+    &:not(.tet-live) :is(.tet-petals i,.tet-sway){animation-play-state:paused}
+  }
+  /* Coalesce SVG repaints. Signals step at 20 Hz and the five-pixel drift at 10 Hz. */
+  .tet-float{animation:tetFloat 4.8s steps(24) infinite}
+  .tet-core .tet-float{animation-delay:-1.4s}
+  .tet-eyes{transform-box:fill-box;transform-origin:center;animation:tetBlink 5.5s steps(3) infinite}
+  .tet-gift{transform-origin:232px 244px;animation:tetOffer 5s steps(20) infinite}
+  .tet-current{stroke:none}
+  .tet-neuron{opacity:.52}
+  .tet-live .tet-neuron{animation:tetBloom 2.5s steps(10) var(--lag) infinite}
+  .tet-live .tet-current{stroke:#fff;stroke-width:3.8;stroke-dasharray:5 95;animation:tetFlow 2.5s steps(50) var(--lag) infinite}
+  #main:not(.tet-live):not(:has(#heroClock)) .tet-eyes{animation-play-state:paused}
+  #main.tet-paused *,#main.tet-paused *::before{animation-play-state:paused!important}
+
+  /* The side viewports and transcript share one grid row. Size the row from
+     the available height and reserve both gutters even for full-width code. */
+  .tet-signal{display:none}
+  #main:not(:has(#heroClock)):not(.viewing){
+    --gutter:max(min(19cqw,50cqw - 265px),50cqw - 480px);
+    display:grid;grid-template:auto auto minmax(0,1fr) repeat(4,auto) / minmax(0,1fr);
+    >*{grid-column:1}
+    #top{grid-row:1}
+    #log{grid-row:3;min-height:0;padding-inline:var(--gutter)}
+    #term{grid-row:4} #hint{grid-row:5} #attach{grid-row:6} #compose{grid-row:7}
+    :is(#sideBot,#sideOrb){
+      /* Centre the art, shifting down only when the lanterns need room. */
+      --art:min(365px,var(--gutter) - 12px);
+      --sky:min(10.5cqw,142px,14.5dvh);
+      --offset:clamp(0px,2 * var(--sky) + var(--art) * 440 / 340 - 100%,var(--sky));
+      display:block!important;position:absolute;grid-row:3/4;top:var(--offset);pointer-events:none;z-index:-1;
+      width:var(--art);height:calc(100% - var(--offset));
+      >:not(.tet-figure){display:none}
+      >:not(.tet-figure),>:not(.tet-figure) *{animation:none!important}
+    }
+    #sideBot{left:max(4px,(var(--gutter) - 365px)/2)}
+    #sideOrb{right:max(4px,(var(--gutter) - 365px)/2)}
+    .tet-firework{width:min(var(--gutter) - 10px,212px);right:calc(var(--gutter) / 2);top:21%;transform:translate(50%,-50%)}
+  }
+  #main:has(#term.open) .tet-bough{display:none}
+  #main:not(:has(#heroClock)):not(.viewing):has(#term.open) :is(#sideBot,#sideOrb){--sky:0px}
+  #main .tet-core text{font:600 13px var(--mono);letter-spacing:3px}
+  @container main (max-width:1250px){
+    #main .tet-core text{font-size:17px}
+  }
+  @container main (max-width:970px){
+    #main .tet-core text{font-size:20px}
+    #sideOrb .tet-core text{display:none}
+  }
+  @container main (max-width:735px){
+    #main:not(:has(#heroClock)):not(.viewing){
+      #log{padding-inline:14px}
+      :is(#sideBot,#sideOrb){grid-row:2/3;width:64px;height:92%;top:4%}
+      #sideBot{left:12px} #sideOrb{right:12px}
+      .tet-firework{width:88px;right:44px;top:78px}
+      @media (min-width:601px){.tet-firework{top:106px}}
+      .tet-signal{
+        display:grid;grid-row:2;text-align:center;place-content:center;gap:4px;min-height:82px;padding-inline:82px;
+        grid-template-columns:minmax(0,1fr);background:#25172533;border-bottom:1px solid var(--line);color:var(--muted)}
+      .tet-signal b{font-size:13px;font-weight:600}
+      .tet-signal span{font:11px/1.4 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      &.tet-live .tet-signal b{color:var(--busy)}
+      .tet-signal.waiting b{color:var(--attention)}
+      .tet-bough{display:none}
+    }
+  }
+
+  /* Welcome • a clear centre for the clock and controls, queues below. */
+  #log:has(#heroClock){display:flex;flex-direction:column;container:tet-home / inline-size;padding:8.5dvh 20px 14px}
+  #empty:has(#heroClock){
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(396px,37cqw,510px) minmax(0,1fr);
+    grid-template-rows:minmax(40px,1fr) auto auto auto minmax(44px,1fr) repeat(3,auto);
+    margin:auto;padding:0;width:100%;max-width:1460px;flex:none;text-align:center;align-items:center;
+    >*{grid-column:2;min-width:0;margin:0}
+    .tet-figure{width:100%;height:auto;max-height:clamp(316px,46dvh,500px);pointer-events:none}
+    .tet-robot{grid-area:1/1/6/2}
+    .tet-core{grid-area:1/3/6/4}
+    .tet-year{grid-row:1;align-self:end}
+    .eyebrow{grid-row:2;justify-content:center;letter-spacing:.09em;font-size:11px;color:var(--muted);padding-top:13px}
+    .eyebrow i{display:none}
+    .tiles{grid-row:4;gap:0;padding-block:14px;background:#261728e6;border:1px solid #935562;border-radius:var(--r-lg);box-shadow:inset 0 1px #ffdea117,0 8px 30px #18081959}
+    .acts{grid-row:5;align-self:start;justify-content:center;gap:12px;padding-top:23px}
+    :is(#heroWaiting,#heroCrew,.keys){grid-column:1/-1;width:100%;max-width:min(100%,880px);justify-self:center}
+    #heroWaiting{grid-row:6;margin-top:12px}
+    #heroCrew{grid-row:7;margin-top:16px;justify-content:center}
+    .keys{grid-row:8;justify-self:center;width:fit-content;margin-top:16px;line-height:2.1}
+  }
+  #empty .tet-year{
+    display:flex;align-items:center;justify-content:center;gap:9px;font:600 13px/1.4 var(--sans);color:var(--tet-gold);
+    letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 9px #e32b4577}
+  .tet-year svg{width:32px;height:32px;background:#ad1e37;border-radius:9px;border:1px solid #ef6b55;color:#ffde8b}
+  .tet-year span{font:500 13px var(--mono);letter-spacing:.08em}
+  .tet-year::before,.tet-year::after{content:"";width:45px;height:1px;background:linear-gradient(90deg,transparent,#e6a363)}
+  .tet-year::after{transform:rotate(180deg)}
+  #empty #heroClock{
+    margin:4px 0 22px;font:600 clamp(90px,9cqw,124px)/1.1 var(--display);letter-spacing:-.035em;
+    font-variant-numeric:tabular-nums;color:#fff2df;animation:none;text-shadow:0 0 40px #ff674b40}
+  #heroClock small{font:500 .34em/1 var(--mono);color:var(--tet-gold);margin-left:.24em}
+  #empty .tile{border:0;background:none;padding:1px 2px;animation:none}
+  #empty .tile+.tile{border-left:1px solid #684053}
+  #empty .tile b{font-size:clamp(30px,3cqw,40px);font-weight:600;letter-spacing:-.03em}
+  #empty .tile span{font:500 clamp(10px,1cqw,11px)/1.4 var(--mono);color:var(--muted);letter-spacing:.055em}
+  #empty .tile.n.hot b,#empty .tile.n.hot span{color:var(--attention)}
+  #empty .acts button{height:44px;padding-inline:21px;font-weight:600;border-radius:12px;font-size:14px}
+  #heroAsk{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--acc-text);background:#321b2b;border-color:#a65a4e}
+  #heroAsk svg{order:-1;width:20px;height:20px}
+  #heroAsk:hover{background:#522638;border-color:var(--tet-gold)}
+  #heroWaiting{background:#251a27;border-color:#956440}
+  #heroWaiting h2{background:#382329}
+  #heroWaiting h2::before{background:var(--attention);box-shadow:0 0 9px #ef7b44}
+  #heroWaitList button{border-color:var(--line)}
+  #heroWaitList button::after{color:var(--attention)}
+  #heroWaitList b{font-weight:500}
+  #heroWaitList b::before{
+    content:"";display:inline-block;width:12px;height:16px;vertical-align:-3px;margin-right:10px;
+    background:radial-gradient(#fffccc,#ffb630 44%,#ff5747 68%);
+    clip-path:polygon(29% 0,71% 0,71% 12%,91% 23%,100% 43%,89% 65%,60% 74%,56% 100%,42% 100%,39% 74%,11% 65%,0 44%,9% 23%,29% 12%)}
+  #heroCrew .cw{
+    max-width:min(260px,31%);padding:7px 14px;border-radius:999px;background:#24192a;border-color:#785369}
+  #heroCrew .cw::before{content:"";width:7px;height:7px;flex:none;background:var(--busy);border-radius:50%;box-shadow:0 0 7px #49edbc66}
+  #heroCrew .cw:hover{border-color:var(--busy)}
+  #empty:has(#heroClock) .keys{color:var(--muted);background:#201322de;border-radius:12px;padding:4px 15px;width:fit-content}
+  #empty .keys kbd{color:var(--fg)}
+  #empty:has(#heroWaiting:not([hidden])) .keys{display:none}
+  #empty:has(#heroWaiting:not([hidden])) .tet-figure{max-height:40dvh}
+  @container tet-home (min-width:726px){
+    #empty:has(#heroCrew:not(:empty)) #heroWaitList{max-height:88px}
+    #empty:has(#heroWaiting:not([hidden])):has(#heroCrew .cw:nth-child(4)){
+      .tet-figure{max-height:36dvh}
+      #heroClock{margin-block:2px 14px;font-size:clamp(76px,8cqw,98px)}
+      .acts{padding-top:14px}
+      #heroCrew{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      #heroCrew .cw{max-width:none;padding-block:5px}
+    }
+  }
+  @container tet-home (max-width:970px){
+    #empty:has(#heroClock){grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr)}
+    #empty .tile span{letter-spacing:0}
+    #empty .keys{display:none}
+    #empty:has(#heroClock) .acts{padding-top:16px}
+    #empty #heroClock{font-size:78px;margin-block:0 16px}
+  }
+  @container tet-home (max-width:725px){
+    #empty:has(#heroClock){
+      max-width:490px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto);
+      >*{grid-column:1/-1}
+      .tet-year{grid-row:1;margin-bottom:5px}
+      .tet-figure{grid-row:2;max-height:min(30dvh,268px)}
+      .tet-robot{grid-column:1} .tet-core{grid-column:2}
+      .eyebrow{grid-row:3;font-size:10px;padding-top:8px;letter-spacing:.045em}
+      #heroClock{grid-row:4;font-size:clamp(58px,18cqw,78px);margin-block:0 10px}
+      .tiles{grid-row:5;padding-block:10px}
+      .tile b{font-size:27px} .tile span{font-size:10px;margin-top:5px;letter-spacing:0}
+      .acts{grid-row:6;padding-top:13px;gap:9px}
+      .acts button{padding-inline:8px;flex:1;font-size:13px}
+      #heroWaiting{grid-row:7}
+      #heroCrew{grid-row:8;margin-top:10px}
+      #heroCrew .cw{max-width:48%;font-size:12px;padding:7px 10px}
+    }
+    #heroWaiting h2{padding:6px 10px}
+    #heroWaitList{max-height:92px}
+    #heroWaitList button{height:46px;grid-template-columns:minmax(0,1fr) auto 12px;gap:7px;padding:4px 10px}
+    #heroWaitList b{font-size:13.5px}
+    #heroWaitList span{display:none}
+    #heroWaitList time,#heroWaitList button::after{grid-area:auto}
+    #heroWaitList time{min-width:4ch}
+    #empty:has(#heroCrew:not(:empty)) .tet-figure{max-height:24dvh}
+    #empty:has(#heroWaiting:not([hidden])) .tet-figure,
+    #empty:has(#heroCrew .cw:nth-child(5)) .tet-figure{max-height:19dvh}
+    #empty:has(#heroWaiting:not([hidden])) #heroCrew{display:none}
+  }
+
+  /* Navigation and session status */
+  #side,#right{background:linear-gradient(#301b2a 0,#201627 275px);border-color:#553345}
+  #sbResize{right:0}
+  #sbResize::after{left:auto;right:0}
+  #rpResize,#rpResize::after{left:0}
+  #side header,#right header,#top{min-height:56px;padding:9px 14px}
+  #side header b{
+    display:flex;align-items:center;gap:10px;font:600 19px var(--display);letter-spacing:-.02em;color:#fff0de}
+  .tet-sticker,.tet-atlas{flex:none;pointer-events:none;filter:drop-shadow(0 3px 3px #0e0618a8)}
+  .tet-sticker{order:-1;width:43px;height:38px}
+  .tet-atlas{width:42px;height:39px}
+  #side header #newBtn{border-radius:9px;padding-inline:13px}
+  #side header :is(#refresh,#sideClose){background:#412738;border-color:#60364a;color:var(--muted)}
+  #side header :is(#refresh,#sideClose):hover{background:var(--hover);color:var(--fg)}
+  #tools{padding:3px 13px 12px;gap:9px}
+  #tools input#filter{height:37px;padding-left:34px;background:#1e1425;border-color:#65394b;border-radius:11px}
+  #tools .search::before{content:"";left:12px;top:11px;width:10px;height:10px;transform:none;border:1.5px solid var(--dim);border-radius:50%}
+  #tools .search::after{content:"";position:absolute;left:21px;top:22px;width:6px;height:1.5px;background:var(--dim);transform:rotate(45deg)}
+  #tools .chips{gap:6px}
+  #tools .chip{font-size:12px;padding:4px 10px;border-color:#5a374d;color:var(--muted);background:#362234}
+  #tools .chip.on{color:var(--acc-text);background:var(--acc-soft);border-color:var(--acc-border)}
+  #tools .chip:hover{border-color:var(--acc);color:var(--fg)}
+  #side .list{padding:9px 9px 18px}
+  .grp>.gh{background:#201627;padding:9px 8px 6px}
+  .grp>.gh b{font:600 11px/1.5 var(--mono);letter-spacing:.12em}
+  .grp>.gh .act{margin:0;border:0}
+  .grp.pinnedgrp>.gh b,.grp>.gh .pin.on,#side .sess .rowact .pb.on{color:var(--tet-gold)}
+  .grp.pinnedgrp>.gh .car{display:none}
+  .grp.libgrp{border:1px solid #884551;background:linear-gradient(110deg,#472033,#2a1c31);border-radius:15px}
+  #side .libgrp>.gh{gap:10px;padding:5px 10px 0}
+  .libgrp>.gh b{color:var(--acc-text)}
+  #side .sess{margin-block:2px;border-radius:10px}
+  #side .sess .t{font-size:13.5px;font-weight:500}
+  #side .sess .m,#side .sess .m .sub{color:var(--dim);font-size:11.5px}
+  #side .sess.active{background:linear-gradient(110deg,#572437,#392031);box-shadow:inset 0 0 0 1px var(--acc-border)}
+  #side .sess.active::before{background:#ff786c;border-radius:5px;box-shadow:0 0 9px #ff5a5688}
+  #side .sess .dot.idle{width:7px;height:7px}
+  #side .sess .dot.busy{background:var(--busy);box-shadow:0 0 9px #3de3cb77}
+  #side .sess:not(.waiting) .state,#side .grp>.gh .cnt .busy{color:var(--busy)}
+  #side .sess.waiting{background:#42292a}
+  #side .sess.waiting:is(:hover,:focus-within){background:#523131}
+  #side .sess.waiting.active{box-shadow:inset 0 0 0 1px var(--attention)}
+  #side .sess.waiting.active::before{background:var(--attention)}
+  #side .sess.waiting .dot{position:relative;border-radius:43%;box-shadow:0 0 10px #ff9d4577}
+  #side .sess.waiting .dot::before,#side .sess.waiting .dot::after{
+    content:"";position:absolute;width:8px;height:1px;background:var(--attention);top:-2px}
+  #side .sess.waiting .dot::after{top:auto;bottom:-2px}
+  #sys{background:#271929;gap:6px 12px}
+  #sys .bar{height:4px}
+  #sys .bar.warn i,#ctx.warn i::after{background:var(--attention)}
+  #top{background:#211524;border-bottom-color:#503044;position:relative;z-index:3;gap:10px}
+  #top b{min-width:0;font:600 16px/1.45 var(--display)}
+  #main:has(#heroClock) #title{cursor:default!important}
+  #menu{flex:none;display:grid;place-items:center;font-size:0}
+  #menu::before{content:"";width:16px;height:10px;border-block:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+  #top .tools button{color:var(--muted);text-transform:capitalize}
+  #top .tools button:hover{color:var(--fg)}
+  #top .tools button.on{color:var(--acc-text);border-color:var(--acc-border)}
+  #top .tet-icon{display:none}
+  @container main (min-width:1320px){
+    #top .tools button:has(.tet-icon){display:inline-flex;align-items:center;gap:7px}
+    #top .tet-icon{display:block}
+  }
+  #top .tet-alert{display:none}
+  @container main (min-width:736px){
+    #main:has(.tet-signal.waiting) #top .tet-alert{
+      display:block;flex:none;color:var(--attention);background:#42292a;border:1px solid #956440;
+      font-size:12px;font-weight:600;border-radius:9px;padding:2px 7px}
+  }
+  #top .tools #themeBtn{
+    color:var(--acc-text);display:flex;align-items:center;justify-content:center;gap:6px;background:#422132;border-color:#713749}
+  #themeBtn .ic{font-size:0}
+  #themeBtn .ic::before{content:"✿";font:20px/1 var(--sans);color:var(--tet-gold)}
+  #themeMenu{max-height:calc(100dvh - 80px);overflow:auto}
+  #top .meta .pill,#right header .brch{border-radius:7px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+  #top .meta .pill{flex:none}
+  #right header b{display:flex;flex-direction:column;min-width:0;align-items:flex-start;white-space:normal;overflow-wrap:anywhere;font-weight:500}
+  #right header .brch{margin:4px 0 0}
+  #top .meta .pill.git.dirty,#right header .brch.dirty{color:var(--tet-pink);background:var(--acc-soft);border-color:#814453}
+  #tree .node{padding-block:5px;border-radius:7px}
+  #tree .node .st:is(.M,.dot){color:var(--attention)}
+  :is(#tree,#cmdpop) :is(.fi,.fi span){color:var(--muted)!important}
+  :is(#tree,#cmdpop) .fi path{fill:var(--acc-text)}
+  #viewer .k{color:var(--tet-pink)}
+  #viewer :is(.d,.n){color:var(--acc-text)}
+  #viewer .s{color:var(--ok)}
+
+  /* Writing surfaces stay opaque over the night sky. */
+  #log>.msg{border-radius:var(--r-lg)}
+  .msg:is(.assistant,.image){border:1px solid #5c3a50;box-shadow:0 5px 18px #11091c30}
+  .msg.user{border:1px solid #964653;border-bottom-right-radius:4px}
+  .msg .hdr{background:none;border:0;padding-top:11px;padding-bottom:0}
+  .msg .lbl{font-size:13px;font-weight:600}
+  .msg.assistant .lbl{color:var(--tet-gold)}
+  .msg.user .lbl{color:#ffb3ac}
+  .msg .av{border-radius:8px}
+  .msg .av.agent{background:#5b2d31;color:var(--tet-gold)}
+  .msg .av.human{background:#743346;color:#ffd1bd}
+  .msg .ts{color:var(--dim)}
+  .msg:is(.system,.thinking,.meta_user,.note){background:var(--bg)}
+  .msg.assistant.interim{background:var(--tool);border-color:transparent;box-shadow:inset 2px 0 var(--acc-border);border-radius:5px}
+  #log .act{background:var(--tool);border:1px solid var(--line-strong)}
+  #log .act>summary{padding:8px 12px}
+  .msg:is(.tool_use,.tool_result) pre{padding:8px;color:var(--code-fg);background:var(--code-bg);border-radius:var(--r-sm)}
+  #log .msg.assistant pre{padding:12px 14px;font-size:13px;line-height:1.55;border-radius:10px}
+  #log .msg pre,#viewer .mdv pre,#termScreen{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+  :is(.msg.assistant,#viewer) :is(code,pre){color:var(--code-fg)}
+  #log .msg.assistant code:not(pre code){color:var(--acc-text);padding:2px 5px;border-radius:5px}
+  .msg a,#viewer a{color:var(--acc-text);text-underline-offset:3px;text-decoration-color:var(--acc)}
+  :is(#ask,#term,#termWait,#termBtn.waiting){--busy:var(--attention);--busy-soft:#382326;--busy-border:#915542}
+  #term.open{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto}
+  #main:has(>#term.open):not(:has(#heroClock)):not(.viewing){
+    grid-template-rows:auto auto minmax(min(15dvh,125px),1fr) minmax(0,max-content) repeat(3,auto)}
+  #termBar,#termWait{flex:none}
+  #termScreen{min-height:78px}
+  #term.open~#compose textarea{max-height:min(16dvh,148px)}
+  #ask .ah{flex-wrap:wrap}
+  #ask,#hint,#composerHelp,#cmdpop .it .nm{overflow-wrap:anywhere}
+  #ask,#top #termBtn.waiting,#live .cur::after,#stage.on~.card{animation:none}
+  #hint,#attach{background:transparent;border:0;max-height:9dvh;overflow:auto}
+  #hint:not(:empty){background:var(--tool);border-radius:10px;max-width:min(100%,960px);padding:4px 10px;color:var(--muted)}
+  #hint.err:not(:empty){color:var(--err)}
+  #compose{padding-top:12px;background:linear-gradient(transparent,#160f20bf)}
+  #compose .card{background:#261a2c;box-shadow:0 7px 24px #13091c70,inset 0 1px #ffdacf12;border-color:#865064}
+  #compose .card:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-border),0 0 22px #ff486c19}
+  #compose :is(textarea,#ghost){font:15px/1.5 var(--sans)}
+  #compose .bar select.pill{color:var(--muted)}
+  #compose .bar :is(button,select.pill){border-radius:var(--r-sm)}
+  #compose .bar #clipBtn{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:0}
+  #clipBtn .tet-icon{width:18px;height:18px}
+  #quick .q{background:#2b1c2e;border-color:#754459}
+  #quick .q:hover{color:var(--fg);border-color:var(--acc)}
+  #quick .q.tool:only-child::after{content:" Add quick prompt";font-size:12px}
+  #quick .q.tool{font-size:14px;line-height:18px}
+  #send span{padding-left:4px}
+  dialog{border-color:var(--line-strong)}
+  dialog label span,#cmdpop .nm span{opacity:1!important}
+  dialog textarea{padding:8px;border-radius:9px;border:1px solid var(--line-strong);background:var(--bg);color:var(--fg)}
+
+  /* One lit lantern on the wire for the current tool family. */
+  #stage{border-color:#884857;background:var(--panel)}
+  #stage::before,#stage::after{display:none}
+  #stageArt{height:auto;background:radial-gradient(ellipse at 50% 125%,#6b233e,#281729 78%)}
+  .tet-line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;pointer-events:none}
+  .tet-wire{position:absolute;top:-4px;width:100%;height:100px}
+  .tet-phase{position:relative;--lamp-icon:#ffe1c4;color:#852739}
+  @container (max-width:680px){.tet-wire .tet-trim{display:none}}
+  .tet-phase svg{width:54px;display:block;margin-inline:auto}
+  .tet-phase:nth-child(2),.tet-phase:last-child{padding-top:2px}
+  .tet-phase:nth-child(3),.tet-phase:nth-child(5){padding-top:10px}
+  .tet-phase:nth-child(4){padding-top:13px}
+  .tet-phase b{display:block;margin:2px 0 9px;font:500 11px/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .tet-phase.active{--lamp-icon:#601323;color:var(--tet-gold)}
+  .tet-phase.active svg{filter:drop-shadow(0 0 8px #ff7339aa);animation:tetLantern 2s steps(10) infinite alternate}
+  .tet-phase.active b{color:var(--tet-gold);font-weight:700}
+  #stageSubs:not(:empty){position:static;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px 10px}
+  #stageSubs .sub{display:block;position:static;width:auto;min-width:0;animation:none}
+  #stageSubs .sub b{display:block;font:500 10.5px/1.5 var(--mono);margin:0;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;text-transform:none;color:var(--muted)}
+  #working{background:var(--panel)}
+  #stageLabel{white-space:normal;line-height:1.35;overflow-wrap:anywhere;color:var(--busy)}
+  #stageElapsed,#stageCount{flex:none;color:var(--muted)}
+  #interrupt span{border-color:#934354;color:#ffb6bf}
+  #working .tet-line{display:none}
+  #stage.compact #working .tet-line{display:grid;width:min(23%,160px);margin-left:auto;align-items:center}
+  #working .tet-phase{padding:0}
+  #working .tet-phase svg{width:100%;max-width:25px}
+
+  @container sidebar (max-width:280px){
+    #side header{padding-inline:7px;gap:4px}
+    #side header b{font-size:16px;gap:6px}
+    .tet-sticker{width:30px}
+    #side header #newBtn{padding-inline:8px}
+  }
+  @container main (max-width:1200px){
+    #top{padding:8px 10px;gap:6px}
+    #top b{flex:none;max-width:28%}
+    #top .tools button{padding-inline:7px}
+  }
+  @container main (max-width:1020px){
+    #top{flex-wrap:wrap}
+    #top b{flex:1;max-width:none}
+    #top .meta{order:3;flex-basis:100%;flex-wrap:wrap}
+    #top .meta:empty{display:none}
+    #main:not(:has(#heroClock)) .tet-bough{top:65px}
+  }
+  @container main (max-width:600px){
+    #termBar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:5px 8px}
+    #termBar span{display:none}
+    #termBar button{padding:0;height:44px;font-size:clamp(10px,3cqw,12px)}
+    #termScreen{padding-inline:10px}
+    #term.open~#compose textarea{max-height:92px}
+    #log:has(#heroClock){padding:8px 13px}
+    #empty .tet-year::before,#empty .tet-year::after{width:22px}
+    #main .tet-core text{font-size:27px}
+    #main:not(:has(#heroClock)):not(.viewing) #log{padding-inline:10px}
+    .tet-bough{width:23cqw}
+    #log .msg.assistant pre{font-size:12px}
+  }
+  @container (max-width:540px){
+    .tet-phase b{font-size:10px;letter-spacing:0}
+    .tet-phase svg{width:42px}
+    #working{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:2px 8px;padding-block:2px}
+    #stageToggle{grid-area:1/1/3/2}
+    #stageLabel{grid-area:1/2/2/5;align-self:end}
+    #stageElapsed{grid-area:2/2}
+    #stageCount{grid-area:2/3}
+    #stage.compact #working .tet-line{grid-area:2/4;width:min(100%,84px)}
+    #working #interrupt{grid-area:1/5/3/6}
+    #stageSubs .sub b{font-size:10px}
+  }
+  @media (min-width:601px){
+    #quick{max-height:66px;overflow:auto}
+    @container (max-width:840px){
+      #compose .bar select.pill{font-size:12px;padding-inline:8px 22px;background-position:right 6px center}
+      #compose .bar button.primary{padding-inline:12px}
+      #ctx i{width:34px}
+    }
+  }
+  @media (max-width:800px){
+    body #side.open,body.files #right{background:#201627}
+    body.files:has(#viewer.on) #right{display:none}
+    #top{padding:5px 8px;min-height:50px}
+    #top .tools button{height:38px;min-width:38px}
+    #themeMenu{right:-28px}
+    #side header button,#right header button{height:40px;min-width:40px}
+    #side .sess .dot.busy{margin-top:8px}
+    #tools .chip{font-size:12px;padding-block:8px}
+    #tools input#filter{height:40px;font-size:16px}
+    #tree .node{min-height:40px}
+    .tet-town{height:32dvh;width:170%;left:-35%}
+  }
+  @media (max-width:600px){
+    #compose,#compose:has(#stage.on){padding-top:4px}
+    #compose :is(textarea,#ghost){font-size:16px}
+    #quick{flex-wrap:wrap;overflow:auto;max-height:86px;gap:4px}
+    #quick .q{min-width:38px;height:38px;font-size:11.5px;padding-inline:8px}
+    #foldList .fr .p{max-width:35%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .tet-petals,.tet-firework{display:none}
+  }
+}
+@keyframes tetLantern{to{filter:drop-shadow(0 0 12px #ff9158)}}
+@keyframes tetFall{
+  0%{transform:translate(0,0) rotate(0);opacity:0}
+  12%,80%{opacity:.88}
+  35%{transform:translate(var(--drift),36dvh) rotate(146deg) scaleY(.48)}
+  65%{transform:translate(-14px,67dvh) rotate(300deg) scaleY(.9)}
+  100%{transform:translate(var(--drift),106dvh) rotate(515deg);opacity:0}
+}
+@keyframes tetSway{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes tetFloat{50%{transform:translateY(-5px)}}
+@keyframes tetBlink{0%,67%,73%,100%{transform:scaleY(1)}70%{transform:scaleY(.1)}}
+@keyframes tetOffer{40%,60%{transform:rotate(-5deg)}}
+@keyframes tetFlow{to{stroke-dashoffset:-100}}
+@keyframes tetBloom{0%,60%,100%{opacity:.35}80%{opacity:1}}
+@keyframes tetFire{from{transform:translateY(350%) scaleY(.4)}70%{transform:translateY(0)}to{transform:translateY(8%) scaleY(.2)}}
+@keyframes tetBurst{0%,100%{opacity:0}10%,57%{opacity:1}to{translate:0 14px}}
 </style>
 </head>
 <body>
@@ -3172,7 +3661,7 @@ function renderList(){
   if(odir&&!(UI.runOnly&&!libs.some(s=>s.kind!=='disk'))){
     libs.sort((a,b)=>rank(a)-rank(b)||((b.startedAt||0)/1000+(b.mtime||0))-((a.startedAt||0)/1000+(a.mtime||0)));
     const gd=document.createElement('div');gd.className='grp libgrp';
-    gd.innerHTML=`<div class="gh">${ATLAS_STICKER}<b>Atlas</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
+    gd.innerHTML=`<div class="gh">${tet?.atlas||''}${ATLAS_STICKER}<b>Atlas</b><span class="cnt">${libs.some(s=>s.kind!=='disk')?'<span class="busy" style="color:var(--ok)">●</span>':''}</span></div>`;
     const body=document.createElement('div');body.className='body';
     const show=libs.filter(s=>!f||[s.name,s.title,s.first_prompt].join(' ').toLowerCase().includes(f)).slice(0,2);
     for(const s of show){body.appendChild(sessRow(s,hid,pins,true));libShown++;}
@@ -3570,7 +4059,7 @@ function updateElapsed(){
   elapsedTimer=setTimeout(updateElapsed,1000-ms%1000);
 }
 let compactChoice=null;
-let strata,lac;
+let strata,lac,tet;
 try{compactChoice=localStorage.getItem('sc_stage_compact');}catch{}
 function syncStageSize(){
   const compact=compactChoice===null?phone.matches:compactChoice==='1';
@@ -3610,7 +4099,7 @@ function renderWorking(){
   const stick=on&&!stage.classList.contains('on')&&log.scrollHeight-log.scrollTop-log.clientHeight<120;
   stage.classList.toggle('on',on);document.body.classList.toggle('busy',on);
   renderSubs(on);
-  if(state.cur){strata?.sync(on);lac?.sync(on);}
+  if(state.cur){strata?.sync(on);lac?.sync(on);tet?.sync(on);}
   if(!on){
     clearTimeout(elapsedTimer);
     if(!s||!workingSession(s)||R.lastKind==='done')turnStarts.delete(state.cur);
@@ -3660,7 +4149,10 @@ function appendItems(items,initial){
     }
     if(it.role==='meta'){const s=findSess(state.cur);if(it.title&&s){s.title=it.title;updateTop();}if(it.permission_mode&&s){s.perm=it.permission_mode;updateTop();}
       if(it.frame_link){state.artifactMap[it.frame_link.url]={path:it.frame_link.path,title:it.frame_link.title};}continue;}
-    if(it.role==='system'&&/^turn finished/.test(it.text||'')&&!initial)notify('Turn finished',(findSess(state.cur)||{}).name||state.cur);
+    if(it.role==='system'&&/^turn finished/.test(it.text||'')&&!initial){
+      notify('Turn finished',(findSess(state.cur)||{}).name||state.cur);
+      tet?.celebrate();
+    }
     if(it.role==='user'&&!it.meta&&it.text&&!it.text.startsWith('<')&&state.hist[state.hist.length-1]!==it.text){state.hist.push(it.text);if(state.hist.length>200)state.hist.shift();}
     if(it.role!=='meta'){R.lastTs=it.ts?Date.parse(it.ts)||Date.now():Date.now();
       if(it.role==='system'&&/^turn finished/.test(it.text||'')){R.lastKind='done';R.sentAt=0;if(typeof clearLive==='function')clearLive();}
@@ -5293,11 +5785,560 @@ function lacPainting(layer,w,h,mode,{total,busy,waiting,on,phase}){
   };
 }
 
+// Tết • the metal, silk and flower motifs are shared by the two figures,
+// the street, and the much smaller stickers. All coordinates are local.
+function tetUse(id,x,y,scale=1,turn=0){
+  return `<use href="#tet-${id}" transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})"/>`;
+}
+function tetSymbols(){
+  const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
+  const stops=colors=>colors.split(' ').map((c,i,a)=>{
+    const [rgb,opacity=1]=c.split('/');
+    return `<stop offset="${i/(a.length-1)}" stop-color="#${rgb}" stop-opacity="${opacity}"/>`;
+  }).join('');
+  const metal=(id,colors,x=0,y=1)=>`<linearGradient id="tet-${id}" x2="${x}" y2="${y}">${stops(colors)}</linearGradient>`;
+  const glow=(id,colors,cx=.5,cy=.5,r=.5)=>`<radialGradient id="tet-${id}" cx="${cx}" cy="${cy}" r="${r}">${stops(colors)}</radialGradient>`;
+  // A stamen and a folded petal, rotated five times for mai and đào.
+  const flower=(id,paint,edge)=>`<g id="tet-${id}">
+    ${repeat(5,i=>`<g transform="rotate(${72*i})">
+      <path d="M0 1C-5-1-9-9-5-13Q-3-15 0-13Q4-16 6-12C9-8 4-2 0 1Z" fill="url(#tet-${paint})" stroke="${edge}" stroke-width=".65"/>
+      <path d="M0-3Q-4-7-4-11M1-4L3-9" stroke="${edge}" stroke-width=".9" opacity=".61" fill="none"/>
+      <path d="M-1-1-2-7M0-1 2-6" stroke="#9c3019" stroke-width=".8"/><circle cx="-2" cy="-7" r="1.1" fill="#fff8b6"/><circle cx="2" cy="-6" r=".95" fill="#fff8b6"/>
+    </g>`)}
+    <circle r="3.7" fill="#cc431d"/><circle r="2.4" fill="#fff9a0"/><circle r="1.2" fill="white"/>
+  </g>`;
+  return `<svg class="tet-library" width="0" height="0" aria-hidden="true"><defs>
+    ${metal('gold','98421b fff0a7 ffa630 fff6ad dd6a16',.9,.45)}
+    ${metal('rim','fff8bd ffbd48 a33c17 fcd376 fffcc8 d77317')}
+    ${metal('jade','ffffdb 75ffed 10c7c7 12707e',.6,.7)}
+    ${metal('white','ffffff fff4dc f1c2bf a96c89 5a385b',.24,1)}
+    ${metal('ceramic','87e9e6 fff2da ffffff f6c6be b35c71',1,.18)}
+    ${metal('red','7b1037 f92f40 ff5841 e51630 810326 520e31',1,.25)}
+    ${metal('fold','ff9c67 ff4039 ce0d2f 85052a 460f35',.1,.96)}
+    <pattern id="tet-brocade" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M0 0L21 21M21 0L0 21M5 10.5L10.5 5L16 10.5L10.5 16Z" stroke="#ffe985" stroke-width=".9" fill="none"/>
+      <circle cx="10.5" cy="10.5" r="1.7" fill="#ffd56d"/>
+    </pattern>
+    ${metal('silk','fffcd6/.14 fff6c7/.44 ffffff/0',1,.1)}
+    ${metal('ember','ff8242 ff3832 d60022 931028',.4,.9)}
+    ${metal('sole','4f2445 1b132d 723555 fc5e42')}
+    ${metal('mai-petal','fffb9c ffd639 ff9916 ff6223')}
+    ${metal('dao-petal','fff2d6 ffb2be ff778e cc2554')}
+    ${metal('thread','42f9e0 98fff2 fff6bd ffc231 ff7196',0,1)}
+    ${metal('fibre','fff89d ff8725 ff5576 c65dff 64fff1',.6,.95)}
+    ${glow('shell','ffffff fff5e0 fbe4c4 e09b99 714667',.44,.25,.82)}
+    ${glow('glass','233057 182046 0f1029 08091c 412344',.47,.25,.78)}
+    ${glow('sun','ffffd4 ffd052/.85 ff8422/.37 ff3642/.11 ff2831/0')}
+    ${glow('heat','ffdf7a ff5236/.63 fa193f/.3 f43175/.08 f43175/0')}
+    ${glow('aqua','ebfff6 6bfff2/.9 19eae3/.4 00c9dd/.12 00c9dd/0')}
+    ${glow('pink','ffdfce ff91b0/.72 fd4283/.39 f04293/.07 f04293/0')}
+    ${glow('lamp','fff5a1 ff9a31 ff471e de0c29 760b34',.47,.38,.63)}
+    ${glow('lens','291537 1a1434 291334 5f1536 b81936',.5,.5,.5)}
+    ${glow('heart','ffffff fff386 fe6132 e21953 5d1039')}
+    ${flower('mai','mai-petal','#fff395')}${flower('dao','dao-petal','#ffe2cf')}
+    <g id="tet-leaf">
+      <path d="M0 0Q5-13 25-12Q15 5 0 0" fill="url(#tet-jade)" stroke="#063542" stroke-width=".5"/>
+      <path d="M1 0Q10-8 22-11" stroke="#087577" fill="none"/>
+    </g>
+    <g id="tet-star">
+      <circle r="22" fill="url(#tet-sun)"/>
+      <path d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13" fill="#fffee0"/>
+    </g>
+    <g id="tet-spark">
+      <circle r="19" fill="url(#tet-aqua)"/><circle r="2.6" fill="white"/>
+    </g>
+    <g id="tet-knot" fill="none" stroke="url(#tet-rim)" stroke-width="2.2">
+      <path d="M0-14 9-5-2 6Q-8 10-9 5L0-4 9 5 0 14-9 5 2-6Q8-10 9-5L0 4-9-5Z"/>
+    </g>
+    <g id="tet-tassel">
+      <path d="M0 0V13" stroke="#ee852b" stroke-width="2.5"/>
+      <path d="M-2 13Q-2 28-9 47Q0 51 8 47Q4 33 2 13Z" fill="url(#tet-red)" stroke="#ff6253" stroke-width=".8"/>
+      <path d="M-2 18Q-2 35-6 47M0 17Q1 35-2 48M2 19Q3 32 5 46" fill="none" stroke="#ffab3c" stroke-width="1.1"/>
+      <circle cy="6" r="4.2" fill="url(#tet-gold)"/><rect x="-4.5" y="11" width="9" height="6" rx="2" fill="url(#tet-rim)"/>
+    </g>
+    <g id="tet-lantern">
+      <ellipse rx="64" ry="64" fill="url(#tet-heat)" opacity=".68"/>
+      <path d="M0-52V-33" stroke="#d8522d" stroke-width="2"/>
+      <path d="M-13-31C-44-23-48 17-12 31H12C46 17 46-23 13-31Z" fill="url(#tet-lamp)" stroke="#ff9853" stroke-width="1.6"/>
+      <g fill="none" stroke="#a8122a" stroke-width="1.6" opacity=".74">
+        <path d="M-10-30C-32-16-31 14-10 30M-4-31C-13-20-13 20-4 31M4-31C13-20 13 20 4 31M10-30C32-16 31 14 10 30"/>
+      </g>
+      <path d="M-28-20Q0-26 28-20M-27 20Q0 26 27 20" stroke="#ffcd63" stroke-width="1.3" fill="none"/>
+      <path d="M-14-30V-36H14V-30Q0-33-14-30M-14 30V36H14V30Q0 33-14 30" fill="url(#tet-gold)"/>
+      ${tetUse('tassel',0,35,.77)}
+    </g>
+    ${tetHead()}
+  </defs></svg>`;
+}
+function tetHead(){
+  // Stacked silk folds cross above the visor, with a spray of mai at the temple.
+  const pleats=Array.from({length:3},(_,i)=>`<path transform="translate(0 ${12*i})"
+    d="M49 77C34 43 67 25 127 21C198 16 240 35 243 66Q245 75 240 83C180 61 103 65 49 77Z"
+    fill="url(#tet-red)" stroke="url(#tet-gold)" stroke-width="2.2"/>`).join('');
+  return `<g id="tet-head" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#481739" stroke-width="3">
+      <rect x="31" y="109" width="224" height="56" rx="17" fill="url(#tet-gold)"/>
+      <path d="M38 121Q25 129 36 153L44 155L46 118Z" fill="url(#tet-jade)"/>
+      <path d="M247 119Q259 118 259 134T246 154Z" fill="url(#tet-red)"/>
+      <path d="M46 122Q50 52 138 51Q241 43 247 129C252 183 215 211 149 211Q44 210 46 122Z" fill="url(#tet-shell)"/>
+    </g>
+    <path d="M56 163C75 218 203 230 235 170Q198 211 141 204Q79 200 56 163" fill="url(#tet-ceramic)"/>
+    <path d="M72 179Q82 195 119 201M189 202Q216 196 228 182" fill="none" stroke="#fffcdb" stroke-width="3"/>
+    <ellipse cx="51" cy="138" rx="18" ry="32" fill="url(#tet-ceramic)" stroke="#923745" stroke-width="1.7"/>
+    <ellipse cx="45" cy="139" rx="13" ry="25" fill="url(#tet-rim)"/>
+    <ellipse cx="43" cy="139" rx="10" ry="19" fill="url(#tet-glass)"/>
+    <ellipse cx="43" cy="139" rx="6" ry="14" fill="url(#tet-ember)" stroke="#ffc256"/>
+    <path d="M39 145Q36 130 43 128" stroke="#fff9d8" stroke-width="2.5" fill="none"/>
+    <path d="M66 143C63 100 92 86 157 83C216 79 244 94 243 136C243 176 216 195 161 198C108 201 69 181 66 143Z" fill="#601739" stroke="url(#tet-gold)" stroke-width="4"/>
+    <path d="M70 142C68 108 92 94 158 90C222 85 241 102 239 138Q237 191 158 194Q75 195 70 142Z" fill="url(#tet-glass)"/>
+    <path d="M76 148Q71 99 158 96Q217 91 231 116Q167 100 122 119Q94 127 76 148Z" fill="#c6edff" opacity=".12"/>
+    <path d="M83 132Q94 109 136 103Q107 111 90 135Z" fill="url(#tet-silk)"/>
+    <path d="M82 157L89 166L105 172M197 182L208 178L215 167" fill="none" stroke="#c96765" stroke-width="1.2"/>
+    <path d="M119 193L126 198L166 199L176 195" fill="none" stroke="#644052" stroke-width="2"/>
+    <path d="M133 198L162 198" stroke="#69ffec" stroke-width="2.2"/>
+    <path d="M75 155Q70 131 84 119M216 103Q237 113 235 135" fill="none" stroke="#ffebc6" stroke-width="2.3"/>
+    <path d="M83 164Q104 194 172 189Q219 187 230 158" fill="none" stroke="url(#tet-jade)" stroke-width="1.4"/>
+    <g fill="url(#tet-aqua)" opacity=".53"><ellipse cx="126" cy="140" rx="36" ry="32"/><ellipse cx="202" cy="136" rx="32" ry="32"/></g>
+    <g class="tet-eyes" fill="none" stroke-linecap="round">
+      <path d="M110 146Q122 117 138 142M188 140Q198 115 212 137" stroke="#26fce0" stroke-width="10"/>
+      <path d="M110 145Q122 118 138 141M188 139Q198 116 212 136" stroke="#f0ffeb" stroke-width="5"/>
+    </g>
+    <path d="M150 156Q162 159 176 153Q176 171 166 172Q155 173 150 156Z" fill="#ff7999" stroke="#ffeed7" stroke-width="2.3"/>
+    <path d="M152 157Q164 160 174 155L172 162Q160 160 157 165Z" fill="#95234c"/>
+    <g fill="url(#tet-pink)"><ellipse cx="104" cy="161" rx="23" ry="14"/><ellipse cx="217" cy="154" rx="20" ry="13"/></g>
+    <path d="M97 163L100 158M104 162L107 157M111 161L113 157M211 156L214 152M217 156L220 151M223 154L225 150" stroke="#ffa7a4" stroke-width="2.7"/>
+    ${pleats}
+    <path d="M50 85Q69 50 136 46Q214 44 235 69L132 90Z" fill="url(#tet-brocade)" opacity=".25"/>
+    <path d="M80 37Q110 21 180 26L111 32L88 38L100 52L88 53Z" fill="url(#tet-silk)" opacity=".64"/>
+    <path d="M49 81Q109 96 178 61Q222 42 238 55Q251 67 245 86Q220 77 181 85L148 106Q77 79 47 111Z" fill="url(#tet-fold)" stroke="url(#tet-gold)" stroke-width="2.2"/>
+    <path d="M47 72Q64 48 153 89Q201 61 244 68L245 93Q205 83 155 109Q90 83 47 108Z" fill="url(#tet-red)" stroke="#ffcc67" stroke-width="2.6"/>
+    <path d="M52 82Q81 61 155 99Q209 70 238 77" fill="none" stroke="#ffbc48" stroke-width="1.7" stroke-dasharray="1.4 4.3"/>
+    <path d="M102 82Q123 85 154 104M185 90Q212 81 235 84M69 40Q83 32 107 30M196 30Q227 36 232 48" fill="none" stroke="#ffdb8c" stroke-width="2.5"/>
+    <path d="M139 93L154 77L170 92L155 108Z" fill="url(#tet-gold)" stroke="#8d3330" stroke-width="1.4"/>
+    <path d="M145 93L154 83L164 92L155 102Z" fill="#48163d"/>
+    <path d="M149 93L154 86L160 92L155 99Z" fill="url(#tet-jade)"/>
+    ${tetUse('leaf',57,88,1.55,-90)}${tetUse('leaf',54,80,1.16,167)}${tetUse('tassel',47,89,1,-2)}
+    ${tetUse('mai',56,85,1.55,-8)}${tetUse('mai',77,69,.88,23)}
+    ${tetUse('star',89,43,.5)}${tetUse('star',157,88,.42)}
+  </g>`;
+}
+function tetRobot(){
+  const envelope=`<rect x="-32" y="-48" width="64" height="98" rx="4" fill="url(#tet-ember)" stroke="#ffdf71" stroke-width="2.5"/>
+    <rect x="-27" y="-43" width="54" height="88" rx="1.8" stroke="#ffb447" fill="none" stroke-width="1.3"/>
+    <path d="M-30-47H30V-34Q0-4-30-34Z" fill="url(#tet-fold)" stroke="#ffcd50" stroke-width="1.6"/>
+    <circle cy="-23" r="5.8" fill="url(#tet-gold)"/>
+    <path d="M-19 31H-12V38H-22V26M19 31H12V38H22V26" stroke="#ffcd62" stroke-width="1.5" fill="none"/>`;
+  return `<g stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="162" cy="232" rx="158" ry="194" fill="url(#tet-heat)" opacity=".58"/>
+    <ellipse cx="167" cy="392" rx="158" ry="39" fill="url(#tet-sun)" opacity=".57"/>
+    <ellipse cx="167" cy="394" rx="119" ry="18" fill="#51153d" stroke="url(#tet-gold)" stroke-width="1.8"/>
+    <g fill="none" stroke="url(#tet-gold)">
+      <ellipse cx="167" cy="394" rx="132" ry="23" stroke-dasharray="60 11 2 9"/>
+      <ellipse cx="167" cy="394" rx="100" ry="15" stroke-width="2"/>
+      <ellipse cx="167" cy="394" rx="86" ry="12" stroke-dasharray="2 7" stroke-width="3"/>
+    </g>
+    <ellipse cx="168" cy="394" rx="104" ry="22" fill="url(#tet-aqua)" opacity=".77"/>
+    <g class="tet-float">
+      <!-- Back silk panel, bent rear leg and the outstretched boot -->
+      <path d="M136 233Q98 276 29 266Q45 301 93 318L151 314L209 322L183 255Z" fill="url(#tet-red)" stroke="url(#tet-gold)" stroke-width="2.8"/>
+      <path d="M41 274Q69 300 113 298" stroke="#ffba3c" stroke-width="2" fill="none"/>
+      <path d="M145 270Q112 320 76 313L69 341Q121 374 170 304Z" fill="url(#tet-white)" stroke="#491e42" stroke-width="3"/>
+      <g transform="rotate(26 69 328)">
+        <path d="M86 305L51 303Q29 308 29 342Q31 371 58 362Q69 356 73 334L93 333" fill="url(#tet-sole)" stroke="#f79651" stroke-width="2"/>
+        <path d="M82 307Q37 294 37 335T69 334L84 331Z" fill="url(#tet-shell)"/>
+        <path d="M46 318Q57 311 66 316L61 325Q50 323 42 331Z" fill="url(#tet-ember)"/>
+        <path d="M56 348Q67 344 67 333L72 304" stroke="url(#tet-gold)" fill="none" stroke-width="4"/>
+      </g>
+      <path d="M157 308L163 354L204 353L212 299Z" fill="url(#tet-ceramic)" stroke="#7f3746" stroke-width="2.6"/>
+      <path d="M164 336Q182 344 203 333V352L163 358Z" fill="url(#tet-sole)" stroke="#e4924c" stroke-width="2.3"/>
+      <path d="M162 347Q154 360 155 371Q184 384 224 374Q232 365 220 354L199 343Z" fill="url(#tet-sole)" stroke="#ffaf4e" stroke-width="2.6"/>
+      <path d="M161 345Q177 354 199 341Q218 341 226 358Q216 371 157 364Z" fill="url(#tet-shell)" stroke="#fff3cd" stroke-width="1.6"/>
+      <path d="M165 349L177 351Q181 354 180 361L162 359Z" fill="url(#tet-red)"/>
+      <path d="M183 361Q187 348 207 345" stroke="url(#tet-gold)" stroke-width="3.5" fill="none"/>
+      <path d="M166 372Q192 379 217 373" stroke="#82ffeb" stroke-width="3" fill="none"/>
+      <ellipse cx="193" cy="378" rx="45" ry="12" fill="url(#tet-aqua)"/>
+      <!-- The reaching sleeve and three porcelain fingers of the trailing hand -->
+      <path d="M126 202Q102 187 87 211Q76 230 48 230L53 261Q103 271 130 226Z" fill="url(#tet-red)" stroke="url(#tet-gold)" stroke-width="2.7"/>
+      <path d="M58 227L72 225Q72 244 81 258L60 263Z" fill="url(#tet-gold)"/>
+      <path d="M41 236Q46 228 60 225L67 258L50 258Z" fill="url(#tet-sole)" stroke="#ffad47" stroke-width="2.6"/>
+      <path d="M54 239Q42 238 33 232Q20 220 15 226Q9 233 24 242Q7 242 10 250Q12 257 27 255Q14 264 23 267Q29 271 47 259Q59 254 54 239" fill="url(#tet-ceramic)" stroke="#7c3457" stroke-width="2"/>
+      <path d="M24 242L34 245M27 255L36 251" stroke="#9e4250" stroke-width="2"/>
+    <path d="M53 248Q58 237 47 227Q39 218 33 224Q28 231 37 236L33 243" fill="url(#tet-shell)" stroke="#8e4051" stroke-width="1.8"/>
+    <path d="M24 226L18 235M19 243L19 255M30 255L36 263M33 232L42 225" fill="none" stroke="#bd7e78" stroke-width="1.6"/>
+    <circle cx="45" cy="246" r="6" fill="#772841" stroke="#ffb558" stroke-width="1.4"/>
+    <circle cx="45" cy="246" r="3.8" fill="url(#tet-jade)"/>
+      <path d="M87 219Q86 236 98 242" fill="none" stroke="#ff9764" stroke-width="1.6"/>
+      <!-- High collar, diagonal fastening and flared embroidered front tà áo -->
+      <path d="M124 186Q152 173 189 193Q213 207 201 251Q206 273 231 311Q187 337 109 328L83 321Q113 279 112 249Q97 203 124 186Z" fill="url(#tet-red)" stroke="url(#tet-gold)" stroke-width="3.2"/>
+      <path d="M117 223L183 204Q185 249 220 306Q172 330 94 312Q110 286 117 223Z" fill="url(#tet-brocade)" opacity=".2"/>
+      <path d="M113 205Q155 221 189 199L189 215Q129 244 113 205Z" fill="#6a1238" opacity=".53"/>
+      <path d="M102 318Q122 278 123 243Q146 305 191 319Q145 333 102 318" fill="#8f082e" opacity=".5"/>
+      <path d="M191 261Q196 287 219 313Q213 282 191 261" fill="#ff996a" opacity=".54"/>
+      <path d="M120 198V210Q154 233 187 207L186 187Z" fill="url(#tet-fold)" stroke="#ffc257" stroke-width="2.5"/>
+      <path d="M168 212Q160 231 119 234L118 263M94 314Q155 337 223 305" stroke="#ffcf59" stroke-width="2.5" fill="none"/>
+      <path d="M98 309Q157 332 220 300" stroke="#ffce59" stroke-width="1.5" stroke-dasharray="1 5" fill="none"/>
+      <g fill="url(#tet-gold)" stroke="#a11d2a">
+        <circle cx="152" cy="226" r="4"/><circle cx="133" cy="232" r="4"/><circle cx="119" cy="243" r="4"/><circle cx="118" cy="257" r="4"/>
+      </g>
+      <path d="M112 318Q118 291 155 287Q186 280 191 260M142 291Q130 284 132 270M158 286L174 293L193 290" stroke="#ffcf5d" stroke-width="2.4" fill="none"/>
+      <path d="M112 257Q105 290 91 309M184 314L200 306L205 299" fill="none" stroke="#ffdb80" stroke-width="2"/>
+      <circle cx="193" cy="290" r="3.6" fill="url(#tet-gold)"/>
+      ${tetUse('leaf',143,287,.65,204)}${tetUse('leaf',162,285,.8,-46)}${tetUse('leaf',172,293,.8,61)}
+      ${tetUse('mai',156,284,.91,6)}${tetUse('mai',185,270,.61)}${tetUse('mai',134,270,.46)}${tetUse('mai',129,299,.56)}
+      <path d="M188 202Q226 190 232 231L260 225L266 262Q201 288 188 234Z" fill="url(#tet-fold)" stroke="url(#tet-rim)" stroke-width="3"/>
+      <path d="M193 213Q199 239 223 236M203 254L215 258L222 255" fill="none" stroke="#ff9161" stroke-width="2"/>
+      <path d="M229 230Q215 247 231 270L247 268L238 228Z" fill="url(#tet-gold)" stroke="#ee7925" stroke-width="2"/>
+      <path d="M232 264Q222 248 231 233" stroke="#ffecaa" stroke-width="1.5" fill="none"/>
+      <use href="#tet-head" transform="rotate(-6 145 123)"/>
+      <!-- Lucky money offered towards the viewer -->
+      <g class="tet-gift">
+        <ellipse cx="270" cy="191" rx="68" ry="90" fill="url(#tet-sun)" opacity=".75"/>
+        <g transform="translate(272 195) rotate(18)">
+          <path d="M-13 20Q-2 13 22 24L30 45L21 61L-15 57Z" fill="url(#tet-sole)"/>
+          ${envelope}
+          <path d="M0-14L24 8L0 31L-24 8Z" fill="#a00c2b" stroke="#ffe993" stroke-width="1.8"/>
+          ${tetUse('mai',0,8,1.18)}
+        </g>
+        <path d="M239 244Q224 233 230 225Q235 220 242 225L255 239Q259 244 277 238Q296 232 301 240Q303 253 285 262Q251 279 239 244Z" fill="url(#tet-ceramic)" stroke="#8c3345" stroke-width="2.3"/>
+        <path d="M257 248Q276 251 292 243M266 258Q287 257 296 249M237 237L245 229M271 240L276 248M282 248L285 256M289 254L291 259" fill="none" stroke="#b26c7a" stroke-width="1.8"/>
+        ${tetUse('star',307,152,1.1)}${tetUse('star',277,128,.68)}${tetUse('star',324,200,.58)}
+      </g>
+    </g>
+    ${tetUse('star',42,194,.74)}${tetUse('star',264,317,.67)}${tetUse('spark',119,370,1)}
+  </g>`;
+}
+function tetCore(){
+  // The tree grows from a twisted fibre bundle. Junctions in the two lobes
+  // share endpoints with the cross-links, buds and the travelling lights.
+  const limbs=[
+    'M174 282C119 233 235 205 166 166Q149 156 156 131T145 97',
+    'M161 249Q165 212 123 202T77 174',
+    'M167 166Q158 174 132 159T87 137',
+    'M117 151Q106 135 117 109',
+    'M156 131Q134 127 133 113',
+    'M123 202Q100 204 98 228',
+    'M133 205Q128 181 107 180L93 159',
+    'M171 276Q156 246 196 226T249 183L263 147',
+    'M187 231Q178 192 205 178T224 126L240 110',
+    'M205 178Q246 175 243 144',
+    'M206 175Q177 149 190 112T215 93',
+    'M191 136Q210 133 206 119',
+    'M200 222Q228 233 244 217',
+    'M249 183Q259 192 271 176'
+  ];
+  const blooms=[
+    [77,174,.92],[87,137,.83],[117,109,1.19],[145,97,.8],[156,131,.57],
+    [132,159,1.12],[107,180,.66],[98,228,.78],[146,211,.63],[68,204,.42],
+    [190,112,1.15],[215,93,.58],[240,110,.84],[263,147,1.1],[224,153,.72],
+    [205,178,1.02],[249,183,.8],[244,217,1.07],[203,225,.6],[272,198,.48]
+  ];
+  const nodes=[[96,111],[131,87],[141,127],[93,159],[114,149],[123,202],[132,235],[108,249],
+    [67,147],[89,195],[155,173],[176,142],[190,136],[206,119],[224,126],[243,144],
+    [270,174],[230,175],[216,200],[219,237],[260,231],[198,253],[154,250],[176,87]];
+  const cap=`<path d="M-48-5Q-47-10-37-12Q0-17 37-12Q48-10 48-5V7H-48Z" fill="url(#tet-gold)" stroke="#ffd963" stroke-width="1.5"/>
+    <path d="M-47-3Q0-10 47-3V8Q0-1-47 8Z" fill="#5a1331" stroke="#ffbc42" stroke-width="2"/>
+    <path d="M-43 2Q0-5 43 2" fill="none" stroke="#fda338" stroke-width="4" stroke-dasharray="2 4"/>
+    <path d="M-16-4L0-17L16-4L0 8Z" fill="url(#tet-rim)"/>
+    <path d="M-9-5L0-12L9-5L0 3Z" fill="url(#tet-jade)" stroke="#59102b" stroke-width="1.4"/>`;
+  return `<g stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="170" cy="185" rx="170" ry="183" fill="url(#tet-heat)"/>
+    <g class="tet-float">
+      <ellipse cx="170" cy="183" rx="166" ry="36" transform="rotate(-23 170 183)" stroke="#ff9b51" stroke-width="1.6" fill="none"/>
+      <circle cx="170" cy="30" r="14" fill="none" stroke="url(#tet-gold)" stroke-width="5"/>
+      <path d="M170 26V8" stroke="#e46d45" stroke-width="2"/>
+      <path d="M162 17L170 5L178 17L170 28Z" fill="url(#tet-jade)" stroke="#ffd583" stroke-width="1.7"/>
+      <ellipse cx="170" cy="181" rx="144" ry="137" fill="url(#tet-ember)" stroke="url(#tet-gold)" stroke-width="3.6"/>
+      <g transform="translate(170 181)" fill="none">
+        ${[139,128,105,71,24].map(r=>`<ellipse rx="${r}" ry="135" stroke="#790936" stroke-width="3.5"/>
+          <ellipse rx="${r-2}" ry="135" stroke="#ffb025" stroke-width="1.4"/>`).join('')}
+        <ellipse rx="143" ry="132" stroke="#ffd572" stroke-width="2.2" stroke-dasharray="26 6 1 5"/>
+        <circle r="122" fill="url(#tet-lens)" stroke="url(#tet-gold)" stroke-width="4"/>
+        <circle r="117" stroke="#ff7c44" stroke-width="1" stroke-dasharray="1 5"/>
+        <circle r="112" stroke="#ffc984" stroke-opacity=".5" stroke-dasharray="34 105 5 11 16 67"/>
+        <path d="M-99-56A114 114 0 0 1-18-112M99 56A114 114 0 0 1 18 112" stroke="#fff49d" stroke-width="2.6"/>
+        <g stroke="#9df4dd" stroke-opacity=".17">
+          <path d="M-110-12H110M-99 49H99M-61 90V-90M62-90V90M-80 78L81-77M80 78L-81-77" stroke-dasharray="1 5"/>
+          <circle r="84" stroke-dasharray="2 5"/><circle r="53" stroke-dasharray="8 6"/>
+        </g>
+      </g>
+      <g transform="translate(170 49)">${cap}</g>
+      <g transform="translate(170 313) scale(1 -1)">${cap}</g>
+      <g fill="none">
+        <path d="M96 111L131 87L145 97L156 131L141 127L117 109L87 137L67 147L77 174L89 195L68 204L98 228L108 249L132 235L154 250L146 211L174 192L155 173L156 131L176 142L190 112L176 87L215 93L240 110L224 126L206 119L190 136L176 142L205 178L224 153L243 144L240 110L263 147L270 174L272 198L260 231L219 237L198 253L203 225L216 200L244 217L272 198L249 183L270 174"
+          stroke="#ff94a4" stroke-width="1.4" opacity=".8"/>
+        <path d="M145 97L117 109L96 111L87 137L93 159L114 149L141 127L132 159L107 180L77 174L93 159M107 180L89 195L98 228L123 202L132 235L146 211L132 159M176 87L145 97M190 112L215 93L224 126L243 144L263 147L230 175L216 200L205 178L155 173L146 211L107 180M203 225L219 237L244 217L230 175L249 183L243 144M224 153L230 175M190 136L224 153M198 253L154 250"
+          stroke="#65f9df" stroke-width="1.1" opacity=".67"/>
+        <path d="M115 275Q154 277 162 254M144 285Q153 268 174 277Q195 263 205 281M170 282Q210 252 232 267" stroke="#5cfced" stroke-width="1.9"/>
+        ${limbs.map((d,i)=>`<path d="${d}" stroke="#ff247a" stroke-width="${i?7:15}" opacity=".42"/>
+          <path d="${d}" stroke="url(#tet-${i%3?'fibre':'thread'})" stroke-width="${i?3.2:8}"/>
+          <path d="${d}" stroke="#fffacb" stroke-width="${i?1:2}"/>`).join('')}
+        <path d="M173 282Q139 236 188 216Q210 196 190 165M185 280C136 247 190 232 171 198T133 169" stroke="#65fff4" stroke-width="2.6"/>
+        <path d="M160 279C202 250 145 230 185 198L205 178" stroke="#ffc943" stroke-width="2.5"/>
+        ${limbs.slice(0,10).map((d,i)=>`<path class="tet-current" d="${d}" pathLength="100" style="--lag:${-i*400}ms"/>`).join('')}
+      </g>
+      <g stroke-width="1.6">
+        <path d="M116 275L109 270V261L96 248M231 267L245 255V246L256 238M128 279L132 282L147 285M211 278L224 275L229 271"
+          fill="none" stroke="#ffab4e"/>
+        <path d="M137 286Q168 272 203 285L196 293Q170 302 144 293Z" fill="#46123c" stroke="url(#tet-gold)"/>
+        <ellipse cx="170" cy="285" rx="32" ry="6" fill="#43183b" stroke="#ffb944"/>
+        <ellipse cx="170" cy="285" rx="24" ry="3.3" fill="none" stroke="#78fcf2"/>
+        <ellipse cx="170" cy="282" rx="40" ry="14" fill="url(#tet-aqua)"/>
+        ${tetUse('spark',115,275,.78)}${tetUse('spark',232,267,.8)}${tetUse('spark',96,248,.61)}
+      </g>
+      ${nodes.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?3.2:4.3}" fill="#fffcd2" stroke="#41fce9" stroke-width="1.7"/>${tetUse('spark',x,y,.83)}`).join('')}
+      ${blooms.map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) rotate(${i*43}) scale(${s})">
+        <circle class="tet-neuron" style="--lag:${-i*400}ms" r="33" fill="url(#tet-sun)"/>
+        ${i%2?'':tetUse('leaf',3,-6,.73,19)}
+        ${tetUse('mai',0,0)}
+      </g>`).join('')}
+      <g transform="translate(176 192)">
+        <circle r="44" fill="url(#tet-pink)"/>
+        <circle r="19" fill="#44153f" stroke="url(#tet-rim)" stroke-width="2.1"/>
+        <circle r="14" fill="url(#tet-heart)" stroke="#700e34" stroke-width="2"/>
+        <circle r="16" fill="none" stroke="#82ffec" stroke-width="2" stroke-dasharray="11 6"/>
+        ${tetUse('star',0,0,1.35)}
+      </g>
+      <path d="M53 181A117 117 0 0 1 198 68Q107 64 53 181Z" fill="url(#tet-silk)" opacity=".79"/>
+      <path d="M283 151Q300 234 228 280Q267 242 283 151Z" fill="#ffdbbc" opacity=".13"/>
+      <path d="M59 147Q72 107 111 83M275 223Q269 240 258 250" fill="none" stroke="#fff4c4" stroke-width="2.4"/>
+      <path d="M17 248A166 36-23 0 0 323 118" fill="none" stroke="url(#tet-gold)" stroke-width="2.5"/>
+      <path d="M28 265Q45 292 152 249M283 185Q331 145 324 131" fill="none" stroke="#ffb253" stroke-dasharray="2 7"/>
+      ${tetUse('star',59,263,1.4)}${tetUse('spark',298,174,1.4)}${tetUse('star',283,74,1.15)}
+      ${tetUse('knot',170,338,1.2)}${tetUse('tassel',153,325,.86,11)}${tetUse('tassel',187,325,.86,-11)}
+      ${tetUse('tassel',170,348,1)}
+    </g>
+    <ellipse cx="170" cy="390" rx="97" ry="18" fill="url(#tet-sun)"/>
+    <ellipse cx="170" cy="390" rx="69" ry="7" stroke="#ffb959" stroke-width="1.2" stroke-dasharray="14 7" fill="none"/>
+    <text x="170" y="424" text-anchor="middle" fill="#ffdf9e">NEURAL CORE</text>
+  </g>`;
+}
+function tetBough(gold){
+  const buds=[[13,79,.66],[37,24,.85],[54,45,.66],[75,44,1.08],[88,79,.65],[103,55,.78],[124,91,1.22],[143,61,.58],
+    [150,94,.66],[154,54,.93],[181,101,.75],[216,114,.65],[228,58,.85],[246,92,.55],[261,69,.46],[289,99,.7],[206,146,.48]];
+  return `<g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-20 8Q37 30 57 62L114 86Q124 94 171 85L207 95L242 80L286 97L245 85L204 100L171 93L128 101L64 82L92 120L56 93L35 64L-10 41Z" fill="#321328" stroke="#bc4752" stroke-width="2"/>
+    <g stroke="#e17663" fill="none">
+      <path d="M0 26L38 53L58 76L116 95L174 90L207 99L234 87M2 41L30 68L53 96" stroke-width="2"/>
+      <path d="M9 82L27 54L35 27M69 70L72 43L97 25M102 78L103 54M102 87L148 73L157 50M174 90L198 125L206 146M212 99L216 78L231 54M242 81L262 65M114 92L133 115" stroke-width="2.7"/>
+    </g>
+    ${buds.map(([x,y,s],i)=>(i%2?'':tetUse('leaf',x,y,s,43*i))+tetUse(gold?'mai':'dao',x,y,s,27*i)).join('')}
+    <path d="M126 96V137M52 73V108" stroke="#fdb158" stroke-width="1.7"/>
+    <g class="tet-sway" style="transform-origin:126px 96px">
+      ${tetUse('lantern',126,172,.96)}
+    </g>
+    <g class="tet-sway" style="transform-origin:52px 73px;animation-delay:-2s">
+      ${tetUse('lantern',52,130,.61)}
+    </g>
+  </g>`;
+}
+function tetNight(){
+  let seed=2027;
+  const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  const row=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+  const towers=row(55,i=>{
+    const h=30+Math.floor(random()*142),w=15+Math.floor(random()*32);
+    const lights=row(7,j=>`M${Math.floor(random()*w)} ${-Math.round(random()*h)}v${-Math.round(2+random()*13)}`);
+    return `<g transform="translate(${i*30} 295)">
+      <path d="M0 0V${-h}l${w}-7V0" fill="#321e42" stroke="#ff9abb" stroke-opacity=".24"/>
+      <path d="${lights}" stroke="${i%3?'#ffa266':'#7affed'}" stroke-width="2" opacity=".41"/>
+    </g>`;
+  });
+  // Two tiers of tiled eaves in front of the signal towers.
+  const roofs=row(19,i=>{
+    const y=Math.round(302+random()*30);
+    return `<g transform="translate(${i*90} ${y})">
+      <rect width="88" height="74" fill="#2a1931"/>
+      <path d="M-6 5L8-25H75L98 5Z" fill="#20192f" stroke="#994057" stroke-width="2"/>
+      <path d="M4 0H88" stroke="#d36461" stroke-width="5" stroke-dasharray="2 3"/>
+      <path d="M8 15H76M8 32H76" stroke="#ff9751" stroke-width="9" stroke-dasharray="3 6" opacity=".64"/>
+    </g>`;
+  });
+  const corner=(right)=>`<svg class="tet-bough ${right?'east':''}" viewBox="0 0 330 264" aria-hidden="true">${tetBough(right)}</svg>`;
+  return `<div class="tet-night" aria-hidden="true">
+    <svg class="tet-town" viewBox="0 0 1600 470" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="tet-dusk" x2="0" y2="1">
+          <stop stop-color="#703251" stop-opacity="0"/><stop offset=".64" stop-color="#f45055" stop-opacity=".66"/>
+          <stop offset=".75" stop-color="#ff8e45" stop-opacity=".75"/><stop offset="1" stop-color="#1c1426"/>
+        </linearGradient>
+        <linearGradient id="tet-water" x2="0" y2="1">
+          <stop stop-color="#5d263e"/><stop offset=".25" stop-color="#2a1831"/><stop offset="1" stop-color="#150f21"/>
+        </linearGradient>
+        <g id="tet-roof">
+          <path d="M-153 3Q-138 6-151-16Q-136-7-132 3Q-72 2-59-35L-76-49Q-60-50-52-35H52Q59-51 76-49L59-35Q72 2 132 3Q136-7 151-16Q138 6 153 3Q136 21 83 18H-83Q-136 21-153 3Z" fill="#23172d" stroke="#d35952" stroke-width="2.5"/>
+          <path d="M-129 8Q-76 7-55-27H55Q76 7 129 8" fill="none" stroke="#794058" stroke-width="4"/>
+          <path d="M-117 12H117M-50-32H50" stroke="#ff995b" stroke-width="3.4" stroke-dasharray="3 6"/>
+        </g>
+        <g id="tet-gate">
+          <path d="M-86 3H86V100H-86ZM-60-57H60V4H-60" fill="#241531"/>
+          <path d="M-73 38H73M-49-26H49" stroke="#ff7746" stroke-width="28" stroke-dasharray="4 3 3 11"/>
+          <path d="M-73 31H73M-73 44H73M-49-25H49" stroke="#421636" stroke-width="3"/>
+          ${tetUse('roof',0,-65,.72)}${tetUse('roof',0,0)}
+          <path d="M-127 18V125M127 18V125M0-99V-124" stroke="#c0524f" stroke-width="4"/>
+          ${[-127,-82,82,127].map(x=>tetUse('lantern',x,45,.54)).join('')}
+        </g>
+      </defs>
+      <rect width="1600" height="470" fill="url(#tet-dusk)"/>
+      <g opacity=".6">${towers}</g>
+      <g fill="#311d3e" stroke="#ff9877" opacity=".8">
+        <path d="M165 305L181 103L191 86V62L199 82L207 86L226 305ZM1321 300L1344 93L1357 61L1378 300Z"/>
+        <path d="M181 104L169 128H211L200 95M196 82V11M1356 85L1358 22M1354 63L1375 57V80" fill="none" stroke-width="2"/>
+        <path d="M172 129H211M1340 118H1363M1337 142H1367" stroke="#75ffff" stroke-width="4"/>
+        <ellipse cx="1354" cy="106" rx="72" ry="8" transform="rotate(-14 1354 106)" fill="none" stroke-width="2"/>
+      </g>
+      ${roofs}
+      <g>${tetUse('gate',14,267,1.13)}${tetUse('gate',319,330,.8)}${tetUse('gate',1285,332,.7)}${tetUse('gate',1584,274,1.1)}</g>
+      <path d="M0 363H1600V470H0Z" fill="url(#tet-water)"/>
+      <path d="M0 363H1600" stroke="#ff956a" stroke-width="3" stroke-dasharray="2 6 20 8"/>
+      ${row(140,()=>`<path d="M${Math.round(random()*1600)} ${Math.round(365+random()*88)}h${Math.round(5+random()*50)}" stroke="#ffa964" stroke-opacity="${(.04+random()*.52).toFixed(2)}" stroke-width="1.6"/>`)}
+    </svg>
+    <svg class="tet-sky" width="100%" height="100%" aria-hidden="true">
+      ${row(110,i=>`<circle cx="${(random()*100).toFixed(1)}%" cy="${(random()*77).toFixed(1)}%" r="${i%9?.9:1.6}" fill="${i%3?'#ffd7a3':'#ffa4b8'}" opacity="${(.26+random()*.48).toFixed(2)}"/>`)}
+    </svg>
+    ${corner(false)}${corner(true)}
+    <div class="tet-petals">${row(18,i=>`<i style="left:${Math.floor(random()*98)}%;--delay:-${(random()*23).toFixed(1)}s;--drift:${Math.round(random()*130-65)}px"></i>`)}</div>
+  </div>`;
+}
+function tetStage(compact){
+  const icons={
+    analyze:'M6-2a8 8 0 1 1-16 0a8 8 0 1 1 16 0M4 4l7 7',
+    gather:'M-10-6a10 4 0 0 0 20 0a10 4 0 0 0-20 0v13q10 7 20 0V-6M-10 0q10 7 20 0',
+    plan:'M-3-8H-9V11H9V-8H3M-3-10H3V-5H-3ZM-5 1l2 2 3-4M3 1h3M-5 7H6',
+    execute:'M-5-7l-7 7 7 7M5-7l7 7-7 7M3-10-3 10',
+    verify:'M0-12L10-8V-1Q10 7 0 12Q-10 7-10-1V-8ZM-5-1l4 4 6-7'
+  };
+  const current=stageActivity(R.lastKind,R.lastTool);
+  const phases=Object.entries(icons).map(([phase,d])=>`<span class="tet-phase${phase===current?' active':''}" data-node="${phase}">
+    <svg viewBox="-32 -37 64 83">
+      <path d="M0-34V-24M0 23V34" stroke="#ffbd70" stroke-width="1.7" fill="none"/>
+      <path d="M-8-21C-34-18-34 18-8 21H8C34 18 34-18 8-21Z" fill="currentColor" stroke="#ed845d" stroke-width="1.6"/>
+      <path d="M-6-21C-23-18-23 18-6 21M6-21C23-18 23 18 6 21" stroke="#ffb475" stroke-width="1.4" fill="none" opacity=".7"/>
+      <path d="M-10-22H10M-10 22H10" stroke="url(#tet-gold)" stroke-width="6"/>
+      <path d="M0 27L5 33L0 39L-5 33Z" fill="url(#tet-gold)"/>
+      <path d="${d}" stroke="var(--lamp-icon)" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>${compact?'':`<b>${phase}</b>`}</span>`).join('');
+  return `<div class="tet-line" aria-hidden="true">${compact?'':`<svg class="tet-wire" viewBox="0 0 1000 100" preserveAspectRatio="none">
+    <path d="M0 0Q500 36 1000 0" fill="none" stroke="#cf7652" stroke-width="1.6"/>
+    <path d="M0 4Q500 40 1000 4" fill="none" stroke="#ffcb66" stroke-width="3" stroke-dasharray="3 15"/>
+    ${[false,true].map(east=>`<g class="tet-trim" transform="${east?'translate(1000) scale(-1 1)':''}">
+      <path d="M0 54H28L45 37H64M0 62H34L48 48H64M134 44H163L174 55H227L238 44H266M337 52H369L381 64H420L432 52H465" fill="none" stroke="#ff916459"/>
+      <path d="M0 24L14 17L30 21L43 13L50 2M17 17L28 38L46 40" stroke="#ffb658" stroke-width="1.6" fill="none"/>
+      ${tetUse('leaf',29,21,.8,47)}${tetUse(east?'mai':'dao',14,19,.9)}${tetUse(east?'mai':'dao',42,12,.56)}
+      ${tetUse('knot',200,55,.74)}${tetUse('star',400,64,.54)}
+      <path d="M200 16V43M400 22V52" stroke="#ffc16d" stroke-width="1.3" stroke-dasharray="1 5"/>
+    </g>`).join('')}
+  </svg>`}${phases}</div>`;
+}
+function mountTet(){
+  const main=$('#main'),title=$('#title').textContent;
+  let home=$('#heroClock')?.parentElement;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const releaseTables=watchTableHeadings();
+  const parts=[];
+  function add(parent,html){
+    const box=document.createElement('template');
+    box.innerHTML=html.trim();
+    const node=box.content.firstElementChild;
+    parent.append(node);parts.push(node);return node;
+  }
+  add(main,tetSymbols());
+  const night=add(main,tetNight());
+  const lamps=night.querySelectorAll('.tet-sway');
+  const bot=add(home||main,`<svg class="tet-figure tet-robot" viewBox="0 0 340 440" aria-hidden="true">${tetRobot()}</svg>`);
+  const core=add(home||main,`<svg class="tet-figure tet-core" viewBox="0 0 340 440" aria-hidden="true">${tetCore()}</svg>`);
+  const signal=add(main,'<div class="tet-signal"><b></b><span></span></div>');
+  $('#title').after(add($('#top'),'<span class="tet-alert">Needs input</span>'));
+  for(const [id,d] of Object.entries({
+    filesBtn:'M2 6h8l2 3h10v11H2ZM2 11h20',
+    logsBtn:'M3 6h2m4 0h11M3 12h2m4 0h11M3 18h2m4 0h8',
+    termBtn:'M3 5l7 7-7 7m10-1h8',
+    loadAll:'M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5',
+    clipBtn:'M17 8l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 1 6 6l-9 9a6 6 0 0 1-8-8l9-9'
+  })){
+    add($('#'+id),`<svg class="tet-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="order:-1">
+      <path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+  }
+  // Move the same drawings into the two existing SVG viewports on selection.
+  function dock(){
+    for(const [slot,art] of [[$('#sideBot'),bot],[$('#sideOrb'),core]]){
+      const box=slot.viewBox.baseVal;
+      art.setAttribute('x',box.x);art.setAttribute('y',box.y);
+      slot.append(art);
+    }
+  }
+  if(!home)dock();
+  else{
+    $('#title').textContent='Overview';
+    add(home,`<div class="tet-year" lang="vi">
+      <svg viewBox="-21 -21 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-5-3C-8-14-19-6-13-2Q-18-1-18-8C-18-16-5-19 0-7C5-19 18-16 18-8Q18-1 13-2C19-6 8-14 5-3M-7 1L-16-1Q-14 5-6 5L0 14L6 5Q14 5 16-1L7 1M-3 3L-2 4M3 3L2 4M-1 8H1"/>
+      </svg>Tết Đinh Mùi <span>2027</span></div>`);
+    add($('#heroAsk'),`<svg viewBox="-16 -16 32 32" aria-hidden="true">${tetUse('mai',0,0)}</svg>`);
+  }
+  add($('#homeBtn'),`<svg class="tet-sticker" viewBox="12 0 262 228" aria-hidden="true"><use href="#tet-head" transform="rotate(-7 145 120)"/></svg>`);
+  const atlas=`<svg class="tet-atlas" viewBox="12 0 282 252" aria-hidden="true">
+    <use href="#tet-head" transform="rotate(7 145 120)"/>
+    <g transform="translate(226 185) rotate(-12)" stroke="#ffdd86" stroke-width="7">
+      <rect x="-52" y="-52" width="104" height="104" rx="11" fill="#17625b"/>
+      <rect x="-43" y="-43" width="86" height="86" rx="8" fill="#2aa879" stroke="#8fde76" stroke-width="3"/>
+      <path d="M-19-51V51M19-51V51M-51-19H51M-51 19H51"/></g>
+  </svg>`;
+  $('.libgrp>.gh')?.insertAdjacentHTML('afterbegin',atlas);
+  add($('#stageArt'),tetStage(false));
+  $('#interrupt').before(add($('#working'),tetStage(true)));
+  function syncMotion(){
+    main.classList.toggle('tet-paused',document.hidden);
+    if(document.hidden||motion.matches)night.querySelector('.tet-firework')?.remove();
+  }
+  document.addEventListener('visibilitychange',syncMotion);
+  motion.addEventListener('change',syncMotion);
+  syncMotion();
+
+  // A single short burst for a live completion, never for replayed history.
+  function celebrate(){
+    if(document.hidden||motion.matches||night.querySelector('.tet-firework'))return;
+    const burst=document.createElement('div');
+    burst.className='tet-firework';
+    burst.innerHTML=Array.from({length:32},(_,i)=>`<i style="--angle:${i*11.25}deg;--reach:${i%2?46:32}%"></i>`).join('');
+    night.append(burst);
+    burst.onanimationend=e=>{if(e.target===burst)burst.remove();};
+  }
+  let active=new Set();
+  function sync(working=document.body.classList.contains('busy')){
+    if(home&&!home.isConnected){home=null;dock();}
+    const run=state.sessions.running.filter(s=>s.kind!=='disk');
+    if(home){
+      if(run.some(s=>s.status==='idle'&&active.has(s.sessionId)&&!workingSession(s)))celebrate();
+      active=new Set(run.filter(workingSession).map(s=>s.sessionId));
+    }else{
+      const s=findSess(state.cur);
+      const status=s&&needsInput(s)?'Needs input':working?'Busy':s?.kind==='disk'?'On disk':'Idle';
+      const detail=[s?.model?.replace(/^claude-/,''),s?.branch||s?.group_name].filter(Boolean).join(' · ');
+      if(signal.firstChild.textContent!==status)signal.firstChild.textContent=status;
+      if(signal.lastChild.textContent!==detail)signal.lastChild.textContent=detail;
+      signal.classList.toggle('waiting',status==='Needs input');
+    }
+    main.classList.toggle('tet-live',home?active.size>0:working);
+    const waiting=run.filter(needsInput).length;
+    lamps.forEach((lamp,i)=>lamp.classList.toggle('lit',i<waiting));
+  }
+  sync();
+  return {sync,atlas,celebrate,destroy(){
+    document.removeEventListener('visibilitychange',syncMotion);
+    motion.removeEventListener('change',syncMotion);
+    releaseTables();
+    if(home?.isConnected)$('#title').textContent=title;
+    main.classList.remove('tet-live','tet-paused');
+    $('.tet-atlas')?.remove();
+    for(const node of parts)node.remove();
+  }};
+}
 const THEMES=[
   ['nexus','Nexus',['#1b1060','#122a86','#4de1ff','#ff4da6']],
   ['zodiac','Zodiac',['#09071a','#352b53','#ffe299','#84edff']],
   ['strata','Strata',['#0b1011','#1b302c','#95efd2','#ffb379']],
   ['lac','Lac',['#100e0e','#bd4129','#e9bc74','#85d5ba']],
+  ['tet','Tet',['#191122','#ea3846','#ffcf6d','#ffa4af']],
   ['horizon','Horizon',['#15173a','#6a3f6c','#ff6f7d','#5fe3d6']],
   ['aurora','Aurora',['#030810','#0b3440','#4dffc3','#7db7ff']],
   ['flux','Flux',['#06080b','#10141b','#c8ff4d','#6fe0ff']],
@@ -5312,7 +6353,7 @@ const THEMES=[
 const LIGHT_THEMES=new Set(['light','github-light']);
 function applyTheme(name){
   const log=$('#log');
-  const follow=(strata||lac||name==='strata'||name==='lac')&&state.cur&&log.scrollHeight-log.clientHeight-log.scrollTop<2;
+  const follow=(strata||lac||tet||name==='strata'||name==='lac'||name==='tet')&&state.cur&&log.scrollHeight-log.clientHeight-log.scrollTop<2;
   document.documentElement.dataset.theme=name==='dark'?'':name;localStorage.setItem('sc_theme',name);syncTheme();
   if(follow)log.scrollTop=log.scrollHeight;
 }
@@ -5321,9 +6362,11 @@ function syncTheme(){const t=curTheme();const th=THEMES.find(x=>x[0]===t)||THEME
   const plate=$('#zodiacPlate');if(plate)plate.hidden=t!=='zodiac';
   if(t==='zodiac')updateZodiac(new Date());
   if(t!=='lac'&&lac){lac.destroy();lac=null;}
+  if(t!=='tet'&&tet){tet.destroy();tet=null;}
   if(t==='strata')strata??=mountStrata();
   else if(strata){strata.destroy();strata=null;}
   if(t==='lac')lac??=mountLac();
+  if(t==='tet')tet??=mountTet();
   const panel=getComputedStyle(document.documentElement).getPropertyValue('--panel').trim();document.querySelector('meta[name=theme-color]').setAttribute('content',panel||'#12151c');
   const m=$('#themeMenu');m.innerHTML=THEMES.map(([id,label,sw])=>`<div class="th ${id===t?'on':''}" data-t="${id}"><span class="sw">${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="nm">${label}</span>${id===t?'<span class="ck">✓</span>':''}</div>`).join('');
   m.querySelectorAll('.th').forEach(el=>el.onclick=()=>{applyTheme(el.dataset.t);m.classList.remove('open');});}
@@ -5528,6 +6571,7 @@ function renderHero(){
   if(hc.dataset.k!==key){hc.dataset.k=key;hc.innerHTML=busy.map(s=>`<span class="cw" data-sid="${s.sessionId}" title="open this working session"><span class="rb">${BOT_SVG}</span><span>${esc(dispName(s))}</span></span>`).join('');hc.querySelectorAll('.cw').forEach(el=>el.onclick=()=>select(el.dataset.sid));}
   strata?.sync();
   lac?.sync();
+  tet?.sync();
   heroClock();
 }
 setInterval(heroClock,1000);
