@@ -1438,6 +1438,364 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 :root[data-theme="zodiac"] #sideOrb text{fill:var(--acc-text)}
 :root[data-theme="zodiac"] #sideOrb [stroke="url(#sorbRim)"]{stroke:url(#zMetal)}
 
+/* Strata — a relief map of concurrent sessions, printed on graphite. */
+:root[data-theme="strata"]{
+  color-scheme:dark;
+  --bg:#0b1011;--panel:#121819;--raised:#192021;--popup:#161d1e;--code-bg:#090e0f;--stripe:#151d1e;
+  --hover:#1c2526;--sel:#1b302c;--line:#283233;--line-strong:#394647;--fg:#edf3f0;--muted:#c2ceca;--dim:#a1afad;--subtle:#94a4a2;--code-fg:#d6e4df;
+  --acc:#95efd2;--acc-text:#a6efd9;--acc-border:#41695f;--acc-soft:#1a312c;--on-acc:#09251d;--user-bg:#162925;--user-head:#162925;
+  --ok:var(--acc);--ok-text:var(--acc-text);--ok-soft:var(--acc-soft);--ok-border:var(--acc-border);
+  --busy:var(--acc);--busy-soft:var(--acc-soft);--busy-border:var(--acc-border);--attention:#ffb379;--on-attention:#311907;--err:#ff9b87;
+  --btn:#192122;--btn-hover:#252f30;--tool-bg:var(--code-bg);--tool:var(--tool-bg);
+  --r-sm:5px;--r:7px;--r-lg:10px;--shadow:0 12px 32px #0005;--ring:0 0 0 2px #95efd280;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:var(--sans);
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --caption:500 11px/1.4 var(--mono);
+  ::selection{background:var(--acc);color:var(--on-acc)}
+  :is(#scene,#sideBot,#sideOrb,.gstk,.stk,.atlas-sticker,.rb,#heroCrew,.av.agent svg,#stageArt>svg,#stageArt .fx),
+  #stageSubs .sub::after{display:none}
+  :is(input,textarea)::placeholder{color:var(--dim);opacity:1}
+  :is(button,select,input):focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+  :is(.chip .n,.grp.hiddengrp>.gh,.msg.meta_user,.act>summary .tools,#logsBtn.off,.msg.user.pending,#ghost,button:disabled){opacity:1}
+  button:disabled,#compose .bar select.pill:disabled{opacity:1;cursor:not-allowed;background-color:var(--panel);border-color:var(--line);color:var(--dim)}
+  button.primary:hover:not(:disabled){filter:brightness(1.08)}
+  :is(#side,#right){background:var(--panel)}
+  #side header,#right header,#top{min-height:56px;padding:10px 16px}
+  #side header b{display:flex;align-items:center;gap:10px;letter-spacing:-.025em;font-size:17px}
+  /* A stack of three survey lines, repeated at smaller sizes in the transcript. */
+  #homeBtn::before,.av.agent::before,#themeBtn::before{
+    content:"";width:25px;aspect-ratio:1;background:var(--acc);flex:none;
+    clip-path:polygon(0 33%,24% 14%,43% 22%,71% 0,100% 15%,100% 28%,72% 13%,45% 35%,26% 27%,0 47%,
+      0 58%,24% 39%,43% 47%,71% 25%,100% 40%,100% 53%,72% 38%,45% 60%,26% 52%,0 72%,
+      0 83%,24% 64%,43% 72%,71% 50%,100% 65%,100% 78%,72% 63%,45% 85%,26% 77%,0 97%)}
+  #side header button{border-radius:var(--r-sm)}
+  #side header #newBtn{font-size:12px;padding-inline:12px;background:var(--btn);border-color:var(--line-strong);color:var(--fg)}
+  #side header #newBtn:hover{background:var(--acc-soft);border-color:var(--acc-border)}
+  #refresh,#sideClose{color:var(--muted);background:transparent;border-color:transparent;font-size:18px}
+  #refresh:hover,#sideClose:hover{background:var(--hover)}
+  #tools{padding:4px 15px 13px;gap:10px}
+  #tools .search::before{content:"";left:12px;top:11px;width:9px;height:9px;transform:none;border:1.45px solid var(--dim);border-radius:50%}
+  #tools .search::after{content:"";position:absolute;top:22px;left:20px;width:6px;height:1.5px;background:var(--dim);transform:rotate(45deg)}
+  #tools input#filter{height:36px;border-radius:var(--r);padding-left:34px;background:var(--bg)}
+  #tools .chips{gap:4px}
+  #tools .chip{flex:auto;padding-inline:4px;font-size:11.5px}
+  .chip{font-size:12px;border-radius:var(--r-sm);padding:4px 9px;color:var(--muted);background:var(--raised)}
+  .chip.on{color:var(--acc);border-color:var(--acc-border);background:var(--acc-soft)}
+  #side .list{padding:12px 10px 16px}
+  #sbResize{right:0}
+  #sbResize::after{left:auto;right:0}
+  #rpResize,#rpResize::after{left:0}
+  .grp>.gh{padding:10px 9px 5px}
+  .grp>.gh b,.grp.pinnedgrp>.gh b{font:var(--caption);color:var(--muted);letter-spacing:.105em}
+  .grp.pinnedgrp>.gh .car{display:none}
+  .grp>.gh .act{margin:0;border:none}
+  .grp.libgrp{background:#151f1e;border:1px solid #2b403b;border-radius:var(--r);padding:4px}
+  #side .libgrp>.gh{padding:5px 8px}
+  .grp.libgrp>.gh b{color:var(--acc-text)}
+  .libgrp>.gh::before,#heroAsk::before{content:"";display:inline-block;width:13px;height:13px;background:var(--acc);
+    clip-path:polygon(0 68%,50% 91%,100% 68%,100% 79%,50% 100%,0 79%,0 46%,50% 68%,100% 46%,100% 57%,50% 79%,0 57%,0 24%,50% 0,100% 24%,50% 47%,0 24%)}
+  #side .sess{border-radius:var(--r);margin:2px 0}
+  #side .sess.active{box-shadow:inset 0 0 0 1px #315148}
+  #side .sess.active::before{width:2px}
+  #side .sess .t{font-size:14px;letter-spacing:-.01em}
+  #side .sess .m,#side .sess .m .sub{color:var(--dim);font-size:11.5px;gap:5px}
+  #side .sess .rowact .pb.on{color:var(--muted)}
+  #side .sess .dot.idle{width:7px;height:7px;border-color:var(--subtle)}
+  #side .sess .dot.busy,.strata-recent .active i::before,#empty .tile.w span::before,#stageLabel::before{
+    content:"";width:11px;height:11px;display:inline-block;background:var(--acc);border-radius:0;
+    clip-path:polygon(0 34%,20% 34%,20% 77%,0 77%,0 34%,40% 34%,40% 0,60% 0,60% 100%,40% 100%,40% 34%,80% 34%,80% 16%,100% 16%,100% 84%,80% 84%,80% 34%)}
+  #side .sess:not(.waiting) .state{color:var(--acc)}
+  #side .sess.waiting{background:#30251e}
+  #side .sess.waiting:is(:hover,:focus-within){background:#3b2c20}
+  #side .sess.waiting.active{box-shadow:inset 0 0 0 1px var(--attention)}
+  #side .sess.waiting.active::before{background:var(--attention)}
+  #side .sess.waiting .dot{border-radius:3px}
+  #sys{padding:13px 18px;gap:7px 14px;letter-spacing:.05em}
+  :is(#sys .bar,#ctx i){height:3px;border-radius:1px;background:var(--line-strong)}
+  #sys .bar.warn i,#ctx.warn i::after{background:var(--attention)}
+
+  #main{isolation:isolate}
+  #top{background:var(--bg);gap:12px}
+  #top b{min-width:0;letter-spacing:-.02em}
+  #main:has(#heroClock) #title{cursor:default!important}
+  #menu{flex:none;font-size:0;display:inline-flex;align-items:center;justify-content:center}
+  #menu::before{content:"";width:15px;height:13px;border:1.5px solid currentColor;border-radius:3px;background:linear-gradient(90deg,transparent 4px,currentColor 4px 5px,transparent 5px)}
+  #top .tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-transform:capitalize;color:var(--muted);padding-inline:9px}
+  #top .tools button.on,#top .tools #themeBtn{color:var(--acc-text)}
+  #themeBtn .ic{display:none}
+  #themeBtn::before{width:15px}
+  #themeMenu{max-height:calc(100dvh - 80px);overflow:auto}
+  .strata-icon{order:-1;width:15px;height:15px;display:inline-flex;flex:none}
+  .strata-icon svg{width:100%;height:100%}
+  #top .meta{flex-wrap:wrap;row-gap:3px}
+  #top .meta .pill,#right header .brch{border-radius:4px;padding:2px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #top .meta .pill{flex:none}
+  #right header b{min-width:0;display:flex;flex-direction:column;align-items:flex-start;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+  #right header .brch{margin:3px 0 0}
+  #top .meta .pill.git.dirty,#right header .brch.dirty{color:var(--attention);border-color:#604732;background:#2d231c}
+
+  /* Full-width survey, with controls and readouts on the same axis as the composer. */
+  #log:has(#heroClock){padding:0;container:survey / inline-size}
+  #empty:has(#heroClock){
+    --edge:max(26px,50% - 480px);
+    display:grid;grid-template-columns:var(--edge) minmax(0,.85fr) minmax(0,1.15fr) var(--edge);
+    grid-template-rows:auto auto minmax(205px,1fr) auto auto;
+    min-height:100%;max-width:none;margin:0;padding:clamp(24px,5dvh,68px) 0 18px}
+  #empty .eyebrow{grid-area:1/2;color:var(--muted);font:var(--caption);letter-spacing:.1em}
+  #empty .eyebrow i{display:none}
+  #empty #heroClock{grid-area:2/2;animation:none;margin:8px 0 0;font:400 clamp(70px,9.5cqw,100px)/.98 var(--display);
+    font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+  #heroClock small{font:400 .32em/1 var(--mono);color:var(--acc);margin-left:.35em}
+  #empty .tiles{grid-area:1/3/3/4;align-self:end;gap:0;margin:0 0 8px}
+  #empty .tile{animation:none;padding:0 6px 0 clamp(16px,2.7cqw,36px);border:0;border-left:1px solid var(--line-strong);background:none}
+  #empty .tile b{font-weight:400;font-size:clamp(36px,4cqw,48px);letter-spacing:-.045em}
+  #empty .tile.n.hot b{color:var(--attention)}
+  #empty .tile span{display:flex;align-items:center;gap:7px;font:var(--caption);letter-spacing:.075em;color:var(--muted);margin-top:10px}
+  #empty .tile span::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--dim);flex:none}
+  #empty .tile.w span::before{border:0}
+  #empty .tile.n span::before{border-radius:1px}
+  #empty .tile.n.hot span::before{background:var(--attention);border-color:var(--attention)}
+  #empty .acts{grid-area:4/2;gap:10px;margin:0}
+  #empty .acts button{height:42px;border-radius:var(--r);font-weight:600;font-size:14px}
+  #heroAsk{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-color:var(--line-strong)}
+  #empty .keys{grid-area:4/3;text-align:right;align-self:center;line-height:2.2}
+  #empty kbd{background:var(--panel);color:var(--muted);border:1px solid var(--line-strong);border-radius:4px;padding:2px 5px}
+  #heroWaiting,.strata-recent{grid-area:5/2/6/-2;min-width:0;margin:22px 0 0;border:0;border-radius:0;background:none}
+  #heroWaiting{grid-column:2;margin-right:24px}
+  #empty:has(#heroWaiting:not([hidden])) .strata-recent{grid-column:3}
+  #heroWaiting h2,.strata-recent h2{margin:0;padding:0 0 8px;font:var(--caption);letter-spacing:.105em;text-transform:uppercase}
+  .strata-recent h2{color:var(--muted)}
+  #heroWaiting h2::before{border-radius:1px}
+  #heroWaiting small{padding-right:24px;color:var(--dim);font-size:11px}
+  #heroWaitList,.strata-recent>div{display:grid;max-height:126px;overflow:auto;scrollbar-width:thin}
+  .strata-recent>div{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}
+  #empty:has(#heroWaiting:not([hidden])) .strata-recent>div{grid-template-columns:minmax(0,1fr)}
+  #heroWaitList button,.strata-recent button{
+    min-width:0;border-radius:0;border:0;border-top:1px solid var(--line);
+    background:transparent;font:500 13.5px/1.4 var(--sans);color:var(--fg);height:42px;padding:0 6px;gap:10px}
+  #heroWaitList button{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto 14px}
+  #heroWaitList b{font:inherit}
+  #heroWaitList{counter-reset:signal var(--strata-jobs,0)}
+  #heroWaitList button{counter-increment:signal}
+  #heroWaitList b::before{content:counter(signal,decimal-leading-zero);font:var(--caption);color:var(--attention);margin-right:10px}
+  #heroWaitList button::after{color:var(--attention)}
+  #heroWaitList time{min-width:4ch}
+  .strata-recent button{display:flex;align-items:center}
+  .strata-recent button::after{content:"↗";margin-left:auto;color:var(--dim)}
+  .strata-recent button i{flex:none;width:8px;height:8px;border:1px solid var(--dim);border-radius:50%}
+  .strata-recent button.active i{display:flex;align-items:center;gap:7px;width:auto;height:auto;border:0;font:var(--caption);color:var(--acc)}
+  .strata-recent button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #heroWaitList button:is(:hover,:focus-visible),.strata-recent button:is(:hover,:focus-visible){background:var(--hover);outline-offset:-2px}
+  .strata-field{position:relative;min-width:0}
+  .strata-field canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #empty .strata-field{grid-area:3/1/4/-1;margin:14px 0 4px}
+  .strata-pins button{
+    position:absolute;transform:translate(-16px,-50%);width:44px;height:36px;border:0;padding:0 0 0 21px;
+    font:500 11px var(--mono);color:var(--acc-text);background:transparent}
+  .strata-pins button b{font:inherit;background:var(--bg);border-radius:2px;padding:1px 3px}
+  .strata-pins button::before{
+    content:"";position:absolute;top:50%;left:0;width:32px;height:calc(var(--depth) + 14px)}
+  .strata-pins button.waiting{color:var(--attention)}
+  .strata-pins button span{display:none;position:absolute;top:calc(100% - 3px);width:160px;padding:6px 8px;
+    background:var(--bg);border:1px solid currentColor;border-radius:var(--r-sm);overflow-wrap:anywhere;font:500 13px/1.4 var(--sans);
+    max-height:70px;overflow:auto}
+  .strata-pins button:is(:focus-visible,:hover){z-index:1;background:transparent}
+  .strata-pins button:is(:focus-visible,:hover) b{box-shadow:0 0 0 1px currentColor}
+  .strata-pins button:is(:focus-visible,:hover) span{display:block}
+  #main>.strata-field{
+    position:absolute;z-index:-1;pointer-events:none;inset:8% 0 14%;opacity:.33;
+    mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000)}
+  body.busy #main>.strata-field{opacity:.66}
+
+  /* Keep prose and controls on opaque surfaces. */
+  #log>.msg{border-radius:var(--r-lg)}
+  .msg:is(.assistant,.image){box-shadow:none;border:1px solid var(--line)}
+  .msg.user{border-bottom-right-radius:var(--r-sm)}
+  .msg .hdr{background:transparent;border:0;border-radius:0;padding-top:10px;padding-bottom:0}
+  .msg .lbl{font-size:13px}
+  .msg.user .lbl{color:var(--fg)}
+  .msg .av{background:none;width:17px;height:17px}
+  .av.human{color:var(--muted)}
+  .av.agent::before{width:15px}
+  .msg:is(.tool_use,.tool_result,.meta_user,.thinking,.note,.system){background:var(--bg)}
+  .msg.assistant.interim{background:var(--bg);box-shadow:inset 2px 0 var(--line-strong);border-color:transparent}
+  .msg:is(.tool_use,.tool_result) pre{color:var(--code-fg);padding:8px;background:var(--code-bg)}
+  .msg :is(.tn,.h),#viewer .h{font-weight:600}
+  .msg a,#viewer a{color:var(--acc-text);text-underline-offset:3px}
+  :is(.msg.assistant,#viewer) :is(code,pre){color:var(--code-fg)}
+  #log .msg.assistant pre{padding:12px 14px;font-size:13px;line-height:1.55}
+  #log .msg pre,#viewer .mdv pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+  #log .msg.assistant code:not(pre code){color:var(--acc-text);padding:2px 5px}
+  #log .act{background:var(--bg);border:1px solid var(--line)}
+  #log .act>summary{padding:8px 12px}
+  table.md th{font-weight:600;color:var(--acc-text)}
+  .tblwrap{container:table / inline-size}
+  table.md :is(th,td){min-width:0;width:auto;white-space:normal;overflow-wrap:anywhere}
+  table.md:not(:has(th:nth-child(8))) :is(th,td){min-width:min(12cqw,7em)}
+  @container table (max-width:540px){
+    table.md :is(th,td){font-size:12px;padding:6px 4px}
+    table.md:has(th:nth-child(5)){
+      display:block;
+      thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+      tbody,tr{display:block}
+      tr{border:1px solid var(--line-strong);border-radius:var(--r);overflow:hidden}
+      tr+tr{margin-top:8px}
+      td{display:flow-root;padding:6px 9px 6px 36cqw;border:0;font-size:13px}
+      td+td{border-top:1px solid var(--line)}
+      td::before{content:attr(data-strata-head);float:left;width:31cqw;margin-left:-33cqw;color:var(--acc-text);font-weight:500}
+    }
+  }
+  :is(#ask,#term,#termBtn.waiting,#termWait){--busy:var(--attention);--busy-soft:#281f19;--busy-border:#845e3f}
+  #ask .ah{flex-wrap:wrap}
+  #ask .ai{border-radius:4px}
+  #ask.sent{opacity:1}
+  #ask,#hint,#composerHelp{overflow-wrap:anywhere}
+  #ask,#top #termBtn.waiting,#live .cur::after,#stage.on~.card{animation:none}
+  #hint,#attach{background:var(--bg);border:0}
+  #compose{background:transparent}
+  #hint:not(:empty){padding-block:6px 0}
+  #compose{padding-top:12px}
+  #compose .card{background:var(--panel);box-shadow:none}
+  #compose .card:focus-within{border-color:var(--acc-border);box-shadow:0 0 0 1px var(--acc-border)}
+  #compose :is(textarea,#ghost){font:15px/1.5 var(--sans)}
+  #compose .bar :is(button,select.pill){border-radius:var(--r-sm)}
+  #compose .bar select.pill{color:var(--muted)}
+  #compose .bar #clipBtn{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-size:0}
+  #clipBtn .strata-icon{width:17px;height:17px}
+  #send span{padding-left:6px}
+  #quick{max-height:62px;overflow:auto}
+  #quick .q{border-radius:var(--r-sm);background:var(--panel);border-color:var(--line)}
+  #quick .q:hover{border-color:var(--acc-border);color:var(--fg)}
+  #quick .q.tool{border-style:solid;font-size:14px;line-height:18px}
+  #quick .q.tool:only-child::after{content:" Add quick prompt";font-size:12px}
+  #stage{border-color:var(--line-strong);background:var(--bg);box-shadow:none}
+  #stageArt{height:auto}
+  #stageArt .strata-field{height:76px}
+  .strata-phases{display:grid;grid-template-columns:repeat(5,1fr);font:var(--caption);color:var(--dim);
+    text-transform:uppercase;letter-spacing:.1em;text-align:center;border-top:1px solid var(--line)}
+  .strata-phases span{padding:6px 0}
+  .strata-phases span.active{box-shadow:inset 0 1px var(--acc);color:var(--acc);background:var(--acc-soft)}
+  #stageSubs:not(:empty){position:static;display:flex;gap:10px;justify-content:center;padding:5px 10px 0}
+  #stageSubs .sub{position:static;width:auto;min-width:0;display:block;animation:none}
+  #stageSubs .sub b{display:block;background:none;border:none;font:var(--caption);padding:0;letter-spacing:0;color:var(--muted);
+    text-transform:none;margin:0;overflow:hidden;text-overflow:ellipsis}
+  #working{background:var(--panel)}
+  #working .strata-field{flex:1 1 0;max-width:200px;height:24px;margin-left:auto;pointer-events:none;
+    mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+  #stageLabel{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+  #stageLabel::before{margin-right:8px;vertical-align:-1px}
+  #stageElapsed,#stageCount{flex:none}
+  #stageElapsed{color:var(--muted)}
+  #interrupt span{color:var(--err);border-color:#725045}
+  :is(#tree,#cmdpop) :is(.fi,.fi span){color:var(--muted)!important}
+  :is(#tree,#cmdpop) .fi path{fill:var(--acc)}
+  #tree .node{padding-block:5px}
+  #tree .node .st:is(.M,.dot){color:var(--attention)}
+  #viewer :is(.s,.k){color:var(--acc-text)}
+  #viewer .k{font-weight:600}
+  #viewer :is(.n,.d){color:var(--attention)}
+  dialog{border-color:var(--line-strong)}
+  dialog label span{opacity:1!important}
+  dialog textarea{background:var(--bg);border:1px solid var(--line-strong);color:var(--fg);padding:8px;border-radius:var(--r-sm)}
+
+  @container sidebar (max-width:265px){
+    #side header{padding-inline:7px;gap:3px}
+    #homeBtn::before{display:none}
+    #side header b{font-size:14px}
+  }
+  @container main (max-width:1260px){
+    #top{gap:6px;padding:8px 10px}
+    #top b{flex:none;max-width:32%}
+    #top .tools button{padding-inline:6px}
+    #top .strata-icon{display:none}
+    #top .meta .pill{padding:1px 5px}
+  }
+  @container main (max-width:1090px){
+    #top b{flex:1;max-width:none}
+    #main>.strata-field{display:none}
+    #top .meta{order:3;flex-basis:100%}
+    #top .meta:empty{display:none}
+    #top{flex-wrap:wrap}
+  }
+  @container survey (max-width:900px){
+    #empty:has(#heroClock){grid-template-columns:var(--edge) minmax(0,.77fr) minmax(0,1.23fr) var(--edge)}
+    #empty .eyebrow{font-size:10px;letter-spacing:.035em}
+    #empty .tile{padding-left:12px}
+    #empty .tile span{font-size:10px;letter-spacing:.02em}
+    #empty .keys{font-size:11px}
+    #empty kbd{padding-inline:3px}
+    #empty .acts{gap:7px}
+    #empty .acts button{padding-inline:12px;font-size:13px}
+    #heroWaitList button{grid-template-columns:minmax(0,1fr) auto 14px}
+    #heroWaitList span{display:none}
+  }
+  @container survey (max-width:740px){
+    #empty:has(#heroClock){
+      --edge:18px;grid-template-columns:var(--edge) repeat(2,minmax(0,1fr)) var(--edge);
+      grid-template-rows:auto auto auto minmax(140px,1fr) auto auto auto;padding-block:18px 10px}
+    #empty :is(.eyebrow,#heroClock){grid-column:2/-2;justify-self:center}
+    #empty #heroClock{font-size:clamp(54px,16cqw,72px);margin-top:6px}
+    #empty .tiles{grid-area:3/2/4/-2;margin:18px 0 4px}
+    #empty .tile{text-align:center;padding:0 3px}
+    #empty .tile:first-child{border-left:0}
+    #empty .tile b{font-size:30px}
+    #empty .tile span{justify-content:center;margin-top:6px;font-size:10px}
+    #empty .tile span{gap:5px;letter-spacing:0}
+    #empty .strata-field{grid-row:4;margin:4px 0}
+    #empty .acts{grid-area:5/2/6/-2;justify-content:center;gap:10px}
+    #empty .acts button{flex:1;height:44px;font-size:14px}
+    #empty .keys{display:none}
+    #empty #heroWaiting,#empty .strata-recent,#empty:has(#heroWaiting:not([hidden])) .strata-recent{grid-column:2/-2;margin:12px 0 0}
+    #empty #heroWaiting{grid-row:6}
+    #empty .strata-recent{grid-row:7}
+    #heroWaitList,.strata-recent>div{grid-template-columns:minmax(0,1fr);max-height:132px}
+    #heroWaiting:not([hidden]) #heroWaitList,#empty:has(#heroWaiting:not([hidden])) .strata-recent>div{max-height:88px}
+    #heroWaitList button,.strata-recent button{height:44px;padding:0 6px}
+    #heroWaitList time{grid-area:auto}
+    #heroWaitList button::after{grid-area:auto}
+    .strata-pins button{height:44px}
+  }
+  @container (max-width:500px){
+    .strata-phases{font-size:10px;letter-spacing:0}
+    #stageArt .strata-field{height:61px}
+    #stageSubs .sub b{font-size:10px}
+  }
+  @media (min-width:601px){
+    @container (max-width:830px){
+      #compose .bar select.pill{font-size:12px;padding-inline:8px 22px;background-position:right 6px center}
+      #compose .bar button.primary{padding-inline:12px}
+      #ctx i{width:34px}
+    }
+  }
+  @container survey (max-width:370px){
+    #empty .tiles .tile span::before{display:none}
+  }
+  @media (max-width:800px){
+    body #side.open,body.files #right{background:var(--panel)}
+    body.files:has(#viewer.on) #right{display:none}
+    #top{min-height:48px;padding:4px 8px}
+    #top .tools button{height:38px;min-width:36px}
+    #top b{font-size:14px}
+    #themeBtn::before{width:18px}
+    #themeMenu{right:-32px}
+    #side .sess .dot.busy{margin-top:8px}
+  }
+  @media (max-width:600px){
+    #compose,#compose:has(#stage.on){padding-top:4px}
+    #compose :is(textarea,#ghost){font-size:16px}
+    #quick{flex-wrap:wrap;gap:4px;max-height:92px;overflow:auto}
+    #quick .q{flex:1 1 72px;min-width:44px;max-width:100%;padding:3px 4px;white-space:normal;overflow-wrap:anywhere;
+      height:auto;min-height:44px;line-height:1.3;text-wrap:balance}
+    #quick .q.tool{flex:none}
+    #heroWaitList button,.strata-recent button{font-size:14px}
+    #foldList .fr .p{max-width:35%}
+    #log .msg.assistant pre{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+}
 </style>
 </head>
 <body>
@@ -2857,12 +3215,14 @@ function updateElapsed(){
   elapsedTimer=setTimeout(updateElapsed,1000-ms%1000);
 }
 let compactChoice=null;
+let strata;
 try{compactChoice=localStorage.getItem('sc_stage_compact');}catch{}
 function syncStageSize(){
   const compact=compactChoice===null?phone.matches:compactChoice==='1';
   const stage=$('#stage'),toggle=$('#stageToggle'),log=$('#log');
   const stick=log.scrollHeight-log.scrollTop-log.clientHeight<80;
   stage.classList.toggle('compact',compact);
+  strata?.sizeStage(compact);
   toggle.setAttribute('aria-expanded',String(!compact));
   toggle.title=compact?'Expand agent stage':'Collapse agent stage';
   toggle.setAttribute('aria-label',toggle.title);
@@ -2894,6 +3254,7 @@ function renderWorking(){
   const stick=on&&!stage.classList.contains('on')&&log.scrollHeight-log.scrollTop-log.clientHeight<120;
   stage.classList.toggle('on',on);document.body.classList.toggle('busy',on);
   renderSubs(on);
+  if(state.cur)strata?.sync(on);
   if(!on){
     clearTimeout(elapsedTimer);
     if(!s||!workingSession(s)||R.lastKind==='done')turnStarts.delete(state.cur);
@@ -3659,9 +4020,369 @@ function updateZodiac(date){
   sectors.dataset.key=key;
 }
 
+// Strata • only the selected theme owns observers, canvases and navigation marks.
+function mountStrata(){
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const phases=['analyze','gather','plan','execute','verify'];
+  const el=(tag,name,parent)=>{
+    const node=document.createElement(tag);
+    node.className=name;parent.append(node);return node;
+  };
+  function surface(parent){
+    const box=el('div','strata-field',parent);
+    const base=el('canvas','',box),trail=el('canvas','',box);
+    base.ariaHidden=trail.ariaHidden='true';
+    return {box,base,trail};
+  }
+  const home=$('#heroClock')?.parentElement,main=$('#main');
+  const field=surface(home||main),profile=surface($('#stageArt'));
+  const recent=home&&el('section','strata-recent',home);
+  const pins=el('div','strata-pins',field.box);
+  const legend=el('div','strata-phases',$('#stageArt'));
+  for(const name of phases){
+    const label=el('span','',legend);
+    label.dataset.node=name;label.textContent=name;
+  }
+  // The same cross-section shrinks into the spare space in the status line.
+  function sizeStage(compact){
+    if(compact)$('#interrupt').before(profile.box);
+    else legend.before(profile.box);
+  }
+  sizeStage($('#stage').classList.contains('compact'));
+  const title=$('#title').textContent;
+  if(home)$('#title').textContent='Overview';
+  const icons=[];
+  const icon=(target,d)=>{
+    const mark=el('span','strata-icon',$(target));
+    mark.ariaHidden='true';
+    mark.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+    icons.push(mark);
+  };
+  icon('#filesBtn','M2 5Q2 4 3 4H8L10 6H17Q18 6 18 7V15Q18 16 17 16H3Q2 16 2 15Z');
+  icon('#logsBtn','M3 5H4M8 5H17M3 10H4M8 10H17M3 15H4M8 15H14');
+  icon('#termBtn','M3 5L8 10L3 15M10 15H17');
+  icon('#loadAll','M10 3V13M5 8L10 13L15 8M3 16H17');
+  icon('#clipBtn','M14 6L7 13Q5 15 4 13Q3 12 5 10L12 3Q15 0 18 3Q20 6 17 9L9 17Q6 20 2 17Q-1 14 2 11L9 4');
+
+  // Preserve table semantics and inline markdown when the narrow layout stacks wide rows.
+  function labelTables(root){
+    const wide=root.querySelectorAll('table.md:has(th:nth-child(5))');
+    if(!wide.length)return;
+    const log=$('#log'),follow=log.scrollHeight-log.clientHeight-log.scrollTop<2;
+    for(const table of wide){
+      const headings=[...table.tHead.rows[0].cells].map(cell=>cell.textContent);
+      for(const cell of table.querySelectorAll('td'))cell.dataset.strataHead=headings[cell.cellIndex];
+    }
+    if(follow)log.scrollTop=log.scrollHeight;
+  }
+  const tables=new MutationObserver(changes=>{
+    for(const change of changes)for(const node of change.addedNodes){
+      if(node.nodeType===1)labelTables(node);
+    }
+  });
+  for(const root of [$('#log'),$('#pvBody')]){
+    labelTables(root);
+    tables.observe(root,{childList:true});
+  }
+
+  let on=false,busy=0,waiting=0,total=0,phase=0,items=[],last='',frame=0,then=0;
+  function sync(working=document.body.classList.contains('busy')){
+    const run=state.sessions.running.filter(s=>s.kind!=='disk');
+    const jobs=run.filter(workingSession),queue=run.filter(needsInput);
+    const atHome=!!home?.isConnected;
+    const step=phases.indexOf(stageActivity(R.lastKind,R.lastTool));
+    const key=[atHome,working,run.length,jobs.length,queue.length,working?step:0];
+    let links=[];
+    if(atHome){
+      const hidden=new Set(state.sessions.prefs?.hidden);
+      const hiddenGroups=new Set(state.sessions.prefs?.hidden_groups);
+      const time=s=>s.mtime*1000||s.startedAt||0;
+      const idle=[...run,...state.sessions.recent].filter(s=>!needsInput(s)&&!workingSession(s)&&
+        !hidden.has(s.sessionId)&&!hiddenGroups.has(s.group||s.cwd));
+      links=[...jobs,...idle.sort((a,b)=>time(b)-time(a))].slice(0,Math.max(3,Math.min(6,jobs.length)));
+      items=jobs.concat(queue.sort((a,b)=>waitStarts.get(a.sessionId)-waitStarts.get(b.sessionId)));
+      key.push(...[...links,...jobs.slice(0,7),...queue.slice(0,7)].map(s=>[s.sessionId,dispName(s)]));
+    }
+    const next=JSON.stringify(key);
+    if(next===last)return;
+    last=next;on=working;total=run.length;busy=jobs.length;waiting=queue.length;phase=step;
+    if(atHome){
+      home.style.setProperty('--strata-jobs',busy);
+      const focused=recent.querySelector(':focus')?.dataset.sid;
+      recent.replaceChildren();recent.hidden=!links.length;
+      if(links.length){
+        el('h2','',recent).textContent=jobs.length>=links.length?'Working now':'Recent sessions';
+        const list=el('div','',recent);
+        links.forEach((s,i)=>{
+          const b=el('button',workingSession(s)?'active':'',list);
+          b.dataset.sid=s.sessionId;b.title=dispName(s);
+          b.setAttribute('aria-label','Open '+dispName(s)+(workingSession(s)?', busy':''));
+          el('i','',b).textContent=workingSession(s)?String(i+1).padStart(2,'0'):'';
+          el('span','',b).textContent=dispName(s);
+          b.onclick=()=>select(s.sessionId);
+          if(focused===s.sessionId)b.focus({preventScroll:true});
+        });
+      }
+    }else if(!field.box.isConnected){
+      main.prepend(field.box);pins.replaceChildren();items=[];
+    }
+    legend.querySelectorAll('span').forEach((v,i)=>v.classList.toggle('active',i===phase));
+    schedule();
+  }
+  function labelSignals({signals,w}){
+    const focus=pins.querySelector(':focus')?.dataset.sid;
+    pins.replaceChildren();
+    signals.forEach(({x,y,from,active,index:i})=>{
+      const s=items[i],b=el('button',active?'':'waiting',pins);
+      b.dataset.sid=s.sessionId;b.style.left=x+'px';b.style.top=from+'px';
+      b.style.setProperty('--depth',(y-from)+'px');
+      el('b','',b).textContent=String(i+1).padStart(2,'0');
+      b.setAttribute('aria-label','Open '+dispName(s)+(active?', busy':', needs input'));
+      const tip=el('span','',b);tip.textContent=dispName(s);
+      tip.style.left=Math.max(-x+32,Math.min(-65,w-x-160))+'px';
+      b.onclick=()=>select(s.sessionId);
+      if(focus===s.sessionId)b.focus({preventScroll:true});
+    });
+  }
+  function draw(surface,mode){
+    const {box,base,trail}=surface,w=box.clientWidth,h=box.clientHeight;
+    surface.w=w;surface.h=h;
+    if(!w||!h)return;
+    if(w<44){base.width=trail.width=0;surface.key=null;surface.w=0;return;}
+    // Layout, activity and the session list change independently. A new tool
+    // should only repaint the stage, even with a large map on a HiDPI display.
+    const scale=Math.min(2,Math.max(1.25,devicePixelRatio),Math.sqrt(3000000/(w*h)));
+    const key=[w,h,scale,mode,mode==='stage'?phase:total,mode==='stage'?0:busy,mode==='home'?waiting:0].join();
+    if(surface.key!==key){
+      for(const c of [base,trail]){
+        c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+        c.getContext('2d').scale(scale,scale);
+      }
+      const model=strataSurface(base.getContext('2d'),w,h,mode,total,busy,waiting,phase);
+      Object.assign(surface,model,{key,ctx:trail.getContext('2d')});
+    }
+    surface.ctx.clearRect(0,0,w,h);
+    if(mode==='home')labelSignals(surface);
+  }
+  function flow({ctx,w,h,lines,signals},time,stage){
+    if(!w||!h)return;
+    ctx.clearRect(0,0,w,h);
+    const count=stage?(h<40?2:5):Math.min(15,2+busy*3);
+    const speed=stage ? .18 : on ? .074 : busy ? .041 : .013;
+    ctx.strokeStyle='#b7ffe8';ctx.fillStyle='#edfff7';ctx.lineWidth=1.3;
+    for(let k=0;k<count;k++){
+      const row=lines[Math.floor(lines.length*(.39+.41*((k*.61)%1)))];
+      const p=((time*speed*(1+k*.072)+.38*k)%1)*(row.length+18);
+      const i=Math.floor(p);
+      if(i<1||i>=row.length-1)continue;
+      const step=w/(row.length-1),x=step*p;
+      const at=j=>row[j]+(row[j+1]-row[j])*(p-i);
+      ctx.globalAlpha=busy||on ? .85 : .45;
+      ctx.fillRect(x-1.25,at(i)-1.25,2.5,2.5);
+      for(let j=0;j<16&&j<i;j++){
+        ctx.globalAlpha*=.84;
+        ctx.beginPath();ctx.moveTo(x-j*step,at(i-j));
+        ctx.lineTo(x-(j+1)*step,at(i-j-1));ctx.stroke();
+      }
+    }
+    signals.forEach(({x,y,from,active},i)=>{
+      if(!active)return;
+      const t=(time*.53+i*.37)%1;
+      ctx.globalAlpha=.8*Math.sin(Math.PI*t);
+      ctx.fillRect(x-1.5,from+(y-from)*t-1.5,3,3);
+    });
+    ctx.globalAlpha=1;
+  }
+  function animate(now){
+    if(now-then>(on||busy?48:96)){
+      flow(field,now/1000,false);flow(profile,now/1000,true);then=now;
+    }
+    frame=requestAnimationFrame(animate);
+  }
+  function schedule(){
+    cancelAnimationFrame(frame);
+    if(!document.hidden)frame=requestAnimationFrame(redraw);
+  }
+  function redraw(){
+    if(document.hidden)return;
+    const atHome=!!home?.isConnected;
+    draw(field,atHome?'home':'chat');draw(profile,'stage');
+    if(!motion.matches&&(atHome||on)&&(field.w||profile.w))frame=requestAnimationFrame(animate);
+  }
+  const resize=new ResizeObserver(schedule);
+  resize.observe(field.box);resize.observe(profile.box);
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',schedule);
+  sync();
+  return {sync,sizeStage,destroy(){
+    cancelAnimationFrame(frame);resize.disconnect();tables.disconnect();
+    document.querySelectorAll('[data-strata-head]').forEach(cell=>delete cell.dataset.strataHead);
+    document.removeEventListener('visibilitychange',schedule);
+    motion.removeEventListener('change',schedule);
+    home?.style.removeProperty('--strata-jobs');
+    if(home?.isConnected)$('#title').textContent=title;
+    for(const node of [field.box,profile.box,legend,recent,...icons])node?.remove();
+  }};
+}
+
+// Sample front to back to skip hidden lines. Cache the mesh between state changes.
+function strataSurface(ctx,w,h,mode,total,busy,waiting,activity){
+  const hero=mode==='home',stage=mode==='stage',side=mode==='chat';
+  const power=busy?Math.min(1,.48+busy*.09):0;
+  const rows=stage?Math.round(h*.32):Math.round(Math.min(92,h*.22+Math.min(16,total*.62)));
+  const cols=Math.min(500,Math.ceil(w/2.9)),lines=[],signals=[];
+  const {sin,cos,exp,max,min,PI}=Math,gauss=x=>exp(-x*x);
+  let seed=231;
+  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+  const bg='#0b1011',mint='#95efd2',amber='#ffb379';
+  const a=(activity+.5)/5;
+  // Use the same horizontal coordinate for each sample, its local bump and its pin.
+  const slots=max(1,min(7,Math.floor(w/52)));
+  const jobs=min(busy,slots-min(2,waiting,slots));
+  // Reserve space for requests for input, even on a crowded map.
+  const spread=[.50,.22,.78,.36,.64,.08,.92],peaks=[];
+  if(hero){
+    for(let j=0;j<min(slots,busy+waiting);j++){
+      const index=j<jobs?j:busy+j-jobs;
+      const x=spread[j];
+      peaks.push({x,index});
+    }
+  }
+  const activation=Array.from({length:cols+1},(_,i)=>{
+    let v=0;
+    for(const mark of peaks)if(mark.index<busy)v+=gauss((i/cols-mark.x)*15);
+    return v;
+  });
+  function height(x,z){
+    if(stage){
+      const v=x*15+z*3;
+      return .12+.08*sin(v)+.05*cos(2.3*v-z)+.37*gauss((x-a+.01*sin(8*z))*10)*gauss((z-.43)*2.5);
+    }
+    const u=x+.13*(z-.4)+.017*sin(13*z+6*x);
+    const hill=(xx,zz,s,t)=>gauss((u-xx)*s)*gauss((z-zz)*t);
+    let f=hill(.56+.036*sin(8*z),.32,8,3.32)*.82+
+      hill(.28,.56,10,5)*.55 +hill(.78,.54,11,4)*.51+
+      hill(.65,.61,7,6)*.32+hill(.48,.78,10,6)*.33+
+      hill(.16,.31,10,5)*.31+hill(.92,.35,8,5)*.27;
+    f*=1+.085*sin(u*31+z*8)+.045*sin(65*u-12*z)+.022*cos(120*u+z*22);
+    f+=.046*sin(18*u+7*z+sin(z*6))+.012*cos(44*u+11*z);
+    return f;
+  }
+  ctx.fillStyle=stage&&h<40?'#121819':bg;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='#75948c50';
+  for(let y=12;y<h;y+=24)for(let x=w/2%24;x<w;x+=24)ctx.fillRect(x,y,1,1);
+  const haze=(x,y,rx,ry,color)=>{
+    ctx.save();ctx.translate(x*w,y*h);ctx.scale(w*rx,h*ry);
+    const g=ctx.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,color);g.addColorStop(1,'#070f0d00');
+    ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  };
+  if(stage)haze(a,.6,.16,.61,'#22795a87');
+  else {
+    haze(.52,.4,.21,.52,'#22795a87');
+    haze(.23,.58,.19,.37,'#1b89695c');
+    haze(.8,.52,.24,.37,'#187c6e68');
+  }
+
+  if(hero){
+    ctx.lineWidth=.7;ctx.strokeStyle='#8eb1a577';ctx.beginPath();
+    for(const x of [24.5,w-24.5])for(const y of [16.5,h-20.5]){
+      ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);
+    }
+    ctx.stroke();
+  }
+  const top=Array(cols+1).fill(h);
+  const ink=ctx.createLinearGradient(0,0,0,h);
+  ink.addColorStop(0,'#ffffff');ink.addColorStop(.35,'#d2fff5');ink.addColorStop(.57,'#63eec3');ink.addColorStop(.86,'#438f80');ink.addColorStop(1,bg);
+  for(let j=rows;j>=0;j--){
+    const path=new Path2D(),z=j/rows,row=[];
+    let up=true;
+    for(let i=0;i<=cols;i++){
+      const x=i/cols,u=side?(.16+.68*x):x;
+      const f=height(u,z)+.12*activation[i]*gauss((z-.49)*5);
+      const y=h*(stage ? .52+.47*z-f : .565+.4*z-f*(side ? .48+.06*power : .50+.035*power));
+      row.push(y);
+      if(y>top[i]-.1){up=true;continue}
+      top[i]=y;
+      if(up)path.moveTo(x*w,y);else path.lineTo(x*w,y);
+      up=false;
+    }
+    lines[j]=row;
+    ctx.strokeStyle=ink;ctx.lineWidth=j%7===0 ? .96 : .69;
+    ctx.globalAlpha=(.68+.13*cos(14*z)+.11*sin(j*37))*(j%7===0?1:.79);
+    ctx.stroke(path);
+    if(!stage){
+      ctx.fillStyle='#dbfff4';
+      for(let i=1;i<cols;i++){
+        const y=row[i];
+        if(y>top[i])continue;
+        const d=i%9===0?1.55:1.05;
+        const light=.42+.26*sin(12*z+12*i/cols)+.15*cos(27*i/cols-z*18);
+        ctx.globalAlpha=min(1,(1-y/h)*light*(1.25+rand()*.85));
+        ctx.fillRect(w*i/cols-d/2,y-d/2,d,d);
+        if((i+j)%4===0){
+          const scatter=rand(),dy=(rand()-.5)*9*scatter;
+          ctx.globalAlpha*=.62*scatter;
+          ctx.fillRect(w*i/cols+dy*.65,y+dy,.95,.95);
+        }
+      }
+    }
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle=mint;
+  for(let k=0;k<w*(stage ? .35 : 1.5)&&h>=40;k++){
+    const i=Math.floor(rand()*cols);
+    const x=w*(i+rand())/cols,y=top[i]-rand()**3*h*.31;
+    if(y<8)continue;
+    ctx.globalAlpha=(.6-rand()*.4)*min(1,(y-6)/28);
+    ctx.fillRect(x,y,rand()+.45,1);
+  }
+  ctx.globalAlpha=1;
+  if(!stage){
+    const fade=ctx.createLinearGradient(0,0,0,h);
+    fade.addColorStop(.65,'#0b101100');fade.addColorStop(.95,bg);
+    ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);
+  }
+  if(stage){
+    const x=Math.round(w*a)+.5,y=top[Math.round(cols*a)];
+    ctx.fillStyle=mint;ctx.fillRect(x-.5,4,1,h-4);
+    const r=h<40?1.75:3.5;
+    ctx.fillRect(x-r,y-r,r*2,r*2);
+  }else if(hero){
+    // Dense groups continue as smaller samples without labels or leaders.
+    for(let k=0;k<min(total,128);k++){
+      if(peaks.some(p=>p.index===k))continue;
+      const i=Math.round(cols*(.045+.91*((.45+.618034*k)%1)));
+      const x=Math.round(i*w/cols)+.5,y=top[i]+(.05+rand()*.27)*h;
+      const lit=k<busy+waiting;
+      ctx.globalAlpha=lit?1:.85;ctx.fillStyle=k<busy||!lit?mint:amber;
+      const r=lit?2.4:1.3;
+      ctx.fillRect(x-r,y-r,r*2,r*2);
+    }
+    ctx.globalAlpha=1;
+    for(const {x:pos,index} of peaks){
+      const i=Math.round(cols*pos);
+      const x=Math.round(i*w/cols)+.5,y=top[i]+(.07+rand()*.12)*h;
+      const active=index<busy,c=active?mint:amber;
+      const from=max(22,min(y-.27*h,top[i]-.115*h));
+      ctx.fillStyle=c;
+      ctx.fillRect(x-.5,from,1,y-from);
+      ctx.fillRect(x-2.5,from-2.5,5,5);
+      ctx.strokeStyle=c;ctx.fillStyle=bg;ctx.beginPath();
+      if(active)ctx.arc(x,y,5,0,PI*2);
+      else ctx.rect(x-5,y-5,10,10);
+      ctx.fill();ctx.stroke();
+      ctx.fillStyle=c;ctx.fillRect(x-1.5,y-1.5,3,3);
+      signals.push({x,y,from,active,index});
+    }
+  }
+  return {lines,signals};
+}
+
 const THEMES=[
   ['nexus','Nexus',['#1b1060','#122a86','#4de1ff','#ff4da6']],
   ['zodiac','Zodiac',['#09071a','#352b53','#ffe299','#84edff']],
+  ['strata','Strata',['#0b1011','#1b302c','#95efd2','#ffb379']],
   ['horizon','Horizon',['#15173a','#6a3f6c','#ff6f7d','#5fe3d6']],
   ['aurora','Aurora',['#030810','#0b3440','#4dffc3','#7db7ff']],
   ['flux','Flux',['#06080b','#10141b','#c8ff4d','#6fe0ff']],
@@ -3674,11 +4395,18 @@ const THEMES=[
   ['gruvbox','Gruvbox Dark',['#1d2021','#282828','#83a598','#ebdbb2']],
 ];
 const LIGHT_THEMES=new Set(['light','github-light']);
-function applyTheme(name){document.documentElement.dataset.theme=name==='dark'?'':name;localStorage.setItem('sc_theme',name);syncTheme();}
+function applyTheme(name){
+  const log=$('#log');
+  const follow=(strata||name==='strata')&&state.cur&&log.scrollHeight-log.clientHeight-log.scrollTop<2;
+  document.documentElement.dataset.theme=name==='dark'?'':name;localStorage.setItem('sc_theme',name);syncTheme();
+  if(follow)log.scrollTop=log.scrollHeight;
+}
 function curTheme(){return document.documentElement.dataset.theme||'dark';}
 function syncTheme(){const t=curTheme();const th=THEMES.find(x=>x[0]===t)||THEMES[0];$('#themeBtn').innerHTML=`<span class="ic">${LIGHT_THEMES.has(t)?'☀':'☾'}</span><span class="tn"> ${esc(th[1])}</span>`;
   const plate=$('#zodiacPlate');if(plate)plate.hidden=t!=='zodiac';
   if(t==='zodiac')updateZodiac(new Date());
+  if(t==='strata')strata??=mountStrata();
+  else if(strata){strata.destroy();strata=null;}
   const panel=getComputedStyle(document.documentElement).getPropertyValue('--panel').trim();document.querySelector('meta[name=theme-color]').setAttribute('content',panel||'#12151c');
   const m=$('#themeMenu');m.innerHTML=THEMES.map(([id,label,sw])=>`<div class="th ${id===t?'on':''}" data-t="${id}"><span class="sw">${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span class="nm">${label}</span>${id===t?'<span class="ck">✓</span>':''}</div>`).join('');
   m.querySelectorAll('.th').forEach(el=>el.onclick=()=>{applyTheme(el.dataset.t);m.classList.remove('open');});}
@@ -3881,6 +4609,7 @@ function renderHero(){
   $('#heroWait').textContent=pad2(wait);$('#heroWaitT').classList.toggle('hot',wait>0);$('#heroTape').textContent=wait?'INPUT REQUIRED · '+pad2(wait):'ALL SYSTEMS NOMINAL';$('#heroTape').classList.toggle('hot',wait>0);
   const busy=run.filter(workingSession).slice(0,6),key=busy.map(s=>s.sessionId+dispName(s)).join('|'),hc=$('#heroCrew');
   if(hc.dataset.k!==key){hc.dataset.k=key;hc.innerHTML=busy.map(s=>`<span class="cw" data-sid="${s.sessionId}" title="open this working session"><span class="rb">${BOT_SVG}</span><span>${esc(dispName(s))}</span></span>`).join('');hc.querySelectorAll('.cw').forEach(el=>el.onclick=()=>select(el.dataset.sid));}
+  strata?.sync();
   heroClock();
 }
 setInterval(heroClock,1000);
