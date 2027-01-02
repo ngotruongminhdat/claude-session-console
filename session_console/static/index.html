@@ -1401,6 +1401,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <button class="chip" id="foldersBtn" title="Choose which folders (repos) to show">Folders</button>
         <button class="chip" id="showHidden" title="Also show hidden sessions / folders"><span id="showAllLbl">Hidden</span><span class="n" id="hidCnt"></span></button>
         <button class="chip" id="libBtn" title="Atlas: ask in plain words, it searches the index and points to the right session">Atlas</button>
+        <button class="chip" id="petsBtn" title="Show the desktop orbs again (on the computer running the console)">Orbs</button>
       </div>
     </div>
     <div class="list" id="list"></div>
@@ -3375,6 +3376,7 @@ async function openLibrarian(){
   catch(e){toast(e.message,true);}
 }
 $('#libBtn').onclick=openLibrarian;
+$('#petsBtn').onclick=async()=>{try{const r=await api('/api/pets',{method:'POST',body:'{}'});toast(r.started?'Desktop orbs are back':'Desktop orbs are already on screen');}catch(e){toast(e.message,true);}};
 // session://<sid> and session://<sid>?ts=<iso> links (written by the librarian session) -> jump in the console
 const SLINK_RE=/session:\/\/([0-9a-f-]{8,36})(?:\?ts=([0-9TZ:.\-]+))?/g;
 function linkSessions(seg){return seg.replace(SLINK_RE,(m,sid,ts)=>{const s=[...state.sessions.running,...state.sessions.recent].find(x=>x.sessionId.startsWith(sid));const lbl=s?(s.name||s.title||sid.slice(0,8)):sid.slice(0,8);return `<a href="#" class="slink" data-sid="${sid}"${ts?` data-ts="${ts}"`:''} title="open session ${sid}">${esc(lbl)}${ts?' @ '+fmtD(ts):''}</a>`;});}

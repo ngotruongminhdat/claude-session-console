@@ -54,22 +54,13 @@ def cmd_where(a):
 AUTOSTART = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "autostart", "session-console-pets.desktop")
 
 
-def _pets_python():
-    """A python that has PyGObject: this one if it does, else the system python (a virtualenv usually lacks gi)."""
-    for py in dict.fromkeys([sys.executable, "/usr/bin/python3"]):
-        try:
-            if subprocess.run([py, "-c", "import gi; gi.require_version('WebKit2', '4.1')"], capture_output=True).returncode == 0:
-                return py
-        except OSError:
-            pass
-    sys.exit("desktop pets need GTK 3 + WebKitGTK for python: sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1")
-
-
 def cmd_pets(a):
     if platform.system() != "Linux":
         sys.exit("desktop pets are only available on Linux for now")
-    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pets.py")
-    cmd = [_pets_python(), script, "--port", str(a.port), "--token-file", srv.TOKEN_PATH, "--corner", a.corner]
+    try:
+        cmd = srv.pets_cmd(a.port, a.corner)
+    except ValueError as e:
+        sys.exit(str(e))
     if a.uninstall:
         if os.path.exists(AUTOSTART):
             os.remove(AUTOSTART)

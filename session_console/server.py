@@ -129,6 +129,45 @@ def run(cmd, timeout=20, cwd=None):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd, env=child_env())
 
 
+def pets_python():
+    """A python that has PyGObject: this one if it does, else the system python (a virtualenv usually lacks gi)."""
+    for py in dict.fromkeys([sys.executable, "/usr/bin/python3"]):
+        try:
+            if subprocess.run([py, "-c", "import gi; gi.require_version('WebKit2', '4.1')"], capture_output=True).returncode == 0:
+                return py
+        except OSError:
+            pass
+    return None
+
+
+def pets_cmd(port, corner="bottom-right"):
+    py = pets_python()
+    if not py:
+        raise ValueError("desktop pets need GTK 3 + WebKitGTK for python: sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1")
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pets.py")
+    return [py, script, "--port", str(port), "--token-file", TOKEN_PATH, "--corner", corner]
+
+
+def start_pets(port):
+    """Show the desktop pets window on the machine the console runs on. pets.py holds a lock, so a second start is a no-op."""
+    if sys.platform != "linux":
+        raise ValueError("desktop pets are only available on Linux for now")
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        raise ValueError("the console has no desktop display; run `session-console pets` in a desktop terminal")
+    log = os.path.join(CONFIG_DIR, "pets.log")
+    with open(log, "w") as err:
+        p = subprocess.Popen(pets_cmd(port), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, start_new_session=True)
+    try:
+        code = p.wait(timeout=2.5)
+    except subprocess.TimeoutExpired:
+        threading.Thread(target=p.wait, daemon=True).start()  # reap it when the user closes the window
+        return {"ok": True, "started": True}
+    if code == 3:
+        return {"ok": True, "started": False}
+    with open(log) as f:
+        raise ValueError((f.read().strip().splitlines() or [f"pets exited with code {code}"])[-1])
+
+
 def read_json(path, default=None):
     try:
         with open(path, "r", encoding="utf-8") as f:
@@ -146,6 +185,9 @@ def _clean_quick(v):
     return [str(x).strip()[:300] for x in v if isinstance(x, str) and x.strip()][:12]
 
 
+ZODIAC_SIGNS = ("aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces")
+
+
 def load_prefs():
     d = read_json(PREFS_PATH, {}) or {}
     return {"hidden": list(d.get("hidden", [])), "hidden_groups": list(d.get("hidden_groups", [])),
@@ -154,6 +196,7 @@ def load_prefs():
             "names": {k: str(v)[:80] for k, v in (d.get("names") or {}).items() if isinstance(v, str) and v.strip()},
             "labels": {"agent": str(d.get("labels", {}).get("agent") or "assistant")[:24],
                        "user": str(d.get("labels", {}).get("user") or "you")[:24]},
+            "zodiac": d["zodiac"] if d.get("zodiac") in ZODIAC_SIGNS else "",
             "quick": _clean_quick(d["quick"]) if isinstance(d.get("quick"), list) else list(DEFAULT_QUICK)}
 
 
@@ -194,6 +237,7 @@ def update_prefs(body):
                 names.pop(sid, None)
         p = {"hidden": sorted(hidden), "hidden_groups": sorted(groups), "pinned_groups": sorted(pinned), "pinned": sorted(pins),
              "recent_cwds": p["recent_cwds"], "labels": labels, "names": names,
+             "zodiac": body["zodiac"] if body.get("zodiac") in ZODIAC_SIGNS + ("",) else p["zodiac"],   # the user's own sign; "" clears
              "quick": _clean_quick(body["set_quick"]) if isinstance(body.get("set_quick"), list) else p["quick"]}
         save_prefs(p)
         return p
@@ -2039,6 +2083,8 @@ class Handler(BaseHTTPRequestHandler):
                 r = run([CLAUDE_BIN, "stop", sid], timeout=20)
                 return self._send(200 if r.returncode == 0 else 500,
                                   {"ok": r.returncode == 0, "via": "claude stop", "out": (r.stdout + r.stderr)[-500:]})
+            if u.path == "/api/pets":
+                return self._send(200, start_pets(self.server.server_address[1]))
             if u.path == "/api/prefs":
                 return self._send(200, update_prefs(body))
             if u.path == "/api/upload":

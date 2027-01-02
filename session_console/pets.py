@@ -5,6 +5,7 @@ session-console itself lives in a virtualenv. The page it shows (static/pets.htm
 Runs through X11/XWayland because Wayland does not let an ordinary window pin itself or pick its position.
 """
 import argparse
+import fcntl
 import json
 import os
 import sys
@@ -141,6 +142,13 @@ def main(argv=None):
             token = f.read().strip()
     except OSError as e:
         sys.exit(f"cannot read the console token ({e}); start the console once first")
+    # one window per user: a second start (login autostart + the console button) exits instead of stacking
+    lock = open(os.path.join(os.path.dirname(os.path.abspath(a.token_file)), "pets.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("desktop pets are already running", file=sys.stderr)
+        sys.exit(3)
     win = Pets(f"http://127.0.0.1:{a.port}", token, a.corner, a.token_file)
     win.show_all()
     GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, 15, Gtk.main_quit)
