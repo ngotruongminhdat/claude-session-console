@@ -33,7 +33,7 @@ On first run the server generates a token and prints the URL with it. `session-c
 | Atlas | top block of the sidebar; ask in plain words, it runs `session-console wiki` and replies with `session://…` links |
 | Desktop pets (Linux) | `session-console pets` shows each working or waiting session as a small robot in a corner of the desktop, no browser needed; click a robot to open its session. `--install` starts them at login, `--corner` picks the corner. Closed them? The *Orbs* chip in the sidebar brings them back. Needs the system packages `python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1` |
 | Composer extras | quick-prompt chips above the box (shared across devices, `+` saves the current text, `✎` removes), an effort picker that sends `/effort`, a context meter, and a *queued* mark on messages sent while the session is busy |
-| Theme | moon button in the top bar; *Nexus* (an isometric circuit plane with a hologram robot) is the default; *Zodiac*, *Strata* (a constellation wheel that highlights the current sign), *Horizon*, *Aurora* and *Flux* share the same HUD look, seven others are included |
+| Theme | moon button in the top bar; *Nexus* (an isometric circuit plane with a hologram robot) is the default; *Zodiac*, *Strata*, *Lac* (a constellation wheel that highlights the current sign), *Horizon*, *Aurora* and *Flux* share the same HUD look, seven others are included |
 | View files / images / PDFs | click a file link in the chat, or the *files* button opens the repo tree |
 
 Atlas reads per-session summary cards written by `claude -p --model haiku`; the server generates them in the background (a few seconds each, once per session, then cached). Set `SESSION_CONSOLE_CARDS=0` to disable.
