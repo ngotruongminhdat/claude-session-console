@@ -1160,21 +1160,46 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 @container main (max-width:759px){
   :root[data-theme="zodiac"] #zodiacSky{opacity:.45;mask-image:none}
 }
-:root[data-theme="zodiac"] #scene #zodiacDial{
+:root[data-theme="zodiac"] #scene #zodiacDial,:root[data-theme="zodiac"] #empty #zodiacMini{
   position:absolute;overflow:visible;top:54px;right:max(1cqw,50cqw - 720px);
   width:min(51cqw,755px);height:calc(100% - 222px)}
 :root[data-theme="zodiac"] #main:not(:has(#empty)) #scene{opacity:.67;filter:none}
 :root[data-theme="zodiac"] #main:not(:has(#empty)) #zodiacDial{inset:-33% -10%;width:120%;height:156%;opacity:.15}
+:root[data-theme="zodiac"] #main.z-personal:not(:has(#empty)) #zodiacDial{opacity:.23}
+:root[data-theme="zodiac"] #main.z-personal:not(:has(#empty)) .z-sector:not(.own){opacity:.65}
 :root[data-theme="zodiac"] #main:not(:has(#empty)) #zPilot{display:none}
 :root[data-theme="zodiac"] .z-name{font:600 14px var(--mono);letter-spacing:1.35px;fill:var(--muted);dominant-baseline:central}
 :root[data-theme="zodiac"] .z-degree{font:500 13px var(--mono);letter-spacing:.5px;fill:var(--acc-text);dominant-baseline:central}
-:root[data-theme="zodiac"] .z-sector.current .z-wedge{fill:url(#zActive);stroke:var(--acc);stroke-width:2}
+:root[data-theme="zodiac"] .z-sector.current:not(.own) .z-wedge{stroke:var(--acc);stroke-width:2}
 :root[data-theme="zodiac"] .z-sector.current .z-lines{stroke-width:2.3}
 :root[data-theme="zodiac"] .z-sector.current .z-name{fill:var(--acc-text)}
 :root[data-theme="zodiac"] .z-sector.current :is(.z-chart,.z-symbol){filter:drop-shadow(0 0 5px #ffbf51)}
 :root[data-theme="zodiac"] .z-house.current{color:var(--ok);filter:drop-shadow(0 0 4px var(--ok))}
-:root[data-theme="zodiac"] #zodiacMini{display:none;--z-labels:none;--z-magnify:1.32;--z-weight:3.4}
+/* Ice at the upper index belongs to the owner. The gold sun follows the date. */
+:root[data-theme="zodiac"] .z-personal{--z-date:inline;--z-star:none;--z-today-alpha:.48}
+:root[data-theme="zodiac"] .z-personal .z-sector.current:not(.own) .z-wedge{stroke-width:1.4;stroke-opacity:.7}
+:root[data-theme="zodiac"] .z-personal .z-sector.current:not(.own) :is(.z-chart,.z-symbol){filter:drop-shadow(0 0 2px #ffbf51)}
+:root[data-theme="zodiac"] .z-sector.own .z-name{fill:#fff;font-size:16px;letter-spacing:2px}
+:root[data-theme="zodiac"] .z-sector.own :is(.z-chart,.z-symbol){filter:drop-shadow(0 0 5px #27ebff)}
+:root[data-theme="zodiac"] .z-sector.own .z-lines{stroke-width:var(--z-weight,2.5)}
+:root[data-theme="zodiac"] .z-personal .z-house.current:not(.own){color:var(--acc-text);filter:drop-shadow(0 0 3px #ffbf51)}
+:root[data-theme="zodiac"] .z-house.own{color:var(--ok-text);filter:drop-shadow(0 0 4px #25d9ff)}
+:root[data-theme="zodiac"] .z-personal #zStageCharts{opacity:1}
+:root[data-theme="zodiac"] .z-personal #zStageWest{color:var(--ok);filter:drop-shadow(0 0 3px #47d6ff)}
+:root[data-theme="zodiac"] .z-personal #zStageEast{opacity:.62}
+:root[data-theme="zodiac"] .z-personal #zIndexStar{transform:translateY(-368px) scale(1.12)}
+:root[data-theme="zodiac"] #zodiacMini{display:block;pointer-events:none;--z-labels:none;--z-magnify:1.32;--z-weight:3.4;--z-sun:1.35}
+:root[data-theme="zodiac"] .z-personal #zodiacMini{--z-lift:0 -9px}
+:root[data-theme="zodiac"] .z-pick{pointer-events:fill;cursor:pointer;fill:none;touch-action:manipulation;outline:none}
+:root[data-theme="zodiac"] #zodiacPicker[aria-busy] .z-pick{cursor:progress}
+@media (hover:hover){
+  :root[data-theme="zodiac"] .z-pick:hover{fill:#9adfff26;stroke:var(--z-ice);stroke-width:2}
+}
+:root[data-theme="zodiac"] .z-pick:is(:active,:focus-visible){fill:#9adfff33;stroke:#fff;stroke-width:4;box-shadow:none}
 @container main (min-width:760px){
+  /* Align the welcome picker with the full-size dial behind the log. */
+  :root[data-theme="zodiac"] #main:has(#heroClock) :is(#log,#empty){position:static}
+  :root[data-theme="zodiac"] #zodiacMini>use{display:none}
   :root[data-theme="zodiac"] #main:has(#heroClock) .z-vernier{animation:stageOrbit 180s linear infinite}
   :root[data-theme="zodiac"] #main:has(#heroClock) .z-hover{animation:sbotHover 5.6s ease-in-out infinite}
 }
@@ -1200,6 +1225,15 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 :root[data-theme="zodiac"] #zodiacPlate svg{width:42px;height:42px;filter:drop-shadow(0 0 5px #ffc36348)}
 :root[data-theme="zodiac"] #zodiacPlate b{font:600 14px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 :root[data-theme="zodiac"] #zodiacPlate small{display:block;font:12px/1.5 var(--sans);color:var(--muted)}
+:root[data-theme="zodiac"] #empty #zodiacPlate.own{
+  color:var(--ok);background:linear-gradient(112deg,#19789c4d,#48399422),var(--panel);
+  border-color:#6befff91;border-radius:44px 16px 16px 44px;padding-block:7px;
+  box-shadow:inset 0 1px #c7f9ff24,0 0 20px #28d7ff16}
+:root[data-theme="zodiac"] #zodiacPlate.own>svg{width:52px;height:52px;filter:drop-shadow(0 0 6px #38e7ff70)}
+:root[data-theme="zodiac"] #zodiacPlate.own b{display:block;color:var(--ok-text);font-size:17px;letter-spacing:.09em}
+:root[data-theme="zodiac"] #zodiacPlate .z-label{font:600 10px/1.3 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--ok)}
+:root[data-theme="zodiac"] #zodiacPlate .z-today{display:flex;align-items:center;gap:5px;color:var(--acc-text);font-size:11.5px}
+:root[data-theme="zodiac"] #zodiacPlate .z-today svg{width:14px;height:14px;color:var(--acc)}
 :root[data-theme="zodiac"] #empty .tile{
   background:linear-gradient(145deg,#b8a4ff14,transparent),color-mix(in srgb,var(--panel) 92%,transparent);
   border-color:var(--line-strong);padding:14px 12px}
@@ -1220,8 +1254,10 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 :root[data-theme="zodiac"] #empty kbd{padding-inline:4px}
 @container main (max-width:1050px){
   :root[data-theme="zodiac"] #empty #zodiacPlate{gap:6px;padding:6px 10px 6px 6px}
-  :root[data-theme="zodiac"] #zodiacPlate svg{width:35px;height:35px}
-  :root[data-theme="zodiac"] #zodiacPlate b{font-size:12px}
+  :root[data-theme="zodiac"] #empty #zodiacPlate>svg{width:35px;height:35px}
+  :root[data-theme="zodiac"] #empty #zodiacPlate b{font-size:12px}
+  :root[data-theme="zodiac"] #zodiacPlate .z-label{font-size:9px}
+  :root[data-theme="zodiac"] #zodiacPlate .z-today{font-size:10.5px;gap:3px}
   :root[data-theme="zodiac"] #zodiacPlate small{font-size:10.5px}
   :root[data-theme="zodiac"] #empty .tile span{font-size:10px;letter-spacing:.04em}
   :root[data-theme="zodiac"] #empty .acts button{padding-inline:10px}
@@ -1234,7 +1270,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
   :root[data-theme="zodiac"] #empty .eyebrow{grid-column:1;align-self:end;letter-spacing:.1em}
   :root[data-theme="zodiac"] #empty #heroClock{font-size:clamp(42px,11cqw,81px)}
   :root[data-theme="zodiac"] #empty #zodiacPlate{grid-column:1;justify-self:start;align-self:start}
-  :root[data-theme="zodiac"] #empty #zodiacMini{display:block;grid-column:2;grid-row:1/4;width:100%;overflow:visible;justify-self:end}
+  :root[data-theme="zodiac"] #empty #zodiacMini{position:static;grid-column:2;grid-row:1/4;width:100%;height:auto;justify-self:end}
   :root[data-theme="zodiac"] #empty:has(#heroWaiting:not([hidden])) #zodiacMini{max-width:clamp(155px,100dvh - 665px,230px)}
 }
 @container main (max-width:535px){
@@ -1252,6 +1288,10 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
   :root[data-theme="zodiac"] #log:has(#heroClock){padding-block:8px 10px}
   :root[data-theme="zodiac"] #empty .keys{font-size:11px}
   :root[data-theme="zodiac"] #heroWaitList button{row-gap:0}
+}
+@container main (max-width:350px){
+  :root[data-theme="zodiac"] #empty #zodiacPlate.own{gap:3px;padding-inline:3px 6px}
+  :root[data-theme="zodiac"] #empty #zodiacPlate.own>svg{width:30px;height:30px}
 }
 @media (max-height:825px){
   :root[data-theme="zodiac"] #log:has(#heroClock){padding-block:8px}
@@ -1311,6 +1351,16 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 :root[data-theme="zodiac"] .atlas-sticker [fill="#16b2df"]{fill:var(--z-brass)}
 :root[data-theme="zodiac"] .atlas-sticker [fill="#137dad"]{fill:var(--line-strong)}
 :root[data-theme="zodiac"] #top{background:color-mix(in srgb,var(--bg) 87%,transparent);border-color:var(--line)}
+#zodiacEmblem{display:none}
+:root[data-theme="zodiac"] #main:not(:has(#heroClock)) #zodiacEmblem:not(:empty){
+  display:inline-flex;align-items:center;gap:7px;margin-right:4px;padding:3px 10px 3px 4px;
+  background:linear-gradient(100deg,#154060,#1b183b);border:1px solid #76eaff70;border-radius:20px;
+  color:var(--ok-text);font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+:root[data-theme="zodiac"] #zodiacEmblem svg{width:22px;height:22px;color:var(--ok);filter:drop-shadow(0 0 4px #38e7ff85)}
+@container main (max-width:960px){
+  :root[data-theme="zodiac"] #main:not(:has(#heroClock)) #zodiacEmblem:not(:empty){padding:3px;margin-right:0}
+  :root[data-theme="zodiac"] #zodiacEmblem span{display:none}
+}
 :root[data-theme="zodiac"] #themeBtn{color:var(--acc)}
 :root[data-theme="zodiac"] #themeMenu{overflow:auto;max-height:calc(100dvh - 86px)}
 :root[data-theme="zodiac"] :is(#ask,#term,#termBtn.waiting,#termWait){
@@ -1383,6 +1433,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 :root[data-theme="zodiac"] #sbotEar rect:nth-child(2){fill:url(#zMetal)}
 :root[data-theme="zodiac"] #sbotLeg path[fill="url(#sbotShell)"]{fill:url(#zMetal)}
 :root[data-theme="zodiac"] #zNavigator [stroke="#bff4ff"]{stroke:var(--acc)}
+:root[data-theme="zodiac"] #zHandSign{filter:drop-shadow(0 0 3px #1de5ff)}
 :root[data-theme="zodiac"] #sideOrb :is(.sorb-arc,.sorb-orbit,.sorb-pulse){display:none;animation:none}
 :root[data-theme="zodiac"] #sideOrb text{fill:var(--acc-text)}
 :root[data-theme="zodiac"] #sideOrb [stroke="url(#sorbRim)"]{stroke:url(#zMetal)}
@@ -1514,6 +1565,15 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
           <stop stop-color="#ffcf69" stop-opacity=".56"/><stop offset=".18" stop-color="#c58132" stop-opacity=".34"/>
           <stop offset=".59" stop-color="#eb9a51" stop-opacity=".17"/><stop offset="1" stop-color="#ffdc88" stop-opacity=".04"/>
         </linearGradient>
+        <linearGradient id="zOwn" x2="0" y2="1">
+          <stop stop-color="#43eaff"/><stop offset=".09" stop-color="#147ea3"/>
+          <stop offset=".33" stop-color="#15568d"/><stop offset=".72" stop-color="#263581"/>
+          <stop offset="1" stop-color="#158cb2"/>
+        </linearGradient>
+        <g id="zDay" fill="currentColor">
+          <circle r="5"/><path d="M0-8V-11M0 8V11M-8 0H-11M8 0H11M-5.7-5.7l-2-2M5.7 5.7l2 2M5.7-5.7l2-2M-5.7 5.7l-2 2"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </g>
         <linearGradient id="zOrbit">
           <stop stop-color="#a390ff" stop-opacity="0"/><stop offset=".32" stop-color="#bf99ff" stop-opacity=".45"/>
           <stop offset=".7" stop-color="#88deff" stop-opacity=".28"/><stop offset="1" stop-color="#d1eaff" stop-opacity=".04"/>
@@ -1525,6 +1585,8 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         <g id="zPrimary"><circle r="14" fill="url(#zIce)"/><use href="#zRay"/><use href="#zStar" transform="scale(1.35)"/></g>
         <!-- One 30° sector between the inner circle and the scale. -->
         <path id="zWedge" d="M-92.7-345.8A358 358 0 0 1 92.7-345.8L45.6-170A176 176 0 0 0-45.6-170Z"/>
+        <!-- Include both graduated rims and the date marker in the tap target. -->
+        <path id="zTarget" d="M-98.4-367.1A380 380 0 0 1 98.4-367.1L40.9-152.6A158 158 0 0 0-40.9-152.6Z" fill="none" stroke="none"/>
         <g id="zDivision">
           <path d="M0-175V-359" stroke="var(--acc)" stroke-opacity=".45" stroke-width="1.2"/>
           <path d="M0-353V-375M0-185V-165" stroke="var(--acc)" stroke-width="2"/>
@@ -1566,7 +1628,12 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
         </g>
         <use href="#zPole"/><use href="#zPole" transform="rotate(90)"/>
         <use href="#zPole" transform="rotate(180)"/><use href="#zPole" transform="rotate(270)"/>
-        <use href="#zSun" transform="translate(0 -365) scale(1.6)"/>
+        <use id="zIndexStar" href="#zSun" transform="translate(0 -365) scale(1.6)"/>
+        <g id="zDayMarker" display="var(--z-date,none)" color="var(--acc)">
+          <g style="scale:var(--z-sun,1)">
+            <circle r="15" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><use href="#zDay"/>
+          </g>
+        </g>
         <use href="#zGlint" transform="translate(-307 -212) scale(1.45)"/>
         <use href="#zGlint" transform="translate(307 212) scale(1.35)"/>
         <use href="#zSun" transform="translate(307 -212) scale(1.1)"/>
@@ -1897,8 +1964,11 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
             <circle r="26" fill="var(--panel)" fill-opacity=".88" stroke="url(#zMetal)" stroke-width="2.7"/>
             <circle r="21.5" pathLength="36" fill="none" stroke="var(--acc)" stroke-dasharray=".35 2.65" stroke-width="4"/>
             <ellipse rx="34" ry="9" transform="rotate(-26)" fill="none" stroke="var(--ok)" stroke-width="1.6"/>
-            <path d="M0-18L4-4 15 0 4 4 0 18-4 4-15 0-4-4Z" fill="url(#zMetal)"/>
-            <use href="#zSun" class="sbot-beacon"/>
+            <g display="var(--z-star,inline)">
+              <path d="M0-18L4-4 15 0 4 4 0 18-4 4-15 0-4-4Z" fill="url(#zMetal)"/>
+              <use href="#zSun" class="sbot-beacon"/>
+            </g>
+            <g id="zHandSign" color="var(--ok-text)"></g>
             <use href="#zGlint" transform="translate(24 -20) scale(.69)"/>
           </g>
         </g>
@@ -1934,6 +2004,7 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
     </svg>
     <div id="top"><button id="menu" title="Hide/show sessions (Ctrl+B)">☰</button><b id="title">—</b><span class="meta" id="meta"></span>
       <span class="tools">
+        <span id="zodiacEmblem" role="img"></span>
         <span class="thwrap"><button id="themeBtn" title="Theme">☾ theme</button>
           <div id="themeMenu"></div></span>
         <span class="sep"></span>
@@ -1943,7 +2014,10 @@ body.files #main :is(#sideBot,#sideOrb){display:none!important}
 <use href="#stkBot" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><use href="#stkBot" style="fill:var(--acc)"/><circle cx="60" cy="13" r="4" style="fill:var(--ok)"/>
 <rect x="30" y="47" width="60" height="27" rx="11" fill="#10121f"/><circle cx="46" cy="60.5" r="6" style="fill:var(--ok)"/><circle cx="74" cy="60.5" r="6" style="fill:var(--ok)"/><path d="M46 84h6M57 84h6M68 84h6" stroke="#10121f" stroke-width="3" stroke-linecap="round"/></svg><div class="eyebrow"><i></i><span id="heroDate"></span></div><h1 id="heroClock">--:--</h1>
       <div id="zodiacPlate" role="group" aria-label="Current tropical sign" hidden></div>
-      <svg id="zodiacMini" display="none" viewBox="-406 -406 812 812" aria-hidden="true"><use href="#zodiacWheel"/></svg>
+      <svg id="zodiacMini" display="none" viewBox="-406 -406 812 812" role="group" aria-label="Choose your zodiac sign">
+        <desc>Use arrow keys to browse signs. Press Enter or Space to set or clear your sign.</desc>
+        <use href="#zodiacWheel" aria-hidden="true"/><g id="zodiacPicker"></g>
+      </svg>
       <section id="heroWaiting" aria-label="Sessions waiting for input" hidden>
         <h2>Needs input <small>Time observed</small></h2>
         <div id="heroWaitList"></div>
@@ -2459,7 +2533,13 @@ function ago(ms){if(!ms)return'';const s=(Date.now()-ms)/1000;if(s<90)return'jus
 async function setPrefs(body){try{state.sessions.prefs=await api('/api/prefs',{method:'POST',body:JSON.stringify(body)});renderList();}catch(e){toast(e.message,true);}}
 function findSess(sid){return [...state.sessions.running,...state.sessions.recent].find(s=>s.sessionId===sid);}
 async function refresh(){
-  try{state.sessions=await api('/api/sessions');state.modes=state.sessions.modes||[];trackTurns();fillModes();applyLabels();renderList();renderHero();renderQuick();updateTop();renderWorking();}
+  const zodiac=state.sessions.prefs?.zodiac;
+  try{
+    const sessions=await api('/api/sessions');
+    // A choice saved while this poll was in flight supersedes its older sign.
+    if(sessions.prefs&&zodiac!==state.sessions.prefs?.zodiac)sessions.prefs.zodiac=state.sessions.prefs?.zodiac;
+    state.sessions=sessions;state.modes=sessions.modes||[];trackTurns();fillModes();applyLabels();renderList();renderHero();renderQuick();updateTop();renderWorking();
+  }
   catch(e){$('#hint').textContent='list error: '+e.message;$('#hint').className='err';}
 }
 function fillModels(){
@@ -2501,6 +2581,7 @@ function syncModelSel(){ // dropdown shows this session's pending choice, else t
 function fillModes(){fillModels();for(const sel of [$('#mode'),$('#newMode')]){if(sel.options.length)continue;for(const m of state.modes){const o=document.createElement('option');o.value=o.textContent=m;sel.appendChild(o);} sel.value=localStorage.getItem('sc_mode')||'acceptEdits';sel.onchange=()=>localStorage.setItem('sc_mode',sel.value);}}
 function updateTop(){
   const s=findSess(state.cur);if(!s)return;
+  if(curTheme()==='zodiac')updateZodiac(new Date());
   $('#title').textContent=dispName(s);
   $('#termBtn').style.display=s.control==='tmux'?'':'none';syncModelSel();
   if(s.control!=='tmux'){$('#term').classList.remove('open');TERM.on=false;}
@@ -3437,13 +3518,13 @@ const ZODIAC=[
   {name:'Aries',day:21,glyph:'M0 10V-1C0-13-14-12-9-2M0-1C0-13 14-12 9-2',
     stars:'-47,2 -26,-8 12,-17 36,-6 41,9 37,19',bright:2},
   {name:'Taurus',day:20,glyph:'M-10-10C-6-10-7-4 0-4S6-10 10-10M7 3A7 7 0 1 1-7 3A7 7 0 1 1 7 3Z',
-    stars:'-39,-36 4,-7 13,2 22,14 8,14 -4,12 -49,-7|22,14 43,23 48,33',bright:5},
+    stars:'-39,-36 4,-7 13,2 22,14 8,14 -4,12 -49,-7|22,14 43,23 48,33',bright:5,ownScale:.96},
   {name:'Gemini',day:21,glyph:'M-9-10Q0-7 9-10M-9 10Q0 7 9 10M-5-8V8M5-8V8',
     stars:'-37,-21 -25,-8 -13,9 -18,19 -15,34|-13,9 7,27|-43,3 -25,-8 -4,-9 13,-19 36,-20|5,-33 13,-19 23,2 28,23|23,2 45,13',bright:0},
   {name:'Cancer',day:21,glyph:'M10-8C5-11-9-10-10-3A3.5 3.5 0 1 0-3-3A3.5 3.5 0 0 0-10-3M-10 8C-5 11 9 10 10 3A3.5 3.5 0 1 0 3 3A3.5 3.5 0 0 0 10 3',
     stars:'12,-38 3,-9 0,5 -31,32|0,5 32,29',bright:4},
   {name:'Leo',day:23,glyph:'M-3 3A4 4 0 1 1-11 3A4 4 0 0 1-3 3C-3-2-8-10 1-10C12-10-1 10 6 10Q9 10 11 7',
-    stars:'43,-23 34,-32 18,-29 10,-11 22,3 26,24 -19,15 -47,24 -14,-5 10,-11|-14,-5 -19,15',bright:5},
+    stars:'43,-23 34,-32 18,-29 10,-11 22,3 26,24 -19,15 -47,24 -14,-5 10,-11|-14,-5 -19,15',bright:5,ownScale:1},
   {name:'Virgo',day:23,glyph:'M-11-8Q-9-10-8-6V6M-8-6Q-3-12-3-5V6M-3-5Q2-12 2-5V1Q2 8 11 10M2-1C11-15 15 3 0 10',
     stars:'47,-23 26,-17 14,-2 5,18 -16,32|14,-2 -7,-14 -28,-10 -45,-22|-7,-14 -18,6 5,18|-18,6 -43,9|26,-17 19,-33',bright:4},
   {name:'Libra',day:23,glyph:'M-10 8H10M-10 3H-4A6.3 6.3 0 1 1 4 3H10',
@@ -3459,53 +3540,123 @@ function zodiacSign(date){
   const month=date.getMonth();
   return date.getDate()>=ZODIAC[month].day?month:(month+11)%12;
 }
-function zodiacChart({stars,bright},index){
+// Two wide charts need a little less enlargement at the narrow end of a wedge.
+function zodiacChart({stars,bright,ownScale=1.05},index,mine){
   const lines=stars.split('|').map(points=>`<polyline points="${points}"/>`).join('');
   const nodes=[...new Set(stars.split(/[ |]/))].map((point,i)=>
     `<use href="#${i===bright?'zPrimary':'zStar'}" transform="translate(${point})"/>`).join('');
-  return `<g id="zChart${index}" class="z-chart" transform="scale(.88)"><g class="z-lines" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--z-weight,1.8)">${lines}</g>${nodes}</g>`;
+  return `<g id="zChart${index}" class="z-chart" transform="scale(${mine?ownScale:.88})"><g class="z-lines" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--z-weight,1.8)">${lines}</g>${nodes}</g>`;
 }
-// Build this theme's SVG only when selected, and re-index it on a change
-// of sign. The active sector stays at the instrument's upper index mark.
+function zodiacRange(i){
+  const fmt=(m,d)=>new Date(2000,m,d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return fmt(i,ZODIAC[i].day)+' – '+fmt(i+1,ZODIAC[(i+1)%12].day-1);
+}
+// The welcome SVG supplies the hit areas at both sizes. The dial behind
+// conversations is purely decorative and never handles input.
+async function pickZodiac(e){
+  const button=e.target.closest('.z-pick'),picker=e.currentTarget;
+  if(!button||curTheme()!=='zodiac'||picker.hasAttribute('aria-busy'))return;
+  const zodiac=button.getAttribute('aria-pressed')==='true'?'':button.dataset.sign;
+  picker.setAttribute('aria-busy','true');
+  await setPrefs({zodiac});
+  picker.removeAttribute('aria-busy');
+  if(curTheme()==='zodiac')updateZodiac(new Date());
+}
+$('#zodiacPicker').onclick=pickZodiac;
+$('#zodiacPicker').addEventListener('focusin',e=>{
+  for(const button of e.currentTarget.children)button.tabIndex=button===e.target?0:-1;
+});
+$('#zodiacPicker').onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)pickZodiac(e);return;}
+  const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+  if(!step)return;
+  e.preventDefault();
+  const buttons=[...e.currentTarget.children],i=buttons.indexOf(e.target);
+  const next=buttons[(i+step+buttons.length)%buttons.length];
+  next.focus({preventScroll:true});
+};
+// Keep the selected sign at twelve o'clock, falling back to today's sign.
 function updateZodiac(date){
-  const current=zodiacSign(date),sign=ZODIAC[current],sectors=$('#zodiacSectors');
-  if(sectors.dataset.sign===sign.name)return;
+  const current=zodiacSign(date),today=ZODIAC[current],sectors=$('#zodiacSectors');
+  const own=ZODIAC.findIndex(s=>s.name.toLowerCase()===state.sessions.prefs?.zodiac);
+  const personal=own>=0,top=personal?own:current,sign=ZODIAC[top];
+  // The enlarged chat backdrop crops twelve o'clock. Bring that sector into the left margin.
+  const picker=$('#zodiacPicker'),tilt=personal&&!picker?-64:0;
+  const key=[current,own,tilt].join('/');
+  if(sectors.dataset.key===key)return;
+  $('#main').classList.toggle('z-personal',personal);
+  if(tilt)$('#zodiacWheel').setAttribute('transform',`rotate(${tilt}) scale(.9)`);
+  else $('#zodiacWheel').removeAttribute('transform');
   const glyph=i=>`<use href="#zGlyph${i}" style="scale:var(--z-magnify,1)"/>`;
   if(!$('#zGlyphs').childElementCount)$('#zGlyphs').innerHTML=ZODIAC.map(({glyph},i)=>
     `<path id="zGlyph${i}" d="${glyph}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join('');
-  const band=[],wheel=[],upright=a=>a>90&&a<270?180:0;
+  const band=[],wheel=[],picks=[],upright=a=>a>90&&a<270?180:0;
   ZODIAC.forEach((s,i)=>{
-    const angle=(i-current+12)%12*30,active=i===current?' current':'';
+    const angle=(i-top+12)%12*30,active=i===current,mine=i===own;
+    const bearing=(angle+tilt+360)%360,classes=(active?' current':'')+(mine?' own':'');
     // Ecliptic longitude starts at the March equinox (Aries).
     const degrees=(i+10)%12*30;
-    wheel.push(`<g class="z-sector${active}" data-sign="${s.name}" transform="rotate(${angle})">
-      <use class="z-wedge" href="#zWedge" fill="${active?'url(#zActive)':'none'}"/>
+    // Presentation attributes also paint the phone's SVG <use> instance.
+    const wedge=mine?'fill="url(#zOwn)" stroke="var(--ok)" stroke-width="3"':
+      active?'fill="url(#zActive)" fill-opacity="var(--z-today-alpha,1)"':'fill="none"';
+    const ink=mine?'var(--ok-text)':active?'var(--acc-text)':'currentColor';
+    const angled=mine&&tilt,scale=angled?1.62:mine?1.92:1.43;
+    wheel.push(`<g class="z-sector${classes}" data-sign="${s.name}" transform="rotate(${angle})">
+      <use class="z-wedge" href="#zWedge" ${wedge}/>
       <use href="#zDivision" transform="rotate(-15)"/>
-      <g color="${active?'var(--acc-text)':'currentColor'}" transform="translate(0 -234) rotate(${-angle})">${zodiacChart(s,i)}</g>
-      <g class="z-symbol" color="var(--acc)" transform="translate(0 -311) rotate(${-angle}) scale(1.43)">${glyph(i)}</g>
-      <text display="var(--z-labels,inline)" class="z-name" transform="translate(0 -343) rotate(${upright(angle)})">${s.name.toUpperCase()}</text>
-      <text display="var(--z-labels,inline)" class="z-degree" transform="rotate(-15) translate(0 -386) rotate(${upright(angle-15)})">${degrees}°</text>
+      ${mine?`<path d="M-78-350Q0-368 78-350" fill="none" stroke="var(--ok-text)" stroke-width="2"/>
+        <use href="#zGlint" transform="translate(-50 -310) scale(.86)"/><use href="#zGlint" transform="translate(50 -310) scale(.86)"/>`:''}
+      <g color="${ink}" transform="translate(0 -234) rotate(${-bearing})${angled?' scale(.9)':''}">${zodiacChart(s,i,mine)}</g>
+      <g class="z-symbol" color="${mine?'var(--ok-text)':'var(--acc)'}" style="translate:var(--z-lift,none)"
+        transform="translate(0 ${angled?-308:-311}) rotate(${-bearing}) scale(${scale})">${glyph(i)}</g>
+      <text display="var(--z-labels,inline)" class="z-name" transform="translate(0 -343) rotate(${upright(bearing)})">${s.name.toUpperCase()}</text>
+      <text display="var(--z-labels,inline)" class="z-degree" transform="rotate(-15) translate(0 -386) rotate(${upright(bearing-15)})">${degrees}°</text>
     </g>`);
-    band.push(`<g class="z-house${active}" transform="rotate(${angle})">
+    band.push(`<g class="z-house${classes}" transform="rotate(${angle})">
       <path d="M0-132V-154" transform="rotate(-15)" stroke="var(--acc)" opacity=".52"/>
-      <g transform="translate(0 -143) rotate(${-angle}) scale(.87)">${glyph(i)}</g></g>`);
+      ${mine?`<path d="M-34-153A157 157 0 0 1 34-153L27-126A129 129 0 0 0-27-126Z" fill="url(#zOwn)" stroke="var(--ok)" stroke-width="1.5"/>
+        <path d="M-21-146l3 5-3 5-3-5ZM21-146l3 5-3 5-3-5Z" fill="currentColor"/>`:''}
+      ${personal&&active&&!mine?'<use href="#zDay" transform="translate(19 -141) scale(.45)"/>':''}
+      <g transform="translate(0 -143) rotate(${-angle}) scale(${mine?1.13:.87})">${glyph(i)}</g></g>`);
+    if(picker){
+      const label=(mine?`Clear ${s.name} as your sign`:`Set ${s.name} as your sign`)+(active?' · Today':'');
+      picks.push(`<g class="z-pick" data-sign="${s.name.toLowerCase()}" transform="rotate(${angle})" role="button"
+        tabindex="${i===top?0:-1}" aria-pressed="${mine}" aria-label="${label}">
+        <title>${label} · ${zodiacRange(i)}</title><use href="#zWedge"/><use href="#zTarget"/></g>`);
+    }
   });
   sectors.innerHTML=wheel.join('');
+  $('#zIndexStar').setAttribute('href',personal?'#zGlint':'#zSun');
+  $('#zDayMarker').setAttribute('transform',`rotate(${(current-top)*30}) translate(0 -174)`);
   $('#zodiacBand').innerHTML=band.join('');
-  // The current constellation and its opposite flank the wide agent stage.
-  $('#zStageWest').setAttribute('href','#zChart'+current);
-  $('#zStageEast').setAttribute('href','#zChart'+((current+6)%12));
-  sectors.dataset.sign=sign.name;
+  if(picker){
+    const focused=picker.contains(document.activeElement)?document.activeElement.dataset.sign:null;
+    picker.innerHTML=picks.join('');
+    if(focused)picker.querySelector(`[data-sign="${focused}"]`).focus({preventScroll:true});
+  }
+  $('#zHandSign').innerHTML=personal?`<circle r="18.5" fill="var(--panel)" stroke="var(--ok)"/>
+    <use href="#zGlyph${own}" transform="scale(1.37)"/>`:'';
+  // Show both constellations on the stage, or the opposite sign if they coincide.
+  $('#zStageWest').setAttribute('href','#zChart'+top);
+  $('#zStageEast').setAttribute('href','#zChart'+(top===current?(top+6)%12:current));
+  const emblem=$('#zodiacEmblem'),range=zodiacRange(top);
+  emblem.innerHTML=personal?`<svg viewBox="-15 -15 30 30" aria-hidden="true">${glyph(own)}</svg><span>${sign.name}</span>`:'';
+  emblem.title=personal?`Your sign · ${sign.name} · ${range}`:'';
+  emblem.setAttribute('aria-label',emblem.title);
   const plate=$('#zodiacPlate');
   if(plate){
-    const fmt=(m,d)=>new Date(2000,m,d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-    const range=fmt(current,sign.day)+' – '+fmt(current+1,ZODIAC[(current+1)%12].day-1);
+    plate.classList.toggle('own',personal);
+    plate.setAttribute('aria-label',personal?'Your sign and today’s sign':'Current tropical sign');
     plate.innerHTML=`<svg viewBox="-24 -24 48 48" aria-hidden="true">
       <circle r="21" fill="var(--panel)" stroke="currentColor" stroke-opacity=".6"/>
       <circle r="18" fill="none" stroke="currentColor" stroke-dasharray="1 3.71" opacity=".65"/>
       <path d="M0-24l3 3-3 3-3-3ZM0 24l3-3-3-3-3 3Z" fill="currentColor"/>
-      ${glyph(current)}</svg><span><b>${sign.name}</b><small>${range}</small></span>`;
+      ${glyph(top)}</svg><span>${personal?'<small class="z-label">Your sign</small>':''}<b>${sign.name}</b><small>${range}</small>
+      ${personal?`<small class="z-today"><svg viewBox="-13 -13 26 26" aria-hidden="true"><use href="#zDay"/></svg>
+        ${own===current?'Also today’s sign':'Today · '+today.name}</small>`:''}</span>`;
   }
+  sectors.dataset.sign=today.name;
+  sectors.dataset.key=key;
 }
 
 const THEMES=[
